@@ -1,0 +1,8 @@
+---
+- name: Test connection to Ubuntu server
+  hosts: devops_servers
+  gather_facts: false
+
+  tasks:
+    - name: verify ansible can connect
+      ansible.builtin.ping:
