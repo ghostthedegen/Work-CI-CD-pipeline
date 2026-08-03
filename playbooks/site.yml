@@ -2,7 +2,12 @@
 - name: Test connection to Ubuntu server
   hosts: devops_servers
   gather_facts: false
+  become: true
 
   tasks:
     - name: verify ansible can connect
       ansible.builtin.ping:
+
+    - name: Install Docker
+      ansible.builtin.import_role: 
+        name: docker_install
