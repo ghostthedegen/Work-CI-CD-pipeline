@@ -1,0 +1,16 @@
+services:
+  redis:
+    image: "{{ redis_image }}"
+    container_name: "{{ redis_container_name }}"
+    ports:
+      - "{{ redis_port }}:6379"
+    volumes:
+      - "{{ redis_data_dir }}:/data"
+    restart: unless-stopped
+    deploy: 
+      resources:
+        limits:
+          memory: "{{ redis_mem_limit }}"
+        reservations:
+          memory: "{{ redis_mem_reservation }}"
+    command: redis-server --appendonly "{{ redis_appendonly }}"

@@ -1,0 +1,13 @@
+#SPDX-License-Identifier: MIT-0
+---
+redis_image: redis:7-alpine
+redis_container_name: redis
+redis_port: 6379
+redis_data_dir: /opt/redis/data
+redis_compose_dir: /opt/redis
+
+redis_mem_limit: "512m"
+redis_mem_reservation: "256m"
+
+redis_appendonly: "yes"
+

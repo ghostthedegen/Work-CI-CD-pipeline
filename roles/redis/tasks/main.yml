@@ -1,0 +1,102 @@
+# SPDX-License-Identifier: MIT-0
+---
+
+- name: Check docker version
+  ansible.builtin.command:
+    cmd: docker --version
+  register: docker_check
+  changed_when: false
+  failed_when: false
+
+- name: Fail when Docker can't be verified
+  ansible.builtin.fail: 
+    msg: >- 
+      can't verify docker
+  when: docker_check.rc != 0
+
+- name: Check docker service is up 
+  ansible.builtin.command:
+    cmd: systemctl is-active docker
+  register: docker_up
+  failed_when: false
+  changed_when: false
+
+- name: Fail when docker isn't up
+  ansible.builtin.fail:
+    msg: >- 
+      Fail when docker is not up and running
+  when: docker_up.rc != 0
+
+- name: Check if docker compose is running
+  ansible.builtin.command:
+    cmd: docker compose version
+  register: dc_check
+  changed_when: false
+  failed_when: false
+
+- name: Fail if docker compose isn't running
+  ansible.builtin.fail:
+    msg: >-
+      Fail when docker compose isn't running
+  when: dc_check.rc != 0
+
+- name: file path
+  ansible.builtin.file:
+    path: "{{ redis_data_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: template
+  ansible.builtin.template: 
+    src: docker-compose.yml.j2
+    dest: "{{ redis_compose_dir }}/docker-compose.yml"
+    mode: "0644"
+
+- name: start redis container 
+  community.docker.docker_compose_v2: 
+    project_src: "{{ redis_compose_dir }}"
+    state: present
+
+- name: Get Redis container information
+  community.docker.docker_container_info:
+    name: "{{ redis_container_name }}"
+  register: redis_info
+
+- name: Failed when redis can't gather information
+  ansible.builtin.fail:
+    msg: >- 
+      fail when redis info is not defined
+  when: not redis_info.exists or not (redis_info.container.State.Running | default(false))
+
+- name: Check if it pongs
+  ansible.builtin.command:
+    cmd: docker exec {{ redis_container_name }} redis-cli ping
+  register: redis_ping
+  changed_when: false
+  failed_when: false
+
+- name: if it fails to pongs
+  ansible.builtin.fail:
+    msg: >- 
+      when redis doesn't pong back
+  when: redis_ping.rc != 0 or (redis_ping.stdout | trim) != "PONG"
+
+- name: Check Redis AOF is enabled
+  ansible.builtin.command:
+    cmd: docker exec {{ redis_container_name }} redis-cli CONFIG GET appendonly
+  register: redis_aof
+  changed_when: false
+  failed_when: false
+
+- name: Fail when redis_aof not verified.
+  ansible.builtin.fail:
+    msg: >- 
+      redis aof not defined
+  when: redis_aof.rc != 0 or 'yes' not in (redis_aof.stdout | default("")| trim) 
+
+
+  
+  
+         
+
+
