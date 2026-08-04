@@ -1,0 +1,81 @@
+#SPDX-License-Identifier: MIT-0
+---
+- name: Check docker version
+  ansible.builtin.command:
+    cmd: docker --version
+  register: docker_check
+  changed_when: false
+  failed_when: false
+
+- name: Fail when Docker can't be verified
+  ansible.builtin.fail: 
+    msg: >- 
+      can't verify docker
+  when: docker_check.rc != 0
+
+- name: Check docker service is up 
+  ansible.builtin.command:
+    cmd: systemctl is-active docker
+  register: docker_up
+  failed_when: false
+  changed_when: false
+
+- name: Fail when docker isn't up
+  ansible.builtin.fail:
+    msg: >- 
+      Fail when docker is not up and running
+  when: docker_up.rc != 0
+
+- name: Check if docker compose is running
+  ansible.builtin.command:
+    cmd: docker compose version
+  register: dc_check
+  changed_when: false
+  failed_when: false
+
+- name: Fail if docker compose isn't running
+  ansible.builtin.fail:
+    msg: >-
+      Fail when docker compose isn't running
+  when: dc_check.rc != 0
+
+- name: Create RabbitMQ directory
+  ansible.builtin.file:
+    path: "{{ rabbitmq_data_dir }}"
+    state: directory
+    mode: "0755"
+    
+- name: RabbitMQ Template
+  ansible.builtin.template:
+    src: docker_compose.yml.j2
+    dest: "{{ rabbitmq_compose_dir }}/docker-compose.yml"
+    mode: "0644"
+  
+- name: RabbitMQ start
+  community.docker.docker_compose_v2:
+    project_src: "{{ rabbitmq_compose_dir }}"
+    state: present
+
+- name: Get RabbitMQ container information
+  community.docker.docker_container_info: 
+    name: "{{ rabbitmq_container_name }}"
+  register: rabbit_info
+
+- name: Fail when the rabbit is not responding
+  ansible.builtin.fail:
+    msg: >-
+      RabbitMQ container does not exist or is not running
+  when: not rabbit_info.exists or not (rabbit_info.container.State.Running | default(false))
+
+- name: Check if it pongs
+  ansible.builtin.command:
+    cmd: docker exec {{ rabbitmq_container_name }} rabbitmq-diagnostics -q ping
+  register: rabbitmq_ping
+  changed_when: false
+  failed_when: false
+
+- name: Fail if rabbit doesn't pongs
+  ansible.builtin.fail:
+    msg: >- 
+      RabbitMQ is not ponging
+  when: rabbitmq_ping.rc != 0

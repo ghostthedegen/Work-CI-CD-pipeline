@@ -15,3 +15,7 @@
     - name: Install Redis
       ansible.builtin.import_role:
         name: redis
+
+    - name: Install and run RabbitMQ
+      ansible.builtin.import_role:
+        name: rabbitmq

@@ -1,0 +1,10 @@
+services:
+    rabbitmq:
+        image: "{{ rabbitmq_image }}"
+        container_name: "{{ rabbitmq_container_name }}"
+        ports:
+            - "{{ rabbitmq_amqp_port }}:5672"
+            - "{{ rabbitmq_management_port }}:15672"
+        volumes: 
+            - "{{ rabbitmq_data_dir }}:/var/lib/rabbitmq"
+        restart: unless-stopped

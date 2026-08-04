@@ -1,0 +1,8 @@
+#SPDX-License-Identifier: MIT-0
+---
+rabbitmq_image: rabbitmq:4-management
+rabbitmq_container_name: rabbitmq
+rabbitmq_amqp_port: 5672
+rabbitmq_management_port: 15672
+rabbitmq_data_dir: /opt/rabbitmq/data
+rabbitmq_compose_dir: /opt/rabbitmq
