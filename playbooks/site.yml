@@ -23,3 +23,7 @@
     - name: Install and run uptime_kuma
       ansible.builtin.import_role:
         name: uptime_kuma
+
+    - name: Install and run nginx
+      ansible.builtin.import_role:
+        name: nginx

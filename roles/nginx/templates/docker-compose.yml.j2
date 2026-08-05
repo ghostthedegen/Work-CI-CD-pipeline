@@ -1,0 +1,9 @@
+services:
+  nginx:
+    image: "{{ nginx_image }}"
+    container_name: "{{ nginx_container_name }}"
+    ports:
+      - "{{ nginx_http_port }}:80"
+    volumes:
+      - "{{ nginx_html_dir }}:/usr/share/nginx/html:ro"
+    restart: unless-stopped

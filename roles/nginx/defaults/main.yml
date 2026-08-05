@@ -1,0 +1,10 @@
+#SPDX-License-Identifier: MIT-0
+---
+nginx_image: nginx:alpine
+nginx_container_name: lab-nginx
+nginx_http_port: 8080
+
+nginx_compose_dir: /opt/nginx
+nginx_html_dir: /opt/nginx/html
+
+nginx_page_title: "DevOps Lab"

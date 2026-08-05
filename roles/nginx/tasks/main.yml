@@ -1,0 +1,92 @@
+#SPDX-License-Identifier: MIT-0
+---
+
+- name: Docker version check
+  ansible.builtin.command:
+    cmd: docker --version
+  register: d_check
+  changed_when: false
+  failed_when: false
+
+- name: Fail when docker version mismatch
+  ansible.builtin.fail:
+    msg: >- 
+      docker is not available
+  when: d_check.rc != 0
+
+- name: Docker service is active
+  ansible.builtin.command: 
+    cmd: systemctl is-active docker 
+  register: docker_up
+  changed_when: false
+  failed_when: false
+
+- name: Fail if inactive
+  ansible.builtin.fail:
+    msg: >- 
+      docker is not uptime
+  when: docker_up.rc != 0
+
+- name: Check docker compose is available
+  ansible.builtin.command:
+    cmd: docker compose version
+  register: dc_check
+  failed_when: false
+  changed_when: false
+
+- name: Fail if docker is not available
+  ansible.builtin.fail:
+    msg: >- 
+      Fail when docker is not available
+  when: dc_check.rc != 0
+
+- name: Create directory
+  ansible.builtin.file:
+    path: "{{ nginx_html_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Deploy custom webpage
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: "{{ nginx_html_dir }}/index.html"
+    mode: "0644"
+
+- name: Deploy docker
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: "{{ nginx_compose_dir }}/docker-compose.yml"
+    mode: "0644"
+
+- name: Start nginx
+  community.docker.docker_compose_v2:
+    project_src: "{{ nginx_compose_dir }}"
+    state: present
+
+- name: Get container information
+  community.docker.docker_container_info:
+    name: "{{ nginx_container_name }}"
+  register: nginx_info
+
+- name: Fail if the Nginx container isn't running
+  ansible.builtin.fail:
+    msg: >-
+      nginx isn't running
+  when: not nginx_info.exists or not (nginx_info.container.State.Running | default (false))
+
+- name: HTTP health check 
+  ansible.builtin.uri:
+    url: "http://127.0.0.1:{{ nginx_http_port }}"
+    status_code: [200]
+  register: nginx_healthcheck
+  changed_when: false
+  failed_when: false
+  retries: 10
+  delay: 3
+  until: (nginx_healthcheck.status | default (0)) == 200
+
+- name: Fail health guard
+  ansible.builtin.fail:
+    msg: >-
+      Failed health Check
+  when: (nginx_healthcheck.status | default(0)) != 200
