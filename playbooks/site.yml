@@ -19,3 +19,7 @@
     - name: Install and run RabbitMQ
       ansible.builtin.import_role:
         name: rabbitmq
+
+    - name: Install and run uptime_kuma
+      ansible.builtin.import_role:
+        name: uptime_kuma

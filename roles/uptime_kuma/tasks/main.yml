@@ -1,0 +1,91 @@
+#SPDX-License-Identifier: MIT-0
+---
+
+- name: Docker version check
+  ansible.builtin.command:
+    cmd: docker --version
+  register: d_check
+  changed_when: false
+  failed_when: false
+
+- name: Fail when docker version mismatch
+  ansible.builtin.fail:
+    msg: >- 
+      docker is not available
+  when: d_check.rc != 0
+
+- name: Docker service is active
+  ansible.builtin.command: 
+    cmd: systemctl is-active docker 
+  register: docker_up
+  changed_when: false
+  failed_when: false
+
+- name: Fail if inactive
+  ansible.builtin.fail:
+    msg: >- 
+      docker is not uptime
+  when: docker_up.rc != 0
+
+- name: Check docker compose is available
+  ansible.builtin.command:
+    cmd: docker compose version
+  register: dc_check
+  failed_when: false
+  changed_when: false
+
+- name: Fail if docker is not available
+  ansible.builtin.fail:
+    msg: >- 
+      Fail when docker is not available
+  when: dc_check.rc != 0
+
+- name: Create path
+  ansible.builtin.file:
+    path: "{{ uptime_kuma_data_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Deploy template
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: "{{ uptime_kuma_compose_dir }}/docker-compose.yml"
+    mode: "0644"
+
+- name: Start uptime 
+  community.docker.docker_compose_v2:
+    project_src: "{{ uptime_kuma_compose_dir }}"
+    state: present
+
+- name: Get Uptime Kuma container information
+  community.docker.docker_container_info:
+    name: "{{ uptime_kuma_container_name }}"
+  register: uptime_kuma_info
+
+- name: Fail if container isn't running
+  ansible.builtin.fail:
+    msg: >-
+      Container is not running.
+  when: not uptime_kuma_info.exists or not (uptime_kuma_info.container.State.Running | default ('false'))
+
+- name: Check Uptime Kuma web application
+  ansible.builtin.uri:
+    url: "http://127.0.0.1:{{ uptime_kuma_port }}"
+    status_code: 200
+  register: uptime_kuma_health_check
+  changed_when: false
+  failed_when: false
+  retries: 12
+  delay: 5
+  until: (uptime_kuma_health_check.status | default(0)) == 200
+
+- name: Fail if Uptime Kuma health check fails
+  ansible.builtin.fail:
+    msg: >-
+      Uptime Kuma did not return HTTP status 200
+  when: (uptime_kuma_health_check.status | default(0)) != 200
+ 
+
+  
+
+    
