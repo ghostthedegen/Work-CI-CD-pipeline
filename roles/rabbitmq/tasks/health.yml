@@ -1,0 +1,25 @@
+---
+
+- name: Get RabbitMQ container information
+  community.docker.docker_container_info: 
+    name: "{{ rabbitmq_container_name }}"
+  register: rabbit_info
+
+- name: Fail when the rabbit is not responding
+  ansible.builtin.fail:
+    msg: >-
+      RabbitMQ container does not exist or is not running
+  when: not rabbit_info.exists or not (rabbit_info.container.State.Running | default(false))
+
+- name: Check if it pongs
+  ansible.builtin.command:
+    cmd: docker exec {{ rabbitmq_container_name }} rabbitmq-diagnostics -q ping
+  register: rabbitmq_ping
+  changed_when: false
+  failed_when: false
+
+- name: Fail if rabbit doesn't pongs
+  ansible.builtin.fail:
+    msg: >- 
+      RabbitMQ is not ponging
+  when: rabbitmq_ping.rc != 0

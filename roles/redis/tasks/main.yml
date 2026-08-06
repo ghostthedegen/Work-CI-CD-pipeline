@@ -1,21 +1,25 @@
 # SPDX-License-Identifier: MIT-0
 ---
-- name: Install docker 
-  ansible.builtin.import_tasks: prerequisites.yml
-  tags:
-    - redis_prerequisites
-    - redis_install
-    - redis_health
-    - force_redis_install
+- name: redis install
+  when: "'redis' in (docker_services | default([]))"
+  block:
 
-- name: Install redis 
-  ansible.builtin.import_tasks: service.yml
-  tags:
-    - force_redis_install
-    - redis_install
+  - name: Install docker 
+    ansible.builtin.import_tasks: prerequisites.yml
+    tags:
+      - redis_prerequisites
+      - redis_install
+      - redis_health
+      - force_redis_install
 
-- name: Health check 
-  ansible.builtin.import_tasks: health.yml
-  tags:
-    - redis_health
-    - force_redis_install
+  - name: Install redis 
+    ansible.builtin.import_tasks: service.yml
+    tags:
+      - force_redis_install
+      - redis_install
+
+  - name: Health check 
+    ansible.builtin.import_tasks: health.yml
+    tags:
+      - redis_health
+      - force_redis_install
