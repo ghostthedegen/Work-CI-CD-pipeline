@@ -1,0 +1,39 @@
+---
+- name: Force install nginx
+  when: "'force_nginx_install' in ansible_run_tags"
+  block:
+
+    - name: Stop nginx
+      community.docker.docker_compose_v2:
+        project_src: "{{ nginx_compose_dir }}"
+        state: absent
+
+    - name: Delete directory
+      ansible.builtin.file:
+        path: "{{ nginx_html_dir }}"
+        state: absent
+
+- name: Create directory
+  ansible.builtin.file:
+    path: "{{ nginx_html_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Deploy custom webpage
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: "{{ nginx_html_dir }}/index.html"
+    mode: "0644"
+
+- name: Deploy docker
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: "{{ nginx_compose_dir }}/docker-compose.yml"
+    mode: "0644"
+
+- name: Start nginx
+  community.docker.docker_compose_v2:
+    project_src: "{{ nginx_compose_dir }}"
+    state: present
+
+  
