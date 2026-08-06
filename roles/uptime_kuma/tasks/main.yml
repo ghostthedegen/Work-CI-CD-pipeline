@@ -7,8 +7,10 @@
     - name: Import prerequisites
       ansible.builtin.import_tasks: prerequisites.yml
       tags:
-        - always
         - uptime_kuma_prerequisites
+        - uptime_kuma_install
+        - uptime_kuma_health
+        - force_uptime_kuma_install
 
     - name: Import service
       ansible.builtin.import_tasks: service.yml

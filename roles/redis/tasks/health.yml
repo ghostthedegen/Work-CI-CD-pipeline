@@ -1,0 +1,38 @@
+---
+
+- name: Get Redis container information
+  community.docker.docker_container_info:
+    name: "{{ redis_container_name }}"
+  register: redis_info
+
+- name: Failed when redis can't gather information
+  ansible.builtin.fail:
+    msg: >- 
+      fail when redis info is not defined
+  when: not redis_info.exists or not (redis_info.container.State.Running | default(false))
+
+- name: Check if it pongs
+  ansible.builtin.command:
+    cmd: docker exec {{ redis_container_name }} redis-cli ping
+  register: redis_ping
+  changed_when: false
+  failed_when: false
+
+- name: if it fails to pongs
+  ansible.builtin.fail:
+    msg: >- 
+      when redis doesn't pong back
+  when: redis_ping.rc != 0 or (redis_ping.stdout | trim) != "PONG"
+
+- name: Check Redis AOF is enabled
+  ansible.builtin.command:
+    cmd: docker exec {{ redis_container_name }} redis-cli CONFIG GET appendonly
+  register: redis_aof
+  changed_when: false
+  failed_when: false
+
+- name: Fail when redis_aof not verified.
+  ansible.builtin.fail:
+    msg: >- 
+      redis aof not defined
+  when: redis_aof.rc != 0 or 'yes' not in (redis_aof.stdout | default("")| trim) 
