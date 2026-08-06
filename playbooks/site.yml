@@ -27,3 +27,7 @@
     - name: Install and run nginx
       ansible.builtin.import_role:
         name: nginx
+
+    - name: Install and run Fail2ban
+      ansible.builtin.import_role:
+       name: fail2ban

@@ -1,0 +1,53 @@
+#SPDX-License-Identifier: MIT-0
+---
+fail2ban_service_name: fail2ban
+fail2ban_bantime: "10m"
+fail2ban_findtime: "10m"
+fail2ban_maxretry: 5
+fail2ban_sshd_enabled: true
+
+fail2ban_jails:
+  - name: sshd
+    enabled: true
+    port: ssh
+    logpath: /var/log/auth.log
+    maxretry: 3
+    bantime: 7200
+    findtime: 300
+
+  - name: sshd-ddos
+    enabled: true
+    port: ssh
+    logpath: /var/log/auth.log
+    maxretry: 10
+    bantime: 86400
+    findtime: 60
+    filter: sshd
+    mode: ddos
+
+  - name: nginx-http-auth
+    enabled: true
+    port: "http,https"
+    logpath: /opt/nginx/logs/error.log
+    maxretry: 5
+    bantime: 3600
+    findtime: 600
+    filter: nginx-http-auth
+
+  - name: nginx-botsearch
+    enabled: true
+    port: "http,https"
+    logpath: /opt/nginx/logs/access.log
+    maxretry: 2
+    bantime: 86400
+    findtime: 600
+    filter: nginx-botsearch
+
+  - name: nginx-limit-req
+    enabled: true
+    port: "http,https"
+    logpath: /opt/nginx/logs/error.log
+    maxretry: 10
+    bantime: 3600
+    findtime: 600
+    filter: nginx-limit-req
