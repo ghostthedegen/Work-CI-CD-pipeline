@@ -1,0 +1,40 @@
+---
+
+- name: Fail2ban service health Check
+  ansible.builtin.command:
+    cmd: systemctl is-active fail2ban
+  register: health_check
+  changed_when: false
+  failed_when: false
+
+- name: Fail if health check fail
+  ansible.builtin.fail:
+    msg: >- 
+      fail when health check fails
+  when: health_check.rc != 0
+
+- name: Fail2ban is responding
+  ansible.builtin.command:
+    cmd: fail2ban-client status
+  register: fail_status
+  changed_when: false
+  failed_when: false
+
+- name: Fail2ban is not responding
+  ansible.builtin.fail:
+    msg: >- 
+      fail is not responding
+  when: fail_status.rc != 0
+
+- name: Check SSHD jail is loaded
+  ansible.builtin.command:
+    cmd: fail2ban-client status sshd
+  register: sshd_status
+  changed_when: false
+  failed_when: false
+
+- name: Fail if SSHD jail is not loaded
+  ansible.builtin.fail:
+    msg: >-
+      Fail2ban SSHD jail is not loaded
+  when: sshd_status.rc != 0

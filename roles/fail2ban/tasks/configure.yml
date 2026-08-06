@@ -1,0 +1,11 @@
+---
+
+- name: Deploy Fail2ban configuration
+  ansible.builtin.template:
+    src: jail.local.j2
+    dest: /etc/fail2ban/jail.local
+    mode: "0644"
+  notify: Restart Fail2ban
+
+- name: Apply Fail2ban configuration changes
+  ansible.builtin.meta: flush_handlers

@@ -1,0 +1,27 @@
+---
+- name: Force install Fail2ban
+  when: "'force_fail2ban_install' in ansible_run_tags"
+  block:
+
+    - name: Stop Fail2ban
+      ansible.builtin.service:
+        name: "{{ fail2ban_service_name }}"
+        state: stopped
+        enabled: false
+
+    - name: Uninstall Fail2ban
+      ansible.builtin.apt:
+        name: fail2ban
+        state: absent
+
+- name: Install Fail2ban
+  ansible.builtin.apt:
+    name: fail2ban
+    state: present
+    update_cache: true
+
+- name: Ensure Fail2ban is running
+  ansible.builtin.service:
+    name: "{{ fail2ban_service_name }}"
+    state: started
+    enabled: true
