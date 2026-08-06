@@ -1,0 +1,7 @@
+---
+
+docker_services:
+  - redis
+  - rabbitmq
+  - uptime_kuma
+  - nginx

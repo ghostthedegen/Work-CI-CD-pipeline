@@ -5,29 +5,38 @@
   become: true
 
   tasks:
-    - name: verify ansible can connect
-      ansible.builtin.ping:
-
     - name: Install Docker
-      ansible.builtin.import_role: 
+      ansible.builtin.import_role:
         name: docker_install
+      tags:
+        - docker
 
     - name: Install Redis
       ansible.builtin.import_role:
         name: redis
+      tags:
+        - redis
 
-    - name: Install and run RabbitMQ
+    - name: Install RabbitMQ
       ansible.builtin.import_role:
         name: rabbitmq
+      tags:
+        - rabbitmq
 
-    - name: Install and run uptime_kuma
+    - name: Install Uptime Kuma
       ansible.builtin.import_role:
         name: uptime_kuma
+      tags:
+        - uptime_kuma
 
-    - name: Install and run nginx
+    - name: Install Nginx
       ansible.builtin.import_role:
         name: nginx
+      tags:
+        - nginx
 
-    - name: Install and run Fail2ban
+    - name: Install and configure Fail2ban
       ansible.builtin.import_role:
-       name: fail2ban
+        name: fail2ban
+      tags:
+        - fail2ban

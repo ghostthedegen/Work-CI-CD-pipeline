@@ -1,0 +1,28 @@
+---
+- name: Get Uptime Kuma container information
+  community.docker.docker_container_info:
+    name: "{{ uptime_kuma_container_name }}"
+  register: uptime_kuma_info
+
+- name: Fail if Uptime Kuma container is not running
+  ansible.builtin.fail:
+     msg: >-
+        Container is not running.
+  when: not uptime_kuma_info.exists or not (uptime_kuma_info.container.State.Running | default (false))
+
+- name: Check Uptime Kuma web application
+  ansible.builtin.uri:
+    url: "http://127.0.0.1:{{ uptime_kuma_port }}"
+    status_code: 200
+  register: uptime_kuma_health_check
+  changed_when: false
+  failed_when: false
+  retries: 12
+  delay: 5
+  until: (uptime_kuma_health_check.status | default(0)) == 200
+
+- name: Fail if Uptime Kuma health check fails
+  ansible.builtin.fail:
+    msg: >-
+      Uptime Kuma did not return HTTP status 200
+  when: (uptime_kuma_health_check.status | default(0)) != 200
