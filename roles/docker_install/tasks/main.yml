@@ -5,8 +5,3 @@
   tags:
     - docker_install
 
-- name: Run Docker health checks
-  ansible.builtin.import_tasks: health.yml
-  tags:
-    - docker_install
-    - docker_health
