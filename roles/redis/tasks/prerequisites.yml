@@ -1,40 +1,5 @@
 ---
-
-- name: Check Docker version
-  ansible.builtin.command:
-    cmd: docker --version
-  register: docker_check
-  changed_when: false
-  failed_when: false
-
-- name: Fail if Docker cannot be verified
-  ansible.builtin.fail:
-    msg: >-
-      Docker is not available
-  when: docker_check.rc != 0
-
-- name: Check Docker service is active
-  ansible.builtin.command:
-    cmd: systemctl is-active docker
-  register: docker_up
-  changed_when: false
-  failed_when: false
-
-- name: Fail if Docker service is inactive
-  ansible.builtin.fail:
-    msg: >-
-      Docker service is not running
-  when: docker_up.rc != 0
-
-- name: Check Docker Compose is available
-  ansible.builtin.command:
-    cmd: docker compose version
-  register: dc_check
-  changed_when: false
-  failed_when: false
-
-- name: Fail if Docker Compose is unavailable
-  ansible.builtin.fail:
-    msg: >-
-      Docker Compose is not available
-  when: dc_check.rc != 0
+- name: Validate Docker prerequisites
+  ansible.builtin.import_role:
+    name: docker_install
+    tasks_from: health
