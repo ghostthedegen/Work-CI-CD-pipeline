@@ -1,0 +1,11 @@
+---
+- name: Converge nginx
+  hosts: all
+  become: true
+
+  vars:
+    docker_services:
+      - nginx
+
+  roles:
+    - role: nginx

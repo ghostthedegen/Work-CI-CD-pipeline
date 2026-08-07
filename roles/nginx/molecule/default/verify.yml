@@ -1,0 +1,31 @@
+---
+- name: Verify Nginx
+  hosts: all
+  become: true
+
+  vars:
+    nginx_container_name: lab-nginx
+    nginx_http_port: 8080
+
+  tasks:
+    - name: Get Nginx container information
+      community.docker.docker_container_info:
+        name: "{{ nginx_container_name }}"
+      register: nginx_info
+
+    - name: Verify Nginx container is running
+      ansible.builtin.assert:
+        that:
+          - nginx_info.exists
+          - nginx_info.container.State.Running
+
+    - name: Check Nginx web page
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:{{ nginx_http_port }}"
+        status_code: 200
+      register: nginx_http
+
+    - name: Verify Nginx returns HTTP 200
+      ansible.builtin.assert:
+        that:
+          - nginx_http.status == 200
