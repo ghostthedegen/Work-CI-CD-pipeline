@@ -1,0 +1,11 @@
+---
+- name: Prepare Fail2ban test environment
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Create auth log for SSHD jail
+      ansible.builtin.file:
+        path: /var/log/auth.log
+        state: touch
+        mode: "0644"

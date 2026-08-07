@@ -1,0 +1,38 @@
+---
+- name: Verify Fail2ban
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Check Fail2ban service
+      ansible.builtin.command:
+        cmd: systemctl is-active fail2ban
+      register: fail2ban_status
+      changed_when: false
+
+    - name: Verify Fail2ban service is active
+      ansible.builtin.assert:
+        that:
+          - fail2ban_status.stdout | trim == "active"
+
+    - name: Check Fail2ban client
+      ansible.builtin.command:
+        cmd: fail2ban-client status
+      register: fail2ban_client
+      changed_when: false
+
+    - name: Verify Fail2ban client responds
+      ansible.builtin.assert:
+        that:
+          - fail2ban_client.rc == 0
+
+    - name: Check SSHD jail
+      ansible.builtin.command:
+        cmd: fail2ban-client status sshd
+      register: sshd_status
+      changed_when: false
+
+    - name: Verify SSHD jail is loaded
+      ansible.builtin.assert:
+        that:
+          - sshd_status.rc == 0

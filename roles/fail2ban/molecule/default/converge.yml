@@ -1,0 +1,7 @@
+---
+- name: Converge Fail2ban
+  hosts: all
+  become: true
+
+  roles:
+    - role: fail2ban
