@@ -1,0 +1,11 @@
+---
+- name: Converge RabbitMQ
+  hosts: all
+  become: true
+
+  vars:
+    docker_services:
+      - rabbitmq
+
+  roles:
+    - role: rabbitmq

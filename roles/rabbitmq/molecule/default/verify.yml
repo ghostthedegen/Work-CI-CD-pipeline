@@ -1,0 +1,30 @@
+---
+- name: Verify RabbitMQ
+  hosts: all
+  become: true
+
+  vars:
+    rabbitmq_container_name: rabbitmq
+
+  tasks:
+    - name: Get RabbitMQ container information
+      community.docker.docker_container_info:
+        name: "{{ rabbitmq_container_name }}"
+      register: rabbitmq_info
+
+    - name: Verify RabbitMQ container is running
+      ansible.builtin.assert:
+        that:
+          - rabbitmq_info.exists
+          - rabbitmq_info.container.State.Running
+
+    - name: Ping RabbitMQ
+      ansible.builtin.command:
+        cmd: docker exec {{ rabbitmq_container_name }} rabbitmq-diagnostics -q ping
+      register: rabbitmq_ping
+      changed_when: false
+
+    - name: Verify RabbitMQ responds
+      ansible.builtin.assert:
+        that:
+          - rabbitmq_ping.rc == 0
