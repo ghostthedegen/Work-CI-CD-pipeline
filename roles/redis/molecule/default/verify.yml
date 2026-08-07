@@ -1,0 +1,27 @@
+---
+- name: Verify Redis
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Get Redis container information
+      community.docker.docker_container_info:
+        name: redis
+      register: redis_info
+
+    - name: Verify Redis container is running
+      ansible.builtin.assert:
+        that:
+          - redis_info.exists
+          - redis_info.container.State.Running
+
+    - name: Ping Redis
+      ansible.builtin.command:
+        cmd: docker exec redis redis-cli ping
+      register: redis_ping
+      changed_when: false
+
+    - name: Verify Redis responds with PONG
+      ansible.builtin.assert:
+        that:
+          - redis_ping.stdout | trim == "PONG"

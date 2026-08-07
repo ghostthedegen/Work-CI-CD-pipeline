@@ -1,0 +1,11 @@
+---
+- name: Converge Redis
+  hosts: all
+  become: true
+
+  vars:
+    docker_services:
+      - redis
+
+  roles:
+    - role: redis
