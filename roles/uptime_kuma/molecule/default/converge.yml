@@ -1,0 +1,11 @@
+---
+- name: Converge Uptime Kuma
+  hosts: all
+  become: true
+
+  vars:
+    docker_services:
+      - uptime_kuma
+
+  roles:
+    - role: uptime_kuma

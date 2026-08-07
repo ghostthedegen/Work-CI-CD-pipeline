@@ -1,0 +1,39 @@
+---
+- name: Verify Docker
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Check Docker version
+      ansible.builtin.command:
+        cmd: docker --version
+      register: docker_version
+      changed_when: false
+
+    - name: Verify Docker is installed
+      ansible.builtin.assert:
+        that:
+          - docker_version.rc == 0
+
+    - name: Check Docker service
+      ansible.builtin.command:
+        cmd: systemctl is-active docker
+      register: docker_status
+      changed_when: false
+
+    - name: Verify Docker service is active
+      ansible.builtin.assert:
+        that:
+          - docker_status.stdout | trim == "active"
+
+    - name: Check Docker Compose
+      ansible.builtin.command:
+        cmd: docker compose version
+      register: compose_version
+      changed_when: false
+
+    - name: Verify Docker Compose is installed
+      ansible.builtin.assert:
+        that:
+          - compose_version.rc == 0
+          

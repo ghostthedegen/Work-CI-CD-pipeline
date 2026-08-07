@@ -10,7 +10,9 @@
     
 - name: Install Docker
   ansible.builtin.apt:
-    name: docker.io 
+    name: 
+      - docker.io 
+      - docker-compose-v2
     state: present
     update_cache: true
   when: dk_ver.rc != 0 

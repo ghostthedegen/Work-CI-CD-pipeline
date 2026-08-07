@@ -1,0 +1,31 @@
+---
+- name: Verify Uptime Kuma
+  hosts: all
+  become: true
+
+  vars:
+    uptime_kuma_container_name: uptime-kuma
+    uptime_kuma_port: 3001
+
+  tasks:
+    - name: Get Uptime Kuma container information
+      community.docker.docker_container_info:
+        name: "{{ uptime_kuma_container_name }}"
+      register: uptime_kuma_info
+
+    - name: Verify Uptime Kuma container is running
+      ansible.builtin.assert:
+        that:
+          - uptime_kuma_info.exists
+          - uptime_kuma_info.container.State.Running
+
+    - name: Check Uptime Kuma web application
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:{{ uptime_kuma_port }}"
+        status_code: 200
+      register: uptime_kuma_http
+
+    - name: Verify Uptime Kuma returns HTTP 200
+      ansible.builtin.assert:
+        that:
+          - uptime_kuma_http.status == 200
