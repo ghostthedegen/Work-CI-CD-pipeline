@@ -1,23 +1,12 @@
-#SPDX-License-Identifier: MIT-0
+# SPDX-License-Identifier: MIT-0
 ---
- 
-- name: Verify Version
-  ansible.builtin.command:
-    cmd: docker --version
-  register: dk_ver
-  changed_when: false
-  failed_when: false
-    
 - name: Install Docker
-  ansible.builtin.apt:
-    name: docker.io 
-    state: present
-    update_cache: true
-  when: dk_ver.rc != 0 
+  ansible.builtin.import_tasks: install.yml
+  tags:
+    - docker_install
 
-- name: Check if docker is started and running
-  ansible.builtin.service:
-    name: docker
-    state: started
-    enabled: true
-
+- name: Run Docker health checks
+  ansible.builtin.import_tasks: health.yml
+  tags:
+    - docker_install
+    - docker_health
