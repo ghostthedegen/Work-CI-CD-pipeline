@@ -1,0 +1,38 @@
+---
+# SPDX-License-Identifier: MIT-0
+
+- name: Create /opt/compose_stack
+  ansible.builtin.file:
+    path: /opt/compose_stack
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  become: true
+
+- name: Create service data directories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: "999"
+    group: "0"
+    mode: "0755"
+  loop:
+    - /opt/redis/data
+    - /opt/rabbitmq/data
+  become: true
+
+- name: Copy docker-compose.yml
+  ansible.builtin.copy:
+    src: docker-compose.yml
+    dest: /opt/compose_stack/docker-compose.yml
+    owner: root
+    group: root
+    mode: "0644"
+  become: true
+
+- name: Start the Compose stack
+  community.docker.docker_compose_v2:
+    project_src: /opt/compose_stack
+    state: present
+  become: true

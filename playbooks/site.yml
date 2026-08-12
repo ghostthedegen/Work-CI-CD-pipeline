@@ -11,18 +11,12 @@
       tags:
         - docker
 
-    - name: Install Redis
+    - name: Compose_stack
       ansible.builtin.import_role:
-        name: redis
-      tags:
-        - redis
-
-    - name: Install RabbitMQ
-      ansible.builtin.import_role:
-        name: rabbitmq
-      tags:
-        - rabbitmq
-
+        name: compose_stack
+      tags: 
+        - compose
+      
     - name: Install Uptime Kuma
       ansible.builtin.import_role:
         name: uptime_kuma

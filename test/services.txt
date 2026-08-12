@@ -1,0 +1,3 @@
+docker running
+redis running
+nginx running

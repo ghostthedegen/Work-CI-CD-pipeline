@@ -1,0 +1,421 @@
+Starting Molecule test: fail2ban
+Running attempt 1/3
+[36mINFO    [0m [32mdefault[0m ➜ [33mdiscovery[0m: scenario test matrix: dependency, cleanup, destroy, syntax, create, prepare, converge, idempotence, side_effect, verify, cleanup, destroy
+[36mINFO    [0m [32mdefault[0m ➜ [33mprerun[0m: Performing prerun with role_name_check=0...
+[35mWARNING [0m Another version of 'ansible.posix' 2.1.0 was found installed in /usr/lib/python3/dist-packages/ansible_collections, only the first one will be used, 2.2.2 (/home/ghost/.ansible/collections/ansible_collections).
+[35mWARNING [0m Another version of 'community.docker' 5.0.4 was found installed in /usr/lib/python3/dist-packages/ansible_collections, only the first one will be used, 5.2.1 (/home/ghost/.ansible/collections/ansible_collections).
+[36mINFO    [0m [32mdefault[0m ➜ [33mdependency[0m: [36mExecuting[0m
+[35mWARNING [0m [32mdefault[0m ➜ [33mdependency[0m: Missing roles requirements file: requirements.yml
+[35mWARNING [0m [32mdefault[0m ➜ [33mdependency[0m: Missing collections requirements file: collections.yml
+[35mWARNING [0m [32mdefault[0m ➜ [33mdependency[0m: [35mExecuted: 2 missing[0m [2m(Remove from test_sequence to suppress)[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mcleanup[0m: [36mExecuting[0m
+[35mWARNING [0m [32mdefault[0m ➜ [33mcleanup[0m: [35mExecuted: Missing playbook[0m [2m(Remove from test_sequence to suppress)[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mdestroy[0m: [36mExecuting[0m
+[36mINFO    [0m Sanity checks: 'docker'
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.22k-.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest[0m
+  [2m│ /home/ghost/.local/share/pipx/venvs/molecule/lib/python3.14/site-packages/mo[0m
+  [2m│   lecule_plugins/docker/playbooks/destroy.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m PLAY [Destroy]
+  [2m│[0m   *****************************************************************
+  [2m│[0m 
+  [2m│[0m TASK [Set async_dir for HOME env]
+  [2m│[0m   **********************************************
+  [2m[32m│[0m [0;32mok: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Destroy molecule instance(s)]
+  [2m│[0m   ********************************************
+  [2m[33m│[0m [0;33mchanged: [localhost] => (item=fail2ban-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Wait for instance(s) deletion to complete]
+  [2m│[0m   *******************************
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (300 retries left).
+  [2m[32m│[0m [0;32mok: [localhost] => (item=fail2ban-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Delete docker networks(s)]
+  [2m│[0m   ***********************************************
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m PLAY RECAP
+  [2m│[0m   *********************************************************************
+  [2m[33m│[0m [33mlocalhost                  : ok=3    changed=1    unreachable=0    failed=0[0m
+  [2m[33m│[0m [33m  skipped=1    rescued=0    ignored=0[0m
+  [2m│[0m 
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mdestroy[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33msyntax[0m: [36mExecuting[0m
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.22k-.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest[0m
+  [2m│ --syntax-check[0m
+  [2m│   /home/ghost/ansible-devops-lab/roles/fail2ban/molecule/default/converge.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m playbook:
+  [2m│[0m   /home/ghost/ansible-devops-lab/roles/fail2ban/molecule/default/converge.ym
+  [2m│[0m   l
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33msyntax[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mcreate[0m: [36mExecuting[0m
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.22k-.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest[0m
+  [2m│ /home/ghost/.local/share/pipx/venvs/molecule/lib/python3.14/site-packages/mo[0m
+  [2m│   lecule_plugins/docker/playbooks/create.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m PLAY [Create]
+  [2m│[0m   ******************************************************************
+  [2m│[0m 
+  [2m│[0m TASK [Set async_dir for HOME env]
+  [2m│[0m   **********************************************
+  [2m[32m│[0m [0;32mok: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Log into a Docker registry]
+  [2m│[0m   **********************************************
+  [2m[36m│[0m [0;36mskipping: [localhost] => (item=(censored due to no_log)) [0m
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Check presence of custom Dockerfiles]
+  [2m│[0m   ************************************
+  [2m[32m│[0m [0;32mok: [localhost] => (item=fail2ban-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Create Dockerfiles from image names]
+  [2m│[0m   *************************************
+  [2m[36m│[0m [0;36mskipping: [localhost] => (item=fail2ban-test) [0m
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Synchronization the context]
+  [2m│[0m   *********************************************
+  [2m[36m│[0m [0;36mskipping: [localhost] => (item=fail2ban-test) [0m
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Discover local Docker images]
+  [2m│[0m   ********************************************
+  [2m[32m│[0m [0;32mok: [localhost] => (item=unix://var/run/docker.sock)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Create docker network(s)]
+  [2m│[0m   ************************************************
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Build an Ansible compatible image (new)]
+  [2m│[0m   *********************************
+  [2m[36m│[0m [36mskipping: [localhost] =>[0m
+  [2m[36m│[0m [36m  (item=molecule_local/geerlingguy/docker-ubuntu2404-ansible:latest) [0m
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Determine the CMD directives]
+  [2m│[0m   ********************************************
+  [2m[32m│[0m [0;32mok: [localhost] => (item=fail2ban-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Create molecule instance(s)]
+  [2m│[0m   *********************************************
+  [2m[33m│[0m [0;33mchanged: [localhost] => (item=fail2ban-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Wait for instance(s) creation to complete]
+  [2m│[0m   *******************************
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) creation to complete
+  [2m│[0m   (300 retries left).
+  [2m[33m│[0m [0;33mchanged: [localhost] => (item=fail2ban-test)[0m
+  [2m│[0m 
+  [2m│[0m PLAY RECAP
+  [2m│[0m   *********************************************************************
+  [2m[33m│[0m [33mlocalhost                  : ok=6    changed=2    unreachable=0    failed=0[0m
+  [2m[33m│[0m [33m  skipped=5    rescued=0    ignored=0[0m
+  [2m│[0m 
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mcreate[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mprepare[0m: [36mExecuting[0m
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.22k-.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest[0m
+  [2m│   /home/ghost/ansible-devops-lab/roles/fail2ban/molecule/default/prepare.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m PLAY [Prepare Fail2ban test environment]
+  [2m│[0m   ***************************************
+  [2m│[0m 
+  [2m│[0m TASK [Gathering Facts]
+  [2m│[0m   *********************************************************
+  [2m[32m│[0m [0;32mok: [fail2ban-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [Create auth log for SSHD jail]
+  [2m│[0m   *******************************************
+  [2m[33m│[0m [0;33mchanged: [fail2ban-test][0m
+  [2m│[0m 
+  [2m│[0m PLAY RECAP
+  [2m│[0m   *********************************************************************
+  [2m[33m│[0m [33mfail2ban-test              : ok=2    changed=1    unreachable=0    failed=0[0m
+  [2m[33m│[0m [33m  skipped=0    rescued=0    ignored=0[0m
+  [2m│[0m 
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mprepare[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mconverge[0m: [36mExecuting[0m
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.22k-.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest[0m
+  [2m│   /home/ghost/ansible-devops-lab/roles/fail2ban/molecule/default/converge.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m PLAY [Converge Fail2ban]
+  [2m│[0m   *******************************************************
+  [2m│[0m 
+  [2m│[0m TASK [Gathering Facts]
+  [2m│[0m   *********************************************************
+  [2m[32m│[0m [0;32mok: [fail2ban-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [fail2ban : Stop Fail2ban]
+  [2m│[0m   ************************************************
+  [2m[36m│[0m [0;36mskipping: [fail2ban-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [fail2ban : Uninstall Fail2ban]
+  [2m│[0m   *******************************************
+  [2m[36m│[0m [0;36mskipping: [fail2ban-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [fail2ban : Install Fail2ban]
+  [2m│[0m   *********************************************
+  [2m[33m│[0m [0;33mchanged: [fail2ban-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [fail2ban : Ensure Fail2ban is running]
+  [2m│[0m   ***********************************
+  [2m[33m│[0m [0;33mchanged: [fail2ban-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [fail2ban : Deploy Fail2ban configuration]
+  [2m│[0m   ********************************
+  [2m[33m│[0m [0;33mchanged: [fail2ban-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [fail2ban : Apply Fail2ban configuration changes]
+  [2m│[0m   *************************
+  [2m│[0m 
+  [2m│[0m RUNNING HANDLER [fail2ban : Restart Fail2ban]
+  [2m│[0m   **********************************
+  [2m[33m│[0m [0;33mchanged: [fail2ban-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [fail2ban : Fail2ban service health Check]
+  [2m│[0m   ********************************
+  [2m[32m│[0m [0;32mok: [fail2ban-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [fail2ban : Fail if health check fail]
+  [2m│[0m   ************************************
+  [2m[36m│[0m [0;36mskipping: [fail2ban-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [fail2ban : Fail2ban is responding]
+  [2m│[0m   ***************************************
+  [2m[32m│[0m [0;32mok: [fail2ban-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [fail2ban : Fail2ban is not responding]
+  [2m│[0m   ***********************************
+  [2m[36m│[0m [0;36mskipping: [fail2ban-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [fail2ban : Check SSHD jail is loaded]
+  [2m│[0m   ************************************
+  [2m[32m│[0m [0;32mok: [fail2ban-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [fail2ban : Fail if SSHD jail is not loaded]
+  [2m│[0m   ******************************
+  [2m[36m│[0m [0;36mskipping: [fail2ban-test][0m
+  [2m│[0m 
+  [2m│[0m PLAY RECAP
+  [2m│[0m   *********************************************************************
+  [2m[33m│[0m [33mfail2ban-test              : ok=8    changed=4    unreachable=0    failed=0[0m
+  [2m[33m│[0m [33m  skipped=5    rescued=0    ignored=0[0m
+  [2m│[0m 
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mconverge[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33midempotence[0m: [36mExecuting[0m
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.22k-.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest,molecule-idempotence-notest[0m
+  [2m│   /home/ghost/ansible-devops-lab/roles/fail2ban/molecule/default/converge.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m PLAY [Converge Fail2ban]
+  [2m│[0m   *******************************************************
+  [2m│[0m 
+  [2m│[0m TASK [Gathering Facts]
+  [2m│[0m   *********************************************************
+  [2m[32m│[0m [0;32mok: [fail2ban-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [fail2ban : Stop Fail2ban]
+  [2m│[0m   ************************************************
+  [2m[36m│[0m [0;36mskipping: [fail2ban-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [fail2ban : Uninstall Fail2ban]
+  [2m│[0m   *******************************************
+  [2m[36m│[0m [0;36mskipping: [fail2ban-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [fail2ban : Install Fail2ban]
+  [2m│[0m   *********************************************
+  [2m[32m│[0m [0;32mok: [fail2ban-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [fail2ban : Ensure Fail2ban is running]
+  [2m│[0m   ***********************************
+  [2m[32m│[0m [0;32mok: [fail2ban-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [fail2ban : Deploy Fail2ban configuration]
+  [2m│[0m   ********************************
+  [2m[32m│[0m [0;32mok: [fail2ban-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [fail2ban : Apply Fail2ban configuration changes]
+  [2m│[0m   *************************
+  [2m│[0m 
+  [2m│[0m TASK [fail2ban : Fail2ban service health Check]
+  [2m│[0m   ********************************
+  [2m[32m│[0m [0;32mok: [fail2ban-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [fail2ban : Fail if health check fail]
+  [2m│[0m   ************************************
+  [2m[36m│[0m [0;36mskipping: [fail2ban-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [fail2ban : Fail2ban is responding]
+  [2m│[0m   ***************************************
+  [2m[32m│[0m [0;32mok: [fail2ban-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [fail2ban : Fail2ban is not responding]
+  [2m│[0m   ***********************************
+  [2m[36m│[0m [0;36mskipping: [fail2ban-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [fail2ban : Check SSHD jail is loaded]
+  [2m│[0m   ************************************
+  [2m[32m│[0m [0;32mok: [fail2ban-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [fail2ban : Fail if SSHD jail is not loaded]
+  [2m│[0m   ******************************
+  [2m[36m│[0m [0;36mskipping: [fail2ban-test][0m
+  [2m│[0m 
+  [2m│[0m PLAY RECAP
+  [2m│[0m   *********************************************************************
+  [2m[32m│[0m [32mfail2ban-test              : ok=7    changed=0    unreachable=0    failed=0[0m
+  [2m[32m│[0m [32m  skipped=5    rescued=0    ignored=0[0m
+  [2m│[0m 
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33midempotence[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mside_effect[0m: [36mExecuting[0m
+[35mWARNING [0m [32mdefault[0m ➜ [33mside_effect[0m: [35mExecuted: Missing playbook[0m [2m(Remove from test_sequence to suppress)[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mverify[0m: [36mExecuting[0m
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.22k-.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest[0m
+  [2m│   /home/ghost/ansible-devops-lab/roles/fail2ban/molecule/default/verify.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m PLAY [Verify Fail2ban]
+  [2m│[0m   *********************************************************
+  [2m│[0m 
+  [2m│[0m TASK [Gathering Facts]
+  [2m│[0m   *********************************************************
+  [2m[32m│[0m [0;32mok: [fail2ban-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [Check Fail2ban service]
+  [2m│[0m   **************************************************
+  [2m[32m│[0m [0;32mok: [fail2ban-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [Verify Fail2ban service is active]
+  [2m│[0m   ***************************************
+  [2m[32m│[0m [0;32mok: [fail2ban-test] => {[0m
+  [2m[32m│[0m [0;32m    "changed": false,[0m
+  [2m[32m│[0m [0;32m    "msg": "All assertions passed"[0m
+  [2m[32m│[0m [0;32m}[0m
+  [2m│[0m 
+  [2m│[0m TASK [Check Fail2ban client]
+  [2m│[0m   ***************************************************
+  [2m[32m│[0m [0;32mok: [fail2ban-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [Verify Fail2ban client responds]
+  [2m│[0m   *****************************************
+  [2m[32m│[0m [0;32mok: [fail2ban-test] => {[0m
+  [2m[32m│[0m [0;32m    "changed": false,[0m
+  [2m[32m│[0m [0;32m    "msg": "All assertions passed"[0m
+  [2m[32m│[0m [0;32m}[0m
+  [2m│[0m 
+  [2m│[0m TASK [Check SSHD jail]
+  [2m│[0m   *********************************************************
+  [2m[32m│[0m [0;32mok: [fail2ban-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [Verify SSHD jail is loaded]
+  [2m│[0m   **********************************************
+  [2m[32m│[0m [0;32mok: [fail2ban-test] => {[0m
+  [2m[32m│[0m [0;32m    "changed": false,[0m
+  [2m[32m│[0m [0;32m    "msg": "All assertions passed"[0m
+  [2m[32m│[0m [0;32m}[0m
+  [2m│[0m 
+  [2m│[0m PLAY RECAP
+  [2m│[0m   *********************************************************************
+  [2m[32m│[0m [32mfail2ban-test              : ok=7    changed=0    unreachable=0    failed=0[0m
+  [2m[32m│[0m [32m  skipped=0    rescued=0    ignored=0[0m
+  [2m│[0m 
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mverify[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mcleanup[0m: [36mExecuting[0m
+[35mWARNING [0m [32mdefault[0m ➜ [33mcleanup[0m: [35mExecuted: Missing playbook[0m [2m(Remove from test_sequence to suppress)[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mdestroy[0m: [36mExecuting[0m
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.22k-.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest[0m
+  [2m│ /home/ghost/.local/share/pipx/venvs/molecule/lib/python3.14/site-packages/mo[0m
+  [2m│   lecule_plugins/docker/playbooks/destroy.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m PLAY [Destroy]
+  [2m│[0m   *****************************************************************
+  [2m│[0m 
+  [2m│[0m TASK [Set async_dir for HOME env]
+  [2m│[0m   **********************************************
+  [2m[32m│[0m [0;32mok: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Destroy molecule instance(s)]
+  [2m│[0m   ********************************************
+  [2m[33m│[0m [0;33mchanged: [localhost] => (item=fail2ban-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Wait for instance(s) deletion to complete]
+  [2m│[0m   *******************************
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (300 retries left).
+  [2m[33m│[0m [0;33mchanged: [localhost] => (item=fail2ban-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Delete docker networks(s)]
+  [2m│[0m   ***********************************************
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m PLAY RECAP
+  [2m│[0m   *********************************************************************
+  [2m[33m│[0m [33mlocalhost                  : ok=3    changed=2    unreachable=0    failed=0[0m
+  [2m[33m│[0m [33m  skipped=1    rescued=0    ignored=0[0m
+  [2m│[0m 
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mdestroy[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mscenario[0m: Pruning extra files from scenario ephemeral directory
+[35mWARNING [0m Molecule executed 1 scenario ([35m1 missing files[0m)
+
+[1m[4mDETAILS                                                                        [0m
+[32mdefault[0m ➜ [33mdependency[0m: [35mExecuted: 2 missing[0m [2m(Remove from test_sequence to suppress)[0m
+[32mdefault[0m ➜ [33mcleanup[0m: [35mExecuted: Missing playbook[0m [2m(Remove from test_sequence to suppress)[0m
+[32mdefault[0m ➜ [33mdestroy[0m: [32mExecuted: Successful[0m
+[32mdefault[0m ➜ [33msyntax[0m: [32mExecuted: Successful[0m
+[32mdefault[0m ➜ [33mcreate[0m: [32mExecuted: Successful[0m
+[32mdefault[0m ➜ [33mprepare[0m: [32mExecuted: Successful[0m
+[32mdefault[0m ➜ [33mconverge[0m: [32mExecuted: Successful[0m
+[32mdefault[0m ➜ [33midempotence[0m: [32mExecuted: Successful[0m
+[32mdefault[0m ➜ [33mside_effect[0m: [35mExecuted: Missing playbook[0m [2m(Remove from test_sequence to suppress)[0m
+[32mdefault[0m ➜ [33mverify[0m: [32mExecuted: Successful[0m
+[32mdefault[0m ➜ [33mcleanup[0m: [35mExecuted: Missing playbook[0m [2m(Remove from test_sequence to suppress)[0m
+[32mdefault[0m ➜ [33mdestroy[0m: [32mExecuted: Successful[0m
+
+[1m[4mSCENARIO RECAP                                                                 [0m
+[32mdefault                   [0m: [33mactions=12[0m  [32msuccessful=8[0m  disabled=0  skipped=0  [35mmissing=5[0m  failed=0
+
+Molecule complete
+1m 52s
+Tests passed: fail2ban

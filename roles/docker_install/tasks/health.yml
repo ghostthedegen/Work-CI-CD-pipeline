@@ -26,7 +26,7 @@
       Fail when docker compose isn't up
   when: result.rc != 0 or (result.stdout | default ('') | trim ) != 'active'
 
-- name: Dcoker compose version
+- name: Docker compose version
   ansible.builtin.command:
     cmd: docker compose --version
   register: compose_ver

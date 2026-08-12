@@ -1,0 +1,3 @@
+ghost:devops:admin
+alice:support:user
+bob:network:admin

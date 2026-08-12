@@ -1,0 +1,4 @@
+Starting Molecule test: redis
+Running attempt 1/3
+Test timed out: redis
+Retrying in 5s...
