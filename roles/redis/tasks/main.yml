@@ -23,3 +23,9 @@
     tags:
       - redis_health
       - force_redis_install
+
+  - name: Inject Redis configuration
+    ansible.builtin.import_tasks: inject.yml
+    tags:
+      - redis
+      - redis_inject

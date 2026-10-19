@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: MIT-0
+---
+
+- name: Copy health script
+  ansible.builtin.copy:
+    src: "{{ health_check_script_src }}"
+    dest: "{{ health_check_script_dest }}"
+    mode: "0755"
+    owner: root
+    group: root
+
+- name: Run the health check
+  ansible.builtin.command:
+    cmd: "{{ health_check_script_dest }} {{ health_check_service }}"
+  register: health_check
+  changed_when: false
+  failed_when: false
+
+- name: Print Output of the result
+  ansible.builtin.debug:
+    msg: "The result: {{ health_check.stdout | replace('=', '') | replace('\n', ' ') | trim }}"
+  when: health_check is defined
+
+- name: Fail if health check did not work
+  ansible.builtin.fail:
+    msg: >-
+      Health check failed:
+      {{ health_check.stdout | default('') | trim }}
+  when: health_check.rc != 0

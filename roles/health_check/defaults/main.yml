@@ -1,0 +1,26 @@
+---
+# Main health check
+health_check_script_src: "healthcheck.sh"
+health_check_script_dest: "/usr/local/bin/healthcheck.sh"
+health_check_service: "all"
+
+# Disk monitor
+disk_monitor_script_src: "disk_monitor.sh"
+disk_monitor_script_dest: "/usr/local/bin/disk_monitor.sh"
+disk_monitor_mount_point: "/"
+disk_monitor_warning_threshold: 80
+disk_monitor_critical_threshold: 90
+
+# Log analyzer
+log_analyzer_script_src: "log_analyzer.sh"
+log_analyzer_script_dest: "/usr/local/bin/log_analyzer.sh"
+log_analyzer_log_file: "/home/ghost/devops-lab-logs"
+log_analyzer_error_threshold: 5
+log_analyzer_line_check: 1000
+log_analyzer_output: "/home/ghost/log_analyzer.log"
+
+# Service recovery
+service_recovery_script_src: "service_recovery.sh"
+service_recovery_script_dest: "/usr/local/bin/service_recovery.sh"
+service_recovery_service: "redis"
+service_recovery_log_file: "/var/log/service_recovery.log"

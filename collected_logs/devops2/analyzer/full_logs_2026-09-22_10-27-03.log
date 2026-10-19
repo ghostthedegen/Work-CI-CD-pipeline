@@ -1,0 +1,317 @@
+======================================
+DEVOPS LAB LOG ANALYZER
+======================================
+Started: 2026-09-22 10:27:03
+Directory: /home/ghost/devops-lab-logs
+Line check: 1000
+Error threshold: 5
+======================================
+
+======================================
+Checking: /home/ghost/devops-lab-logs/backup_rabbitmq_2026-09-21_14-14-13.log
+======================================
+Lines checked: 34
+Errors:        0
+Fails:         0
+Unhealthy:     0
+Drift:         0
+Warnings:      0
+[PASS] Log is clean
+
+======================================
+Checking: /home/ghost/devops-lab-logs/backup_rabbitmq_2026-09-21_14-38-18.log
+======================================
+Lines checked: 34
+Errors:        0
+Fails:         0
+Unhealthy:     0
+Drift:         0
+Warnings:      0
+[PASS] Log is clean
+
+======================================
+Checking: /home/ghost/devops-lab-logs/backup_rabbitmq_2026-09-22_10-24-10.log
+======================================
+Lines checked: 34
+Errors:        0
+Fails:         0
+Unhealthy:     0
+Drift:         0
+Warnings:      0
+[PASS] Log is clean
+
+======================================
+Checking: /home/ghost/devops-lab-logs/backup_redis_2026-09-21_14-14-10.log
+======================================
+Lines checked: 34
+Errors:        0
+Fails:         0
+Unhealthy:     0
+Drift:         0
+Warnings:      0
+[PASS] Log is clean
+
+======================================
+Checking: /home/ghost/devops-lab-logs/backup_redis_2026-09-21_14-38-15.log
+======================================
+Lines checked: 34
+Errors:        0
+Fails:         0
+Unhealthy:     0
+Drift:         0
+Warnings:      0
+[PASS] Log is clean
+
+======================================
+Checking: /home/ghost/devops-lab-logs/backup_redis_2026-09-22_10-24-06.log
+======================================
+Lines checked: 36
+Errors:        0
+Fails:         0
+Unhealthy:     0
+Drift:         0
+Warnings:      0
+[PASS] Log is clean
+
+======================================
+Checking: /home/ghost/devops-lab-logs/config_drift_rabbitmq_2026-09-21_14-15-00.log
+======================================
+Lines checked: 28
+Errors:        0
+Fails:         0
+Unhealthy:     0
+Drift:         0
+Warnings:      0
+[PASS] Log is clean
+
+======================================
+Checking: /home/ghost/devops-lab-logs/config_drift_rabbitmq_2026-09-21_14-39-00.log
+======================================
+Lines checked: 28
+Errors:        0
+Fails:         0
+Unhealthy:     0
+Drift:         0
+Warnings:      0
+[PASS] Log is clean
+
+======================================
+Checking: /home/ghost/devops-lab-logs/config_drift_rabbitmq_2026-09-22_10-25-03.log
+======================================
+Lines checked: 28
+Errors:        0
+Fails:         0
+Unhealthy:     0
+Drift:         0
+Warnings:      0
+[PASS] Log is clean
+
+======================================
+Checking: /home/ghost/devops-lab-logs/config_drift_redis_2026-09-21_14-14-56.log
+======================================
+Lines checked: 28
+Errors:        0
+Fails:         0
+Unhealthy:     0
+Drift:         0
+Warnings:      0
+[PASS] Log is clean
+
+======================================
+Checking: /home/ghost/devops-lab-logs/config_drift_redis_2026-09-21_14-38-56.log
+======================================
+Lines checked: 28
+Errors:        0
+Fails:         0
+Unhealthy:     0
+Drift:         0
+Warnings:      0
+[PASS] Log is clean
+
+======================================
+Checking: /home/ghost/devops-lab-logs/config_drift_redis_2026-09-22_10-24-59.log
+======================================
+Lines checked: 28
+Errors:        0
+Fails:         0
+Unhealthy:     0
+Drift:         0
+Warnings:      0
+[PASS] Log is clean
+
+======================================
+Checking: /home/ghost/devops-lab-logs/deployment_rollback_rabbitmq_2026-09-21_14-16-33.log
+======================================
+Lines checked: 43
+Errors:        0
+Fails:         0
+Unhealthy:     0
+Drift:         0
+Warnings:      0
+[PASS] Log is clean
+
+======================================
+Checking: /home/ghost/devops-lab-logs/deployment_rollback_redis_2026-09-21_14-16-26.log
+======================================
+Lines checked: 40
+Errors:        0
+Fails:         0
+Unhealthy:     0
+Drift:         0
+Warnings:      0
+[PASS] Log is clean
+
+======================================
+Checking: /home/ghost/devops-lab-logs/disk_monitor_2026-09-21_14-16-19.log
+======================================
+Lines checked: 14
+Errors:        0
+Fails:         0
+Unhealthy:     0
+Drift:         0
+Warnings:      0
+[PASS] Log is clean
+
+======================================
+Checking: /home/ghost/devops-lab-logs/disk_monitor_2026-09-21_14-40-17.log
+======================================
+Lines checked: 14
+Errors:        0
+Fails:         0
+Unhealthy:     0
+Drift:         0
+Warnings:      0
+[PASS] Log is clean
+
+======================================
+Checking: /home/ghost/devops-lab-logs/disk_monitor_2026-09-22_10-26-59.log
+======================================
+Lines checked: 14
+Errors:        0
+Fails:         0
+Unhealthy:     0
+Drift:         0
+Warnings:      0
+[PASS] Log is clean
+
+======================================
+Checking: /home/ghost/devops-lab-logs/health_check_all_2026-09-21_14-16-11.log
+======================================
+Lines checked: 20
+Errors:        0
+Fails:         0
+Unhealthy:     0
+Drift:         0
+Warnings:      0
+[PASS] Log is clean
+
+======================================
+Checking: /home/ghost/devops-lab-logs/health_check_all_2026-09-21_14-40-10.log
+======================================
+Lines checked: 20
+Errors:        0
+Fails:         0
+Unhealthy:     0
+Drift:         0
+Warnings:      0
+[PASS] Log is clean
+
+======================================
+Checking: /home/ghost/devops-lab-logs/health_check_all_2026-09-22_10-26-50.log
+======================================
+Lines checked: 20
+Errors:        0
+Fails:         0
+Unhealthy:     0
+Drift:         0
+Warnings:      0
+[PASS] Log is clean
+
+======================================
+Checking: /home/ghost/devops-lab-logs/inject_config_2026-09-21_14-15-11.log
+======================================
+Lines checked: 21
+Errors:        0
+Fails:         0
+Unhealthy:     0
+Drift:         0
+Warnings:      0
+[PASS] Log is clean
+
+======================================
+Checking: /home/ghost/devops-lab-logs/inject_config_2026-09-21_14-39-11.log
+======================================
+Lines checked: 21
+Errors:        0
+Fails:         0
+Unhealthy:     0
+Drift:         0
+Warnings:      0
+[PASS] Log is clean
+
+======================================
+Checking: /home/ghost/devops-lab-logs/inject_config_2026-09-22_10-25-17.log
+======================================
+Lines checked: 21
+Errors:        0
+Fails:         0
+Unhealthy:     0
+Drift:         0
+Warnings:      0
+[PASS] Log is clean
+
+======================================
+Checking: /home/ghost/devops-lab-logs/service_recovery_redis_2026-09-21_14-16-16.log
+======================================
+Lines checked: 14
+Errors:        0
+Fails:         0
+Unhealthy:     0
+Drift:         0
+Warnings:      0
+[PASS] Log is clean
+
+======================================
+Checking: /home/ghost/devops-lab-logs/service_recovery_redis_2026-09-21_14-40-15.log
+======================================
+Lines checked: 14
+Errors:        0
+Fails:         0
+Unhealthy:     0
+Drift:         0
+Warnings:      0
+[PASS] Log is clean
+
+======================================
+Checking: /home/ghost/devops-lab-logs/service_recovery_redis_2026-09-22_10-26-56.log
+======================================
+Lines checked: 14
+Errors:        0
+Fails:         0
+Unhealthy:     0
+Drift:         0
+Warnings:      0
+[PASS] Log is clean
+
+======================================
+FAILED LOGS
+======================================
+No failed logs to diagnose
+
+======================================
+LOG ANALYSIS SUMMARY
+======================================
+Files checked:       26
+Files passed:        26
+Files failed:        0
+Lines checked:       664
+Errors:              0
+Fails:               0
+Unhealthy:           0
+Drift:               0
+Warnings:            0
+Recovery failures:   0
+Total runtime:        1s
+Analyzer log:        /home/ghost/devops-lab-logs/analyzer/full_logs_2026-09-22_10-27-03.log
+======================================
+[PASS] All analyzed logs passed

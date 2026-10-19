@@ -1,0 +1,36 @@
+Creating backup directory: /home/ghost/backups
+Starting backup of /opt/redis/data...
+Creating backup archive: /home/ghost/backups/redis-data-2026-09-22_10-24-07.tar.gz
+Creating backup directory: /home/ghost/backups
+Starting backup of /opt/redis/data...
+Creating backup archive: /home/ghost/backups/redis-data-2026-09-22_10-24-07.tar.gz
+[PASS] Backup created
+[PASS] Backup created
+[PASS] Backup archive verified
+[PASS] Backup archive verified
+
+
+========================================
+========================================
+BACKUP SUMMARY
+BACKUP SUMMARY
+========================================
+========================================
+Source:      /opt/redis/data
+Source:      /opt/redis/data
+Backup:      /home/ghost/backups/redis-data-2026-09-22_10-24-07.tar.gz
+Backup:      /home/ghost/backups/redis-data-2026-09-22_10-24-07.tar.gz
+Size:        4.0K
+Size:        4.0K
+Bytes:       897
+Bytes:       897
+Duration:    0s
+Duration:    0s
+Status:      PASSED
+Status:      PASSED
+Log file:    /home/ghost/devops-lab-logs/backup_redis_2026-09-22_10-24-07.log
+Log file:    /home/ghost/devops-lab-logs/backup_redis_2026-09-22_10-24-07.log
+========================================
+========================================
+BACKUP_FILE=/home/ghost/backups/redis-data-2026-09-22_10-24-07.tar.gz
+BACKUP_FILE=/home/ghost/backups/redis-data-2026-09-22_10-24-07.tar.gz

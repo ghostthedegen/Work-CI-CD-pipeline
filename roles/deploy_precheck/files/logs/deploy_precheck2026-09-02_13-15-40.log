@@ -1,0 +1,22 @@
+===========================
+Start Time: 2026-09-02_13-15-40
+===========================
+===========================
+Start Time: 2026-09-02_13-15-40
+===========================
+[PASS] 192.168.56.111 is reachable
+[PASS] 192.168.56.112 is reachable
+[PASS] SSH connection successful
+[PASS] Available memory: 972 MB
+[PASS] SSH connection successful
+[PASS] Free disk space is 24%
+===========================
+DEPLOYMENT PRECHECK SUMMARY
+===========================
+Passed: 4
+Failed: 0
+Duration: 3s
+Log file: /home/ghost/ansible-devops-lab/roles/deploy_precheck/files/logs/deploy_precheck2026-09-02_13-15-40.log
+===========================
+No errors
+[PASS] Available memory: 949 MB

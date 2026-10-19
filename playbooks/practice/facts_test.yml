@@ -1,0 +1,64 @@
+---
+- name: Facts test
+  hosts: devops_servers
+  gather_facts: true
+
+  tasks:
+    - name: Print the OS distribution
+      ansible.builtin.debug:
+        msg: This is the OS version {{ ansible_facts["distribution"] }} 
+
+    - name: Print the memory server_size
+      ansible.builtin.debug: 
+        msg: This is the memory size {{ ansible_facts["memtotal_mb"] }} MB
+
+    - name: Set server size
+      ansible.builtin.set_fact: 
+        server_size: "{{ 'large' if ansible_facts['memtotal_mb'] >= 1600 else 'small' }}"
+
+    - name: Print if server is large
+      ansible.builtin.debug:
+        msg: The server size is large
+      when: server_size == "large"
+
+    - name: Print if server is small
+      ansible.builtin.debug:
+        msg: "The server size is {{ server_size }}"
+      when: server_size == "small"
+
+    - name: Set Redis memory limit
+      ansible.builtin.set_fact:
+        redis_memory_limit: "{{ '512m' if server_size == 'large' else '256m' }}"
+
+    - name: Print if memory size
+      ansible.builtin.debug:
+        msg: "The Redis memory limit is {{ redis_memory_limit }}"
+
+    - name: Set deployment readiness
+      ansible.builtin.set_fact:
+        deployment_ready: >-
+          {{
+            ansible_facts['distribution'] == 'Ubuntu'
+            and
+            ansible_facts['memtotal_mb'] >= 1600
+          }}
+
+    - name: Print deployment readiness
+      ansible.builtin.debug:
+        msg: "Deployment ready: {{ deployment_ready }}"
+
+    - name: Deployment profile
+      ansible.builtin.set_fact:
+        Deployment Profile: >-
+          {{
+            'production' 
+            if ansible_facts['distribution'] == 'Ubuntu'
+            and ansible_facts['memtotal_mb'] == '1600' 
+            else 'development'
+          }}
+
+    - name: Print the deployment profile
+      ansible.builtin.debug:
+        msg: "Deployment Profile: {{ Deployment Profile }}"
+
+  

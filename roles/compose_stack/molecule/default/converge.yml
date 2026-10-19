@@ -1,0 +1,7 @@
+---
+- name: Converge compose_stack
+  hosts: all
+  become: true
+
+  roles:
+    - role: compose_stack

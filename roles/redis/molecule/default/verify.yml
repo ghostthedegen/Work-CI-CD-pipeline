@@ -25,3 +25,32 @@
       ansible.builtin.assert:
         that:
           - redis_ping.stdout | trim == "PONG"
+
+    - name: Check injected Redis keys
+      ansible.builtin.command:
+        cmd: "docker exec redis redis-cli EXISTS {{ item }}"
+      loop:
+        - app:setting
+        - feature:flags
+        - service:limits
+        - ui:settings
+      register: redis_keys
+      changed_when: false
+
+    - name: Verify injected Redis keys exist
+      ansible.builtin.assert:
+        that:
+          - item.stdout | trim == "1"
+      loop: "{{ redis_keys.results }}"
+
+    - name: Run injector again in safe mode
+      ansible.builtin.command:
+        cmd: "/usr/local/bin/inject_config.sh /opt/redis/configs safe"
+      register: redis_safe_test
+      changed_when: false
+
+    - name: Verify safe mode skipped existing keys
+      ansible.builtin.assert:
+        that:
+          - "'Keys skipped: 4' in redis_safe_test.stdout"
+          - "'Keys failed:  0' in redis_safe_test.stdout"

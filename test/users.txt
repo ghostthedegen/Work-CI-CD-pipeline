@@ -1,3 +1,11 @@
 ghost:devops:admin
 alice:support:user
 bob:network:admin
+
+
+
+group_vars/all.yml            → 8000
+group_vars/devops_servers.yml → 9000
+host_vars/devops1.yml         → 10000
+play vars                     → 11000
+extra vars (-e)               → 12000

@@ -1,0 +1,45 @@
+---
+
+- name: Copy disk monitor script
+  ansible.builtin.copy:
+    src: "{{ disk_monitor_script_src }}"
+    dest: "{{ disk_monitor_script_dest }}"
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Run the script
+  ansible.builtin.command:
+    cmd: >-
+      {{ disk_monitor_script_dest }}
+      {{ disk_monitor_mount_point }}
+      {{ disk_monitor_warning_threshold }}
+      {{ disk_monitor_critical_threshold }}
+  register: script
+  changed_when: false
+  failed_when: false
+
+- name: Print script output
+  ansible.builtin.debug:
+    msg: "{{ script.stdout }}"
+
+- name: Print disk warning
+  ansible.builtin.debug:
+    msg: >-
+      Disk monitor returned a warning:
+      {{ script.stdout | default('') | trim }}
+  when: script.rc == 1
+
+- name: Fail when disk usage is critical
+  ansible.builtin.fail:
+    msg: >-
+      Disk usage is critical:
+      {{ script.stdout | default('') | trim }}
+  when: script.rc == 2
+
+- name: Fail when disk monitor script has an error
+  ansible.builtin.fail:
+    msg: >-
+      Disk monitor failed:
+      {{ script.stdout | default('') | trim }}
+  when: script.rc == 3

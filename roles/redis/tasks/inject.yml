@@ -1,0 +1,49 @@
+---
+
+- name: Create Redis config directory
+  ansible.builtin.file:
+    path: "{{ redis_config_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Copy Redis JSON configs
+  ansible.builtin.copy:
+    src: "config/"
+    dest: "{{ redis_config_dir }}/"
+    owner: root
+    group: root
+    mode: "0644"
+    directory_mode: "0755"
+
+- name: Copy injector script
+  ansible.builtin.copy:
+    src: "inject_config.sh"
+    dest: "/usr/local/bin/inject_config.sh"
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Run the injector
+  ansible.builtin.command:
+    cmd: >-
+      {{ redis_inject_script_dest }}
+      {{ redis_config_dir }}
+      {{ redis_inject_mode }}
+      {{ redis_target_keys }}
+  register: run_sh
+  failed_when: false
+  changed_when: >
+    'Set new key:' in run_sh.stdout or
+    'Force set:' in run_sh.stdout
+
+- name: Print injector result
+  ansible.builtin.debug:
+    msg: "{{ run_sh.stdout | replace('=', '') | replace('\n', ' ') | trim }}"
+  when: run_sh is defined
+
+- name: Fail when injector did not work
+  ansible.builtin.fail:
+    msg: "The Redis config injection failed"
+  when: run_sh.rc != 0

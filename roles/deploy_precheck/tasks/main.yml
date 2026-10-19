@@ -1,0 +1,39 @@
+---
+- name: Ensure DevOps log directory exists
+  ansible.builtin.file:
+    path: /var/log/devops-lab
+    state: directory
+    owner: ghost
+    group: ghost
+    mode: "0755"
+  become: true
+  
+- name: Run deploy precheck
+  ansible.builtin.command:
+    cmd: >-
+      {{ deploy_precheck_script_path }}
+      {{ deploy_precheck_target_host }}
+      {{ deploy_precheck_disk_space }}
+      {{ deploy_precheck_min_memory_mb }}
+  register: deploy
+  failed_when: false
+  changed_when: false
+  delegate_to: localhost
+  become: false
+
+- name: Print deploy precheck result
+  ansible.builtin.debug:
+    msg:
+      - "RC: {{ deploy.rc }}"
+      - "STDOUT: {{ deploy.stdout }}"
+      - "STDERR: {{ deploy.stderr }}"
+
+- name: Print the output
+  ansible.builtin.debug:
+    msg: "{{ deploy.stdout | replace('=', '') | replace('\n', ' ') | trim }}"
+  when: deploy is defined
+
+- name: Fail when deploy precheck fails
+  ansible.builtin.fail:
+    msg: "The script failed"
+  when: deploy.rc != 0

@@ -6,5 +6,11 @@ nginx_http_port: 8080
 
 nginx_compose_dir: /opt/nginx
 nginx_html_dir: /opt/nginx/html
+nginx_config_dir: "/opt/nginx/conf.d"
+nginx_config_path: "/opt/nginx/conf.d/default.conf"
 
 nginx_page_title: "DevOps Lab"
+
+nginx_server_name: "lab.local"
+nginx_upstream_host: "backend"
+nginx_upstream_port: 80

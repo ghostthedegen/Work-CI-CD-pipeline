@@ -1,0 +1,34 @@
+Starting backup of /opt/rabbitmq/data...
+Creating backup archive: /tmp/backups/rabbitmq-data-2026-09-21_14-38-17.tar.gz
+Starting backup of /opt/rabbitmq/data...
+Creating backup archive: /tmp/backups/rabbitmq-data-2026-09-21_14-38-17.tar.gz
+[PASS] Backup created
+[PASS] Backup created
+[PASS] Backup archive verified
+[PASS] Backup archive verified
+
+
+========================================
+========================================
+BACKUP SUMMARY
+BACKUP SUMMARY
+========================================
+========================================
+Source:      /opt/rabbitmq/data
+Source:      /opt/rabbitmq/data
+Backup:      /tmp/backups/rabbitmq-data-2026-09-21_14-38-17.tar.gz
+Backup:      /tmp/backups/rabbitmq-data-2026-09-21_14-38-17.tar.gz
+Size:        92K
+Size:        92K
+Bytes:       93580
+Bytes:       93580
+Duration:    0s
+Duration:    0s
+Status:      PASSED
+Log file:    /home/ghost/devops-lab-logs/backup_rabbitmq_2026-09-21_14-38-17.log
+========================================
+BACKUP_FILE=/tmp/backups/rabbitmq-data-2026-09-21_14-38-17.tar.gz
+Status:      PASSED
+Log file:    /home/ghost/devops-lab-logs/backup_rabbitmq_2026-09-21_14-38-17.log
+========================================
+BACKUP_FILE=/tmp/backups/rabbitmq-data-2026-09-21_14-38-17.tar.gz

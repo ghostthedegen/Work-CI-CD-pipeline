@@ -115,6 +115,11 @@ check_dependencies() {
     echo "error: Docker is not installed"
     exit 1
   fi
+
+  if ! command -v ansible-playbook >/dev/null 2>&1; then
+    echo "error: ansible-playbook is not installed"
+    exit 1
+  fi
 }
 
 check_dependencies
@@ -251,6 +256,108 @@ run_test() {
   return 0
 }
 
+run_deployment_readiness(){
+
+  local target_file="$LOG_DIR/deployment_readiness-${TIMESTAMP}.log"
+
+    echo
+    echo "================================="
+    echo "RUNNING DEPLOYMENT READINESS"
+    echo "================================="
+
+    if ansible-playbook "$SCRIPT_DIR/playbooks/site.yml" --tags deployment_readiness 2>&1 | tee -a "$target_file"; then
+      echo "[PASS] Deployment readiness" | tee -a "$target_file"
+      return 0
+    else
+      echo "[FAIL] Deployment readiness" | tee -a "$target_file"
+      return 1
+    fi
+}
+
+
+run_redis_inject(){
+
+  local target_file="$LOG_DIR/redis_inject-${TIMESTAMP}.log"
+
+    echo
+    echo "================================="
+    echo "RUNNING REDIS INJECT"
+    echo "================================="
+
+    if ansible-playbook "$SCRIPT_DIR/playbooks/site.yml" --tags redis_inject 2>&1 | tee -a "$target_file"; then
+      echo "[PASS] Redis inject" | tee -a "$target_file"
+      return 0
+    else
+      echo "[FAIL] Redis inject" | tee -a "$target_file"
+      return 1
+    fi
+}
+
+run_health_check(){
+
+  local target_file="$LOG_DIR/health_check-${TIMESTAMP}.log"
+
+    echo
+    echo "================================="
+    echo "RUNNING HEALTH CHECK"
+    echo "================================="
+
+    if ansible-playbook "$SCRIPT_DIR/playbooks/site.yml" --tags health_check 2>&1 | tee -a "$target_file"; then
+      echo " [PASS] Health check" | tee -a "$target_file"
+      return 0
+    else 
+      echo "[FAIL] Health check" | tee -a "$target_file"
+      return 1
+    fi
+}
+
+run_backup(){
+
+  local target_file="$LOG_DIR/backup-${TIMESTAMP}.log"
+
+    echo
+    echo "================================="
+    echo "RUNNING BACKUP"
+    echo "================================="
+
+    if ansible-playbook "$SCRIPT_DIR/playbooks/site.yml" --tags backup 2>&1 | tee -a "$target_file"; then
+      echo " [PASS] backup" | tee -a "$target_file"
+      return 0
+    else 
+      echo "[FAIL] backup" | tee -a "$target_file"
+      return 1
+    fi
+}
+
+run_deploy(){
+
+  local target_file="$LOG_DIR/deploy_precheck-${TIMESTAMP}.log"
+
+    echo
+    echo "================================="
+    echo "RUNNING DEPLOY PRECHECK"
+    echo "================================="
+
+    if ansible-playbook "$SCRIPT_DIR/playbooks/site.yml" --tags deploy_precheck 2>&1 | tee -a "$target_file"; then
+      echo " [PASS] deploy precheck" | tee -a "$target_file"
+      return 0
+    else 
+      echo "[FAIL] deploy precheck" | tee -a "$target_file"
+      return 1
+    fi
+}
+
+HEALTH_CHECK_STATUS="SKIPPED"
+DEPLOY_PRECHECK_STATUS="SKIPPED"
+BACKUP_STATUS="SKIPPED"
+DEPLOYMENT_READINESS_STATUS="SKIPPED"
+REDIS_INJECT_STATUS="SKIPPED"
+
+deploy_check_failed=0
+backup_failed=0
+deployment_readiness_failed=0
+redis_inject_failed=0
+
 passed=0
 failed=0
 
@@ -260,6 +367,24 @@ declare -A ROLE_STATUS=()
 declare total_minutes
 
 total_start_time=$(date +%s)
+
+if [[ "$ROLE" == "all" ]]; then
+
+  if run_deploy; then
+    DEPLOY_PRECHECK_STATUS="PASSED"
+  else
+    DEPLOY_PRECHECK_STATUS="FAILED"
+    deploy_check_failed=1
+  fi
+
+  if run_backup; then
+    BACKUP_STATUS="PASSED"
+  else
+    BACKUP_STATUS="FAILED"
+    backup_failed=1
+  fi
+
+fi
 
 if [[ "$ROLE" == "all" ]]; then
   for role in "${ROLES[@]}"; do
@@ -296,6 +421,35 @@ else
 
 fi
 
+if [[ "$ROLE" == "all" ]]; then
+
+  if run_deployment_readiness; then
+    DEPLOYMENT_READINESS_STATUS="PASSED"
+  else
+    DEPLOYMENT_READINESS_STATUS="FAILED"
+    deployment_readiness_failed=1
+  fi
+
+  if run_redis_inject; then
+    REDIS_INJECT_STATUS="PASSED"
+  else
+    REDIS_INJECT_STATUS="FAILED"
+    redis_inject_failed=1
+  fi
+
+fi
+
+health_check_failed=0
+
+if [[ "$ROLE" == "all" ]]; then
+  if run_health_check; then
+    HEALTH_CHECK_STATUS="PASSED"
+  else
+    HEALTH_CHECK_STATUS="FAILED"
+    health_check_failed=1
+  fi
+fi
+
 total_end_time=$(date +%s)
 
 total_duration=$((total_end_time - total_start_time))
@@ -315,15 +469,23 @@ else
 fi
 
 echo "===================================="
+echo "Health Check: $HEALTH_CHECK_STATUS"
+echo "Backup: $BACKUP_STATUS"
+echo "Deploy precheck: $DEPLOY_PRECHECK_STATUS"
+echo "Deployment readiness: $DEPLOYMENT_READINESS_STATUS"
+echo "Redis inject: $REDIS_INJECT_STATUS"
 echo "Passed: $passed"
 echo "Failed: $failed"
 echo "Total Duration: ${total_minutes}m ${total_seconds}s"
 echo "===================================="
 
-
-if (( failed > 0 )); then
-  echo " These roles failed: ${FAILED_ROLES[@]}"
-  exit 1
+if (( failed > 0 ||
+      health_check_failed > 0 ||
+      deploy_check_failed > 0 ||
+      backup_failed > 0 ||
+      deployment_readiness_failed > 0 ||
+      redis_inject_failed > 0 )); then
+    exit 1
 fi
 
 exit 0

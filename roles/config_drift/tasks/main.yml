@@ -1,0 +1,62 @@
+# SPDX-License-Identifier: MIT-0
+---
+
+- name: Validate required variables
+  ansible.builtin.fail:
+    msg: "All config drift variables must be provided"
+  when: >
+    config_drift_service | length == 0
+    or config_drift_expected_image | length == 0
+    or config_drift_expected_port | string | length == 0
+    or config_drift_data_directory | length == 0
+
+- name: Validate supported service
+  ansible.builtin.fail:
+    msg: "Service must be redis or rabbitmq"
+  when: config_drift_service not in ['redis', 'rabbitmq']
+
+- name: Copy config drift script to the server
+  ansible.builtin.copy:
+    src: "{{ config_drift_script_src }}"
+    dest: "{{ config_drift_script_dest }}"
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Run config drift script
+  ansible.builtin.command:
+    argv:
+      - "{{ config_drift_script_dest }}"
+      - "{{ config_drift_service }}"
+      - "{{ config_drift_expected_image }}"
+      - "{{ config_drift_expected_port | string }}"
+      - "{{ config_drift_data_directory }}"
+  register: cd_sh
+  changed_when: false
+  failed_when: false
+
+- name: Print config drift result
+  ansible.builtin.debug:
+    msg: "{{ cd_sh.stdout }}"
+
+- name: Report successful drift check
+  ansible.builtin.debug:
+    msg: "No configuration drift detected for {{ config_drift_service }}"
+  when: cd_sh.rc == 0
+
+- name: Fail when configuration drift or unhealthy service is detected
+  ansible.builtin.fail:
+    msg: >-
+      Configuration drift or runtime health issue detected for
+      {{ config_drift_service }}.
+      stdout: {{ cd_sh.stdout }}
+      stderr: {{ cd_sh.stderr }}
+  when: cd_sh.rc == 1
+
+- name: Fail when config drift validation could not run
+  ansible.builtin.fail:
+    msg: >-
+      Config drift validation failed because of an input or prerequisite problem.
+      stdout: {{ cd_sh.stdout }}
+      stderr: {{ cd_sh.stderr }}
+  when: cd_sh.rc == 2

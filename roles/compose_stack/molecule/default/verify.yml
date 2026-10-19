@@ -1,0 +1,66 @@
+---
+- name: Verify
+  hosts: all
+  gather_facts: false
+  become: true
+
+  tasks:
+    - name: Check Redis is running
+      ansible.builtin.command:
+        cmd: docker inspect -f '{{ "{{" }} .State.Running {{ "}}" }}' redis
+      register: redis_running
+      changed_when: false
+
+    - name: Verify Redis is running
+      ansible.builtin.assert:
+        that:
+          - redis_running.stdout == "true"
+        fail_msg: "Redis container is not running"
+
+    - name: Check Redis responds
+      ansible.builtin.command:
+        cmd: docker exec redis redis-cli ping
+      register: redis_ping
+      changed_when: false
+
+    - name: Verify Redis responds
+      ansible.builtin.assert:
+        that:
+          - redis_ping.stdout == "PONG"
+        fail_msg: "Redis did not respond with PONG"
+
+    - name: Check Redis AOF
+      ansible.builtin.command:
+        cmd: docker exec redis redis-cli CONFIG GET appendonly
+      register: redis_aof
+      changed_when: false
+
+    - name: Verify Redis AOF is enabled
+      ansible.builtin.assert:
+        that:
+          - "'yes' in redis_aof.stdout"
+        fail_msg: "Redis AOF is not enabled"
+
+    - name: Check RabbitMQ is running
+      ansible.builtin.command:
+        cmd: docker inspect -f '{{ "{{" }} .State.Running {{ "}}" }}' rabbitmq
+      register: rabbitmq_running
+      changed_when: false
+
+    - name: Verify RabbitMQ is running
+      ansible.builtin.assert:
+        that:
+          - rabbitmq_running.stdout == "true"
+        fail_msg: "RabbitMQ container is not running"
+
+    - name: Check RabbitMQ responds
+      ansible.builtin.command:
+        cmd: docker exec rabbitmq rabbitmq-diagnostics ping
+      register: rabbitmq_ping
+      changed_when: false
+
+    - name: Verify RabbitMQ responds
+      ansible.builtin.assert:
+        that:
+          - "'Ping succeeded' in rabbitmq_ping.stdout"
+        fail_msg: "RabbitMQ health check failed"

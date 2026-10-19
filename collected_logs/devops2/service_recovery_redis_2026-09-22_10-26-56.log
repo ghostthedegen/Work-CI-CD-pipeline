@@ -1,0 +1,14 @@
+=================================
+SERVICE RECOVERY STARTED
+Service: redis
+=================================
+[PASS] redis container is running
+=========================
+SERVICE RECOVERY SUMMARY
+=========================
+Service:   redis
+Passed:    1
+Failed:    0
+Recovered: 0
+=========================
+[PASS] No recovery failures

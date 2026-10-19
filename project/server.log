@@ -1,0 +1,7 @@
+INFO nginx started
+ERROR redis connection failed
+WARNING disk usage high
+INFO docker running
+ERROR postgres unavailable
+ERROR rabbitmq timeout
+INFO backup completed

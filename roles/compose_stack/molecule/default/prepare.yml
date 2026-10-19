@@ -1,0 +1,28 @@
+---
+- name: Prepare compose stack test environment
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Install Docker
+      ansible.builtin.import_role:
+        name: docker_install
+
+    - name: Install Python requests
+      ansible.builtin.apt:
+        name: python3-requests
+        state: present
+
+    - name: Configure Docker for nested container testing
+      ansible.builtin.copy:
+        dest: /etc/docker/daemon.json
+        content: |
+          {
+            "storage-driver": "vfs"
+          }
+        mode: "0644"
+
+    - name: Restart Docker
+      ansible.builtin.service:
+        name: docker
+        state: restarted

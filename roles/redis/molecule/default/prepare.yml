@@ -8,10 +8,14 @@
       ansible.builtin.import_role:
         name: docker_install
 
-    - name: Install Python requests
+    - name: Install test dependencies
       ansible.builtin.apt:
-        name: python3-requests
+        name:
+          - python3-requests
+          - docker-compose-v2
+          - jq
         state: present
+        update_cache: true
 
     - name: Configure Docker for nested container testing
       ansible.builtin.copy:

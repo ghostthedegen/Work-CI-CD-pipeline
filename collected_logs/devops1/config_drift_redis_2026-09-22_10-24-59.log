@@ -1,0 +1,28 @@
+[PASS] Docker is running
+[PASS] Supported service: redis
+[PASS] redis container exists
+[PASS] redis container is running
+Expected image: redis/redis-stack-server:latest
+Actual image:   redis/redis-stack-server:latest
+[PASS] Docker image matches expected configuration
+[PASS] Data directory exists
+Expected port: 6379
+Actual port:   6379
+[PASS] Ports match
+Starting Redis health check
+[HEALTHY] Redis is healthy
+
+========================================
+CONFIGURATION DRIFT REPORT
+========================================
+Service:          redis
+Expected image:   redis/redis-stack-server:latest
+Actual image:     redis/redis-stack-server:latest
+Expected port:    6379
+Actual port:      6379
+Data directory:   /opt/redis/data
+Passed:           11
+Drifted:          0
+Health:           HEALTHY
+Status:           NO DRIFT
+========================================

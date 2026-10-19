@@ -1,0 +1,6 @@
+---
+deployment_rollback_script_src: "deployment_rollback.sh"
+deployment_rollback_script_dest: "/usr/local/bin/deployment_rollback.sh"
+
+deployment_rollback_service: ""
+deployment_rollback_backup_file: ""

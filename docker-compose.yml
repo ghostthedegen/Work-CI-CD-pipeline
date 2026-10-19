@@ -3,6 +3,7 @@ services:
   redis:
     image: redis:7-alpine
     container_name: redis
+    command: ["redis-server", "--appendonly", "yes"]
     ports:
       - "6379:6379"
     restart: unless-stopped
@@ -13,6 +14,7 @@ services:
       interval: 10s
       timeout: 5s
       retries: 3 
+      
  
   rabbitmq:
     image: rabbitmq:4-management

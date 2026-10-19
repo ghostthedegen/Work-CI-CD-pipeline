@@ -1,0 +1,104 @@
+
+PLAY [Test connection to Ubuntu server] ****************************************
+
+TASK [health_check : Copy health script] ***************************************
+ok: [devops2]
+ok: [devops1]
+
+TASK [health_check : Run the health check] *************************************
+ok: [devops2]
+ok: [devops1]
+
+TASK [health_check : Print Output of the result] *******************************
+ok: [devops2] => {
+    "msg": "The result: DEVOPS LAB HEALTH CHECK  Started: Wed Sep  2 03:28:28 PM UTC 2026  [HEALTHY] docker [HEALTHY] redis [HEALTHY] rabbitmq [HEALTHY] nginx - HTTP status: 200 [HEALTHY] uptime_kuma - HTTP status: 302 [HEALTHY] fail2ban   HEALTH CHECK SUMMARY  Healthy:   6 Unhealthy: 0  Completed: Wed Sep  2 03:28:30 PM UTC 2026"
+}
+ok: [devops1] => {
+    "msg": "The result: DEVOPS LAB HEALTH CHECK  Started: Wed Sep  2 03:28:28 PM UTC 2026  [HEALTHY] docker [HEALTHY] redis [HEALTHY] rabbitmq [HEALTHY] nginx - HTTP status: 200 [HEALTHY] uptime_kuma - HTTP status: 302 [HEALTHY] fail2ban   HEALTH CHECK SUMMARY  Healthy:   6 Unhealthy: 0  Completed: Wed Sep  2 03:28:30 PM UTC 2026"
+}
+
+TASK [health_check : Fail if health check did not work] ************************
+skipping: [devops1]
+skipping: [devops2]
+
+TASK [health_check : Copy service recovery] ************************************
+ok: [devops1]
+ok: [devops2]
+
+TASK [health_check : Run service recovery] *************************************
+ok: [devops2]
+ok: [devops1]
+
+TASK [health_check : Print service recovery output] ****************************
+ok: [devops1] => {
+    "msg": "=================================\nSERVICE RECOVERY STARTED\nService: redis\n=================================\n[PASS] redis container is running\n=========================\nSERVICE RECOVERY SUMMARY\n=========================\nService:   redis\nPassed:    1\nFailed:    0\nRecovered: 0\n=========================\n[PASS] No recovery failures"
+}
+ok: [devops2] => {
+    "msg": "=================================\nSERVICE RECOVERY STARTED\nService: redis\n=================================\n[PASS] redis container is running\n=========================\nSERVICE RECOVERY SUMMARY\n=========================\nService:   redis\nPassed:    1\nFailed:    0\nRecovered: 0\n=========================\n[PASS] No recovery failures"
+}
+
+TASK [health_check : Fail when service recovery fails] *************************
+skipping: [devops1]
+skipping: [devops2]
+
+TASK [health_check : Fail when service recovery cannot run] ********************
+skipping: [devops1]
+skipping: [devops2]
+
+TASK [health_check : Copy disk monitor script] *********************************
+ok: [devops2]
+ok: [devops1]
+
+TASK [health_check : Run the script] *******************************************
+ok: [devops1]
+ok: [devops2]
+
+TASK [health_check : Print script output] **************************************
+ok: [devops1] => {
+    "msg": "Warning threhold is fine\n======================================\nStarting test: '2026-09-02 15:28:37'\n========================\nDISK USAGE REPORT\n========================\nMount point: '/'\nDisk usage: '76%'\nAvailable space: '2.6G'\nThreshold: 80%/90%\n========================\n========================\nTotal_time: 0\n========================\n[PASS] Threshold is within limits"
+}
+ok: [devops2] => {
+    "msg": "Warning threhold is fine\n======================================\nStarting test: '2026-09-02 15:28:37'\n========================\nDISK USAGE REPORT\n========================\nMount point: '/'\nDisk usage: '76%'\nAvailable space: '2.6G'\nThreshold: 80%/90%\n========================\n========================\nTotal_time: 0\n========================\n[PASS] Threshold is within limits"
+}
+
+TASK [health_check : Print disk warning] ***************************************
+skipping: [devops1]
+skipping: [devops2]
+
+TASK [health_check : Fail when disk usage is critical] *************************
+skipping: [devops1]
+skipping: [devops2]
+
+TASK [health_check : Fail when disk monitor script has an error] ***************
+skipping: [devops1]
+skipping: [devops2]
+
+TASK [health_check : Copy log analyzer] ****************************************
+ok: [devops1]
+ok: [devops2]
+
+TASK [health_check : Run log analyzer] *****************************************
+ok: [devops2]
+ok: [devops1]
+
+TASK [health_check : Print log analyzer output] ********************************
+ok: [devops1] => {
+    "msg": "SUCCESS: Line check has a valid number\nSUCCESS: Threshold is a valid number.\nError threshold number is accepted\nLine check number is accepted\n======================================\nStarting test: '2026-09-02 15:28:39'\n================================\nLOG ANALYSIS\n================================\nFile: '/var/log/syslog'\nLine checked: '1000'\nTotal lines: '1000'\nErrors: '0'\nWarnings: '0'\nInfo: '16'\n================================\nNo error found\nAnalysis time: 1s\n[PASS] error count is acceptable"
+}
+ok: [devops2] => {
+    "msg": "SUCCESS: Line check has a valid number\nSUCCESS: Threshold is a valid number.\nError threshold number is accepted\nLine check number is accepted\n======================================\nStarting test: '2026-09-02 15:28:39'\n================================\nLOG ANALYSIS\n================================\nFile: '/var/log/syslog'\nLine checked: '1000'\nTotal lines: '1000'\nErrors: '0'\nWarnings: '1'\nInfo: '16'\n================================\nNo error found\nAnalysis time: 1s\n[PASS] error count is acceptable"
+}
+
+TASK [health_check : Fail when error threshold is exceeded] ********************
+skipping: [devops1]
+skipping: [devops2]
+
+TASK [health_check : Fail when log analyzer cannot run] ************************
+skipping: [devops1]
+skipping: [devops2]
+
+PLAY RECAP *********************************************************************
+devops1                    : ok=12   changed=0    unreachable=0    failed=0    skipped=8    rescued=0    ignored=0   
+devops2                    : ok=12   changed=0    unreachable=0    failed=0    skipped=8    rescued=0    ignored=0   
+
+ [PASS] Health check

@@ -1,0 +1,7 @@
+{
+    "running": 0,
+    "stopped": 0,
+    "unknown": 0,
+    "stopped_services": [],
+    "healthy": true
+}

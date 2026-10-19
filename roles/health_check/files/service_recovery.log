@@ -1,0 +1,49 @@
+=================================
+SERVICE RECOVERY STARTED
+Service: docker
+=================================
+[PASS] docker is running
+=========================
+SERVICE RECOVERY SUMMARY
+=========================
+Service:   docker
+Passed:    1
+Failed:    0
+Recovered: 0
+=========================
+[PASS] No recovery failures
+=================================
+SERVICE RECOVERY STARTED
+Service: redis
+=================================
+[PASS] redis container is running
+=========================
+SERVICE RECOVERY SUMMARY
+=========================
+Service:   redis
+Passed:    1
+Failed:    0
+Recovered: 0
+=========================
+[PASS] No recovery failures
+=================================
+SERVICE RECOVERY STARTED
+Service: bananaC
+=================================
+[ERROR] Unsupported service: bananaC
+=================================
+SERVICE RECOVERY STARTED
+Service: redis
+=================================
+[FAIL] redis container is not running: restarting
+redis restart command completed
+[RECOVERED] redis container is running
+=========================
+SERVICE RECOVERY SUMMARY
+=========================
+Service:   redis
+Passed:    0
+Failed:    0
+Recovered: 1
+=========================
+[PASS] No recovery failures

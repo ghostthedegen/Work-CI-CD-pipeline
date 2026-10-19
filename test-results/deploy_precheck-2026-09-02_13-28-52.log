@@ -1,0 +1,40 @@
+
+PLAY [Test connection to Ubuntu server] ****************************************
+
+TASK [deploy_precheck : Run deploy precheck] ***********************************
+ok: [devops2 -> localhost]
+ok: [devops1 -> localhost]
+
+TASK [deploy_precheck : Print deploy precheck result] **************************
+ok: [devops1] => {
+    "msg": [
+        "RC: 0",
+        "STDOUT: ===========================\nStart Time: 2026-09-02_13-28-56\n===========================\n[PASS] 192.168.56.111 is reachable\n[PASS] SSH connection successful\n[PASS] Available memory: 985 MB\n[PASS] Free disk space is 24%\n===========================\nDEPLOYMENT PRECHECK SUMMARY\n===========================\nPassed: 4\nFailed: 0\nDuration: 4s\nLog file: /home/ghost/ansible-devops-lab/roles/deploy_precheck/files/logs/deploy_precheck2026-09-02_13-28-56.log\n===========================\nNo errors",
+        "STDERR: "
+    ]
+}
+ok: [devops2] => {
+    "msg": [
+        "RC: 0",
+        "STDOUT: ===========================\nStart Time: 2026-09-02_13-28-56\n===========================\n[PASS] 192.168.56.112 is reachable\n[PASS] SSH connection successful\n[PASS] Available memory: 952 MB\n[PASS] Free disk space is 24%\n===========================\nDEPLOYMENT PRECHECK SUMMARY\n===========================\nPassed: 4\nFailed: 0\nDuration: 3s\nLog file: /home/ghost/ansible-devops-lab/roles/deploy_precheck/files/logs/deploy_precheck2026-09-02_13-28-56.log\n===========================\nNo errors",
+        "STDERR: "
+    ]
+}
+
+TASK [deploy_precheck : Print the output] **************************************
+ok: [devops1] => {
+    "msg": "Start Time: 2026-09-02_13-28-56  [PASS] 192.168.56.111 is reachable [PASS] SSH connection successful [PASS] Available memory: 985 MB [PASS] Free disk space is 24%  DEPLOYMENT PRECHECK SUMMARY  Passed: 4 Failed: 0 Duration: 4s Log file: /home/ghost/ansible-devops-lab/roles/deploy_precheck/files/logs/deploy_precheck2026-09-02_13-28-56.log  No errors"
+}
+ok: [devops2] => {
+    "msg": "Start Time: 2026-09-02_13-28-56  [PASS] 192.168.56.112 is reachable [PASS] SSH connection successful [PASS] Available memory: 952 MB [PASS] Free disk space is 24%  DEPLOYMENT PRECHECK SUMMARY  Passed: 4 Failed: 0 Duration: 3s Log file: /home/ghost/ansible-devops-lab/roles/deploy_precheck/files/logs/deploy_precheck2026-09-02_13-28-56.log  No errors"
+}
+
+TASK [deploy_precheck : Fail when deploy precheck fails] ***********************
+skipping: [devops1]
+skipping: [devops2]
+
+PLAY RECAP *********************************************************************
+devops1                    : ok=3    changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+devops2                    : ok=3    changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+
+ [PASS] deploy precheck

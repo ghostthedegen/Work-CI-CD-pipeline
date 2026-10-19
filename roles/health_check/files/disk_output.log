@@ -1,0 +1,56 @@
+======================================
+Starting test: '2026-09-01 10:04:14'
+========================
+DISK USAGE REPORT
+========================
+Mount point: '/'
+Disk usage: '13%'
+Available space: '101G'
+Threshold: 80 / 90
+========================
+========================
+Total_time: 0
+========================
+[PASS] Threshold is within limits
+======================================
+Starting test: '2026-09-01 10:04:51'
+========================
+DISK USAGE REPORT
+========================
+Mount point: '/'
+Disk usage: '13%'
+Available space: '101G'
+Threshold: 80%  / 90%
+========================
+========================
+Total_time: 0
+========================
+[PASS] Threshold is within limits
+======================================
+Starting test: '2026-09-01 10:05:05'
+========================
+DISK USAGE REPORT
+========================
+Mount point: '/'
+Disk usage: '13%'
+Available space: '101G'
+Threshold: 80%/90%
+========================
+========================
+Total_time: 0
+========================
+[PASS] Threshold is within limits
+======================================
+Starting test: '2026-09-01 10:07:29'
+========================
+DISK USAGE REPORT
+========================
+Mount point: '/'
+Disk usage: '13%'
+Available space: '101G'
+Threshold: 1%/99%
+========================
+========================
+Total_time: 0
+========================
+[WARNING] Disk usage has reached the warning threshold

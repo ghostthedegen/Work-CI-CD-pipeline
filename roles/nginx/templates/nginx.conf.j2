@@ -1,0 +1,8 @@
+server {
+    listen 80;
+    server_name {{ nginx_server_name }};
+
+    location / {
+        proxy_pass http://{{ nginx_upstream_host }}:{{ nginx_upstream_port }};
+    }
+}

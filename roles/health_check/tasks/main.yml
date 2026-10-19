@@ -1,0 +1,14 @@
+---
+
+- name: Run Health check 
+  ansible.builtin.import_tasks: health_check.yml
+
+- name: Run Service recovery
+  ansible.builtin.import_tasks: service_recovery.yml
+
+- name: Run Disk check  
+  ansible.builtin.import_tasks: disk.yml
+
+- name: Run Log analyzer  
+  ansible.builtin.import_tasks: log_analyzer.yml
+

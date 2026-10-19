@@ -1,0 +1,11 @@
+{
+    "info": 3,
+    "warning": 1,
+    "error": 3,
+    "critical": true,
+    "error_messages": [
+        "ERROR redis connection failed",
+        "ERROR postgres unavailable",
+        "ERROR rabbitmq timeout"
+    ]
+}

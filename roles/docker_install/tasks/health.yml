@@ -13,18 +13,21 @@
       Fail when docker compose doesn't confirm the version
   when: docker_version.rc != 0
 
-- name: Check if docker is running
-  ansible.builtin.command:
-    cmd: systemctl is-active docker 
-  register: result
-  changed_when: false
-  failed_when: false
+- name: Verify Docker service
+  block: 
+  
+  - name: Check if docker is running
+    ansible.builtin.command:
+      cmd: systemctl is-active docker 
+    register: result
+    changed_when: false
+    failed_when: false
 
-- name: fail when docker compose isn't running
-  ansible.builtin.fail:
-    msg: >- 
-      Fail when docker compose isn't up
-  when: result.rc != 0 or (result.stdout | default ('') | trim ) != 'active'
+  - name: fail when docker compose isn't running
+    ansible.builtin.fail:
+      msg: >- 
+        Fail when docker compose isn't up
+    when: result.rc != 0 or (result.stdout | default ('') | trim ) != 'active'
 
 - name: Docker compose version
   ansible.builtin.command:

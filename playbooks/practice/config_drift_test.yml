@@ -1,0 +1,16 @@
+---
+- name: Test configuration drift role
+  hosts: devops_servers
+  gather_facts: false
+  become: true
+
+  tasks:
+
+    - name: Test Redis configuration drift
+      ansible.builtin.include_role:
+        name: config_drift
+      vars:
+        config_drift_service: redis
+        config_drift_expected_image: "redis/redis-stack-server:latest"
+        config_drift_expected_port: "6379"
+        config_drift_data_directory: "/opt/redis/data"

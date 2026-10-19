@@ -1,0 +1,21 @@
+Processed configuration file: app:setting
+PASS: 'app_setting.json' contains valid JSON
+Skipped existing: app:setting
+Processed configuration file: feature:flags
+PASS: 'feature_flags.json' contains valid JSON
+Skipped existing: feature:flags
+Processed configuration file: service:limits
+PASS: 'service_limits.json' contains valid JSON
+Skipped existing: service:limits
+Processed configuration file: ui:settings
+PASS: 'ui_settings.json' contains valid JSON
+Skipped existing: ui:settings
+
+=== Injection Summary ===
+Keys set:     0
+Keys skipped: 4
+Keys failed:  0
+Duration:     1s
+Log file:     /home/ghost/devops-lab-logs/inject_config_2026-09-22_10-25-17.log
+Config injection complete
+==========================

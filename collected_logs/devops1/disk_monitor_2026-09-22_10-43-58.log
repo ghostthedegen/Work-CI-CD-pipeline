@@ -1,0 +1,14 @@
+======================================
+Starting test: '2026-09-22 10:43:58'
+========================
+DISK USAGE REPORT
+========================
+Mount point: '/'
+Disk usage: '77%'
+Available space: '2.6G'
+Threshold: 80%/90%
+========================
+========================
+Total_time: 0
+========================
+[PASS] Threshold is within limits

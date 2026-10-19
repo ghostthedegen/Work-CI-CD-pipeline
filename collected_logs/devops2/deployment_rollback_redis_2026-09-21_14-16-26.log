@@ -1,0 +1,40 @@
+Starting rollback for: redis
+redis is up and running
+Backup file exists: /tmp/backups/redis-data-2026-09-21_14-14-10.tar.gz
+Backup archive is valid
+Restore directory created: /tmp/rollback-redis
+Extraction succeeded
+Restore directory contains files
+Restore source found: /tmp/rollback-redis/data
+Live data directory found: /opt/redis/data
+Stopping redis container
+redis stop command completed
+redis successfully stopped
+Safety backup created: /tmp/redis-pre-rollback-2026-09-21_14-16-26.tar.gz
+Safety backup file exists: /tmp/redis-pre-rollback-2026-09-21_14-16-26.tar.gz
+Safety backup verified
+Current live data cleared
+Live data directory is empty
+Backup data copied to /opt/redis/data
+Backup data restored successfully
+Starting redis again
+redis start command completed
+redis successfully started
+Redis health check passed
+Health check passed - no safety recovery needed
+Cleaning temporary restore directory: /tmp/rollback-redis
+Restore directory cleaned up
+
+================================================
+ROLLBACK SUMMARY
+================================================
+Service:                     redis
+Rollback backup:             /tmp/backups/redis-data-2026-09-21_14-14-10.tar.gz
+Live data directory:         /opt/redis/data
+Was running before rollback: true
+Safety backup:               /tmp/redis-pre-rollback-2026-09-21_14-16-26.tar.gz
+Temporary restore directory: /tmp/rollback-redis
+Duration:                    2s
+Safety recovery used:        false
+================================================
+Rollback completed successfully

@@ -1,0 +1,118 @@
+---
+- name: Filter practice
+  hosts: devops_servers
+  gather_facts: false
+
+  vars:
+    app_name: redis
+
+    services:
+    - redis
+    - nginx
+    - rabbitmq
+    - uptime_kuma
+
+    services_with_duplicates:
+    - redis
+    - nginx
+    - redis
+    - rabbitmq
+    - nginx
+
+    services_info:
+    - name: redis
+      port: 6379
+    - name: nginx
+      port: 80
+    - name: rabbitmq
+      port: 5672
+
+    numbers:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+
+    redis_defaults:
+      port: 6379
+      memory: 256m
+      persistence: true
+
+    redis_override:
+      memory: 512m
+
+    app_config:
+      name: redis
+      port: 6379
+      enabled: true
+    
+    service_ports:
+      redis: 6379
+      nginx: 80
+      rabbitmq: 5672
+
+    server_name: "DEV-REDIS-01"
+
+    json_config: '{"name":"nginx","port":80,"enabled":true}'
+
+  tasks:
+    - name: Print app name
+      ansible.builtin.debug:
+        msg: "Application: {{ app_name | upper }}"
+
+    - name: Print service count
+      ansible.builtin.debug:
+        msg: "Number of services:: {{ services | length }}"
+
+    - name: Print joined services
+      ansible.builtin.debug:
+        msg: "Services: {{ services | join(', ') }}"
+        
+    - name: Print unique services
+      ansible.builtin.debug:
+        msg: "unique services: {{ services_with_duplicates | unique }}"
+
+    - name: Print service sorted
+      ansible.builtin.debug:
+        msg: "service sorted: {{ services | sort }}"
+
+    - name: Print redis port
+      ansible.builtin.debug:
+        msg: "redis port: {{ redis_port | default(6379) }}:"
+
+    - name: Print Service info  
+      ansible.builtin.debug:
+        msg: "Service info {{ services_info | map(attribute='name') | list }}"
+
+    - name: Print Number 
+      ansible.builtin.debug:
+        msg: "Number info {{ numbers | select('even') | list }}"
+    
+    - name: Print Number 
+      ansible.builtin.debug:
+        msg: "Number info {{ services_info | selectattr('port', 'gt', 1000) | list}}"
+
+    - name: Combine redis
+      ansible.builtin.debug:
+        msg: "Redis combine {{ redis_defaults | combine(redis_override) }}"
+
+    - name: Print Number to json
+      ansible.builtin.debug:
+        msg: "app config {{ app_config | to_json}}"
+
+    - name: Print Number from json
+      ansible.builtin.debug:
+        msg: "json config {{ json_config | from_json }}"
+
+    - name: Replace server name
+      ansible.builtin.debug:
+        msg: "server name {{ server_name | regex_replace ('DEV-', 'PROD-') }}"
+
+    - name: Print Number from json
+      ansible.builtin.debug:
+        msg: "service port {{ service_ports | dict2items }}"
+
+    
+    

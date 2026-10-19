@@ -3,9 +3,17 @@
   hosts: all
   become: true
 
-  vars:
-    docker_services:
-      - redis
+  tasks:
+    - name: Start Redis with compose stack
+      ansible.builtin.import_role:
+        name: compose_stack
 
-  roles:
-    - role: redis
+    - name: Run Redis health check
+      ansible.builtin.import_role:
+        name: redis
+        tasks_from: health.yml
+
+    - name: Inject Redis configuration
+      ansible.builtin.import_role:
+        name: redis
+        tasks_from: inject.yml

@@ -1,0 +1,28 @@
+
+PLAY [Test connection to Ubuntu server] ****************************************
+
+TASK [backup : Copy backup script] *********************************************
+ok: [devops1]
+ok: [devops2]
+
+TASK [backup : Run backup script] **********************************************
+changed: [devops2]
+changed: [devops1]
+
+TASK [backup : Print backup result] ********************************************
+ok: [devops1] => {
+    "msg": "Starting backup of /opt...\nCreating backup archive: /tmp/backups/opt-2026-09-02_13-29-04.tar.gz\n[PASS] Backup created\n[PASS] Backup archive verified\n\n========================================\nBACKUP SUMMARY\n========================================\nSource:      /opt\nBackup:      /tmp/backups/opt-2026-09-02_13-29-04.tar.gz\nSize:        80K\nBytes:       81885\nDuration:    1s\nStatus:      PASSED\nLog file:    /usr/local/bin/logs/backup_2026-09-02_13-29-04.log\n========================================"
+}
+ok: [devops2] => {
+    "msg": "Starting backup of /opt...\nCreating backup archive: /tmp/backups/opt-2026-09-02_13-29-04.tar.gz\n[PASS] Backup created\n[PASS] Backup archive verified\n\n========================================\nBACKUP SUMMARY\n========================================\nSource:      /opt\nBackup:      /tmp/backups/opt-2026-09-02_13-29-04.tar.gz\nSize:        84K\nBytes:       82204\nDuration:    1s\nStatus:      PASSED\nLog file:    /usr/local/bin/logs/backup_2026-09-02_13-29-04.log\n========================================"
+}
+
+TASK [backup : Fail when backup did not complete] ******************************
+skipping: [devops1]
+skipping: [devops2]
+
+PLAY RECAP *********************************************************************
+devops1                    : ok=3    changed=1    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+devops2                    : ok=3    changed=1    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+
+ [PASS] backup

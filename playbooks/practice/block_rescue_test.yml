@@ -1,0 +1,41 @@
+---
+- name: Block rescue test
+  hosts: devops_servers
+  gather_facts: false
+
+  tasks:
+    - name: Test deployment handling
+      block:
+        - name: Start deployment
+          ansible.builtin.debug:
+            msg: "Starting deployment"
+
+        - name: Run fake command
+          ansible.builtin.command:
+            cmd: fake_command
+          register: fc
+          changed_when: false
+          failed_when: false
+
+        - name: Fail for rescue
+          ansible.builtin.fail:
+            msg: "fc didn't work"
+          when: fc.rc != 0
+
+      rescue:
+        - name: Start recovery
+          ansible.builtin.debug:
+            msg: "Deployment failed - starting recovery"
+
+        - name: Print failed task
+          ansible.builtin.debug:
+            msg: "Failed task: {{ ansible_failed_task.name }}"
+
+        - name: Print failed task
+          ansible.builtin.debug:
+            msg: "Failed task: {{ ansible_failed_result.msg }}"
+
+      always:
+        - name: Deployment end
+          ansible.builtin.debug:
+            msg: "Deployment process finished"

@@ -1,0 +1,42 @@
+---
+- name: Copy log analyzer
+  ansible.builtin.copy:
+    src: "{{ log_analyzer_script_src }}"
+    dest: "{{ log_analyzer_script_dest }}"
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Run log analyzer
+  ansible.builtin.command:
+    cmd: >-
+      {{ log_analyzer_script_dest }}
+      {{ log_analyzer_log_file }}
+      {{ log_analyzer_error_threshold }}
+      {{ log_analyzer_line_check }}
+      {{ log_analyzer_output }}
+  register: log
+  changed_when: false
+  failed_when: false
+
+- name: Show log analyzer result
+  ansible.builtin.debug:
+    msg:
+      - "Return code: {{ log.rc }}"
+      - "STDOUT: {{ log.stdout }}"
+      - "STDERR: {{ log.stderr }}"
+
+- name: Fail when error threshold is exceeded
+  ansible.builtin.fail:
+    msg: >-
+      Log analysis completed, but the error threshold was exceeded.
+      {{ log.stdout }}
+  when: log.rc == 1
+
+- name: Fail when log analyzer cannot run
+  ansible.builtin.fail:
+    msg: >-
+      The log analyzer could not complete successfully.
+      stdout={{ log.stdout }}
+      stderr={{ log.stderr }}
+  when: log.rc == 2

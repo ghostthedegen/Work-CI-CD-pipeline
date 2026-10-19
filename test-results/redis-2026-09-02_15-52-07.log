@@ -1,0 +1,2576 @@
+Starting Molecule test: redis
+Running attempt 1/5
+[36mINFO    [0m [32mdefault[0m ➜ [33mdiscovery[0m: scenario test matrix: dependency, cleanup, destroy, syntax, create, prepare, converge, idempotence, side_effect, verify, cleanup, destroy
+[36mINFO    [0m [32mdefault[0m ➜ [33mprerun[0m: Performing prerun with role_name_check=0...
+[35mWARNING [0m Another version of 'ansible.posix' 2.1.0 was found installed in /usr/lib/python3/dist-packages/ansible_collections, only the first one will be used, 2.2.2 (/home/ghost/.ansible/collections/ansible_collections).
+[35mWARNING [0m Another version of 'community.docker' 5.0.4 was found installed in /usr/lib/python3/dist-packages/ansible_collections, only the first one will be used, 5.2.1 (/home/ghost/.ansible/collections/ansible_collections).
+[36mINFO    [0m [32mdefault[0m ➜ [33mdependency[0m: [36mExecuting[0m
+[35mWARNING [0m [32mdefault[0m ➜ [33mdependency[0m: Missing roles requirements file: requirements.yml
+[35mWARNING [0m [32mdefault[0m ➜ [33mdependency[0m: Missing collections requirements file: collections.yml
+[35mWARNING [0m [32mdefault[0m ➜ [33mdependency[0m: [35mExecuted: 2 missing[0m [2m(Remove from test_sequence to suppress)[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mcleanup[0m: [36mExecuting[0m
+[35mWARNING [0m [32mdefault[0m ➜ [33mcleanup[0m: [35mExecuted: Missing playbook[0m [2m(Remove from test_sequence to suppress)[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mdestroy[0m: [36mExecuting[0m
+[36mINFO    [0m Sanity checks: 'docker'
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.NPtG.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest[0m
+  [2m│ /home/ghost/.local/share/pipx/venvs/molecule/lib/python3.14/site-packages/mo[0m
+  [2m│   lecule_plugins/docker/playbooks/destroy.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m PLAY [Destroy]
+  [2m│[0m   *****************************************************************
+  [2m│[0m 
+  [2m│[0m TASK [Set async_dir for HOME env]
+  [2m│[0m   **********************************************
+  [2m[32m│[0m [0;32mok: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Destroy molecule instance(s)]
+  [2m│[0m   ********************************************
+  [2m[33m│[0m [0;33mchanged: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Wait for instance(s) deletion to complete]
+  [2m│[0m   *******************************
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (300 retries left).
+  [2m[32m│[0m [0;32mok: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Delete docker networks(s)]
+  [2m│[0m   ***********************************************
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m PLAY RECAP
+  [2m│[0m   *********************************************************************
+  [2m[33m│[0m [33mlocalhost                  : ok=3    changed=1    unreachable=0    failed=0[0m
+  [2m[33m│[0m [33m  skipped=1    rescued=0    ignored=0[0m
+  [2m│[0m 
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mdestroy[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33msyntax[0m: [36mExecuting[0m
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.NPtG.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest[0m
+  [2m│ --syntax-check[0m
+  [2m│   /home/ghost/ansible-devops-lab/roles/redis/molecule/default/converge.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m playbook:
+  [2m│[0m   /home/ghost/ansible-devops-lab/roles/redis/molecule/default/converge.yml
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33msyntax[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mcreate[0m: [36mExecuting[0m
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.NPtG.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest[0m
+  [2m│ /home/ghost/.local/share/pipx/venvs/molecule/lib/python3.14/site-packages/mo[0m
+  [2m│   lecule_plugins/docker/playbooks/create.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m PLAY [Create]
+  [2m│[0m   ******************************************************************
+  [2m│[0m 
+  [2m│[0m TASK [Set async_dir for HOME env]
+  [2m│[0m   **********************************************
+  [2m[32m│[0m [0;32mok: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Log into a Docker registry]
+  [2m│[0m   **********************************************
+  [2m[36m│[0m [0;36mskipping: [localhost] => (item=(censored due to no_log)) [0m
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Check presence of custom Dockerfiles]
+  [2m│[0m   ************************************
+  [2m[32m│[0m [0;32mok: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Create Dockerfiles from image names]
+  [2m│[0m   *************************************
+  [2m[36m│[0m [0;36mskipping: [localhost] => (item=redis-test) [0m
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Synchronization the context]
+  [2m│[0m   *********************************************
+  [2m[36m│[0m [0;36mskipping: [localhost] => (item=redis-test) [0m
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Discover local Docker images]
+  [2m│[0m   ********************************************
+  [2m[32m│[0m [0;32mok: [localhost] => (item=unix://var/run/docker.sock)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Create docker network(s)]
+  [2m│[0m   ************************************************
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Build an Ansible compatible image (new)]
+  [2m│[0m   *********************************
+  [2m[36m│[0m [36mskipping: [localhost] =>[0m
+  [2m[36m│[0m [36m  (item=molecule_local/geerlingguy/docker-ubuntu2404-ansible:latest) [0m
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Determine the CMD directives]
+  [2m│[0m   ********************************************
+  [2m[32m│[0m [0;32mok: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Create molecule instance(s)]
+  [2m│[0m   *********************************************
+  [2m[33m│[0m [0;33mchanged: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Wait for instance(s) creation to complete]
+  [2m│[0m   *******************************
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) creation to complete
+  [2m│[0m   (300 retries left).
+  [2m[33m│[0m [0;33mchanged: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m PLAY RECAP
+  [2m│[0m   *********************************************************************
+  [2m[33m│[0m [33mlocalhost                  : ok=6    changed=2    unreachable=0    failed=0[0m
+  [2m[33m│[0m [33m  skipped=5    rescued=0    ignored=0[0m
+  [2m│[0m 
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mcreate[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mprepare[0m: [36mExecuting[0m
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.NPtG.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest[0m
+  [2m│   /home/ghost/ansible-devops-lab/roles/redis/molecule/default/prepare.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m PLAY [Prepare Redis test environment]
+  [2m│[0m   ******************************************
+  [2m│[0m 
+  [2m│[0m TASK [Gathering Facts]
+  [2m│[0m   *********************************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : Verify Version]
+  [2m│[0m   *****************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : Install Docker]
+  [2m│[0m   *****************************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : Check if docker is started and running]
+  [2m│[0m   *****************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : Docker version]
+  [2m│[0m   *****************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : fail when docker can't verify version]
+  [2m│[0m   ******************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : Check if docker is running]
+  [2m│[0m   *****************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : fail when docker compose isn't running]
+  [2m│[0m   *****************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : Docker compose version]
+  [2m│[0m   *********************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : fail when docker compose can't verify version]
+  [2m│[0m   **********
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [Install test dependencies]
+  [2m│[0m   ***********************************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [Configure Docker for nested container testing]
+  [2m│[0m   ***************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [Restart Docker]
+  [2m│[0m   **********************************************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m PLAY RECAP
+  [2m│[0m   *********************************************************************
+  [2m[33m│[0m [33mredis-test                 : ok=10   changed=5    unreachable=0    failed=0[0m
+  [2m[33m│[0m [33m  skipped=3    rescued=0    ignored=0[0m
+  [2m│[0m 
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mprepare[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mconverge[0m: [36mExecuting[0m
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.NPtG.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest[0m
+  [2m│   /home/ghost/ansible-devops-lab/roles/redis/molecule/default/converge.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m PLAY [Converge Redis]
+  [2m│[0m   **********************************************************
+  [2m│[0m 
+  [2m│[0m TASK [Gathering Facts]
+  [2m│[0m   *********************************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Docker compose version]
+  [2m│[0m   **********************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Docker compose is not installed]
+  [2m│[0m   *************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Get docker compose information]
+  [2m│[0m   **************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Failed when docker info can't be verified]
+  [2m│[0m   ***************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Create /opt/compose_stack]
+  [2m│[0m   *******************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Create service data directories]
+  [2m│[0m   *************************
+  [2m[33m│[0m [33mchanged: [redis-test] => (item={'path': '/opt/redis/data', 'owner': '999',[0m
+  [2m[33m│[0m [33m  'group': '0'})[0m
+  [2m[33m│[0m [33mchanged: [redis-test] => (item={'path': '/opt/rabbitmq/data', 'owner':[0m
+  [2m[33m│[0m [33m  '999', 'group': '0'})[0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Deploy docker-compose.yml]
+  [2m│[0m   *******************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Start the Compose stack]
+  [2m│[0m   *********************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Get Redis container information]
+  [2m│[0m   *********************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Failed when redis can't gather information]
+  [2m│[0m   **********************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Check if it pongs]
+  [2m│[0m   ***********************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : if it fails to pongs]
+  [2m│[0m   ********************************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Check Redis AOF is enabled]
+  [2m│[0m   **************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Fail when redis_aof not verified.]
+  [2m│[0m   *******************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Create Redis config directory]
+  [2m│[0m   ***********************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Copy Redis JSON configs]
+  [2m│[0m   *****************************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Copy injector script]
+  [2m│[0m   ********************************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Run the injector]
+  [2m│[0m   ************************************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Print injector result]
+  [2m│[0m   *******************************************
+  [2m[32m│[0m [0;32mok: [redis-test] => {[0m
+  [2m[32m│[0m [32m    "msg": "Processed configuration file: app:setting PASS:[0m
+  [2m[32m│[0m [32m  'app_setting.json' contains valid JSON Set new key: app:setting Processed[0m
+  [2m[32m│[0m [32m  configuration file: feature:flags PASS: 'feature_flags.json' contains[0m
+  [2m[32m│[0m [32m  valid JSON Set new key: feature:flags Processed configuration file:[0m
+  [2m[32m│[0m [32m  service:limits PASS: 'service_limits.json' contains valid JSON Set new[0m
+  [2m[32m│[0m [32m  key: service:limits Processed configuration file: ui:settings PASS:[0m
+  [2m[32m│[0m [32m  'ui_settings.json' contains valid JSON Set new key: ui:settings  [0m
+  [2m[32m│[0m [32m  Injection Summary  Keys set:     4 Keys skipped: 0 Keys failed:  0[0m
+  [2m[32m│[0m [32m  Duration:     2s Log file:    [0m
+  [2m[32m│[0m [32m  /usr/local/bin/logs/inject_config_2026-09-02_16-05-09.log Config[0m
+  [2m[32m│[0m [32m  injection complete"[0m
+  [2m[32m│[0m [0;32m}[0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Fail when injector did not work]
+  [2m│[0m   *********************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m PLAY RECAP
+  [2m│[0m   *********************************************************************
+  [2m[33m│[0m [33mredis-test                 : ok=15   changed=8    unreachable=0    failed=0[0m
+  [2m[33m│[0m [33m  skipped=6    rescued=0    ignored=0[0m
+  [2m│[0m 
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mconverge[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33midempotence[0m: [36mExecuting[0m
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.NPtG.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest,molecule-idempotence-notest[0m
+  [2m│   /home/ghost/ansible-devops-lab/roles/redis/molecule/default/converge.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m PLAY [Converge Redis]
+  [2m│[0m   **********************************************************
+  [2m│[0m 
+  [2m│[0m TASK [Gathering Facts]
+  [2m│[0m   *********************************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Docker compose version]
+  [2m│[0m   **********************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Docker compose is not installed]
+  [2m│[0m   *************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Get docker compose information]
+  [2m│[0m   **************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Failed when docker info can't be verified]
+  [2m│[0m   ***************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Create /opt/compose_stack]
+  [2m│[0m   *******************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Create service data directories]
+  [2m│[0m   *************************
+  [2m[32m│[0m [32mok: [redis-test] => (item={'path': '/opt/redis/data', 'owner': '999',[0m
+  [2m[32m│[0m [32m  'group': '0'})[0m
+  [2m[32m│[0m [32mok: [redis-test] => (item={'path': '/opt/rabbitmq/data', 'owner': '999',[0m
+  [2m[32m│[0m [32m  'group': '0'})[0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Deploy docker-compose.yml]
+  [2m│[0m   *******************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Start the Compose stack]
+  [2m│[0m   *********************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Get Redis container information]
+  [2m│[0m   *********************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Failed when redis can't gather information]
+  [2m│[0m   **********************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Check if it pongs]
+  [2m│[0m   ***********************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : if it fails to pongs]
+  [2m│[0m   ********************************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Check Redis AOF is enabled]
+  [2m│[0m   **************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Fail when redis_aof not verified.]
+  [2m│[0m   *******************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Create Redis config directory]
+  [2m│[0m   ***********************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Copy Redis JSON configs]
+  [2m│[0m   *****************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Copy injector script]
+  [2m│[0m   ********************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Run the injector]
+  [2m│[0m   ************************************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Print injector result]
+  [2m│[0m   *******************************************
+  [2m[32m│[0m [0;32mok: [redis-test] => {[0m
+  [2m[32m│[0m [32m    "msg": "Processed configuration file: app:setting PASS:[0m
+  [2m[32m│[0m [32m  'app_setting.json' contains valid JSON Skipped existing: app:setting[0m
+  [2m[32m│[0m [32m  Processed configuration file: feature:flags PASS: 'feature_flags.json'[0m
+  [2m[32m│[0m [32m  contains valid JSON Skipped existing: feature:flags Processed[0m
+  [2m[32m│[0m [32m  configuration file: service:limits PASS: 'service_limits.json' contains[0m
+  [2m[32m│[0m [32m  valid JSON Skipped existing: service:limits Processed configuration file:[0m
+  [2m[32m│[0m [32m  ui:settings PASS: 'ui_settings.json' contains valid JSON Skipped[0m
+  [2m[32m│[0m [32m  existing: ui:settings   Injection Summary  Keys set:     0 Keys skipped:[0m
+  [2m[32m│[0m [32m  4 Keys failed:  0 Duration:     1s Log file:    [0m
+  [2m[32m│[0m [32m  /usr/local/bin/logs/inject_config_2026-09-02_16-05-56.log Config[0m
+  [2m[32m│[0m [32m  injection complete"[0m
+  [2m[32m│[0m [0;32m}[0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Fail when injector did not work]
+  [2m│[0m   *********************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m PLAY RECAP
+  [2m│[0m   *********************************************************************
+  [2m[33m│[0m [33mredis-test                 : ok=15   changed=1    unreachable=0    failed=0[0m
+  [2m[33m│[0m [33m  skipped=6    rescued=0    ignored=0[0m
+  [2m│[0m 
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[31m[1mCRITICAL[0m Idempotence test failed because of the following tasks:
+*  => redis : Run the injector
+[31mERROR   [0m [32mdefault[0m ➜ [33midempotence[0m: [31mExecuted: Failed[0m
+[35mWARNING [0m [32mdefault[0m ➜ [33midempotence[0m: An error occurred during the test sequence action: 'idempotence'. Cleaning up.
+[36mINFO    [0m [32mdefault[0m ➜ [33mcleanup[0m: [36mExecuting[0m
+[35mWARNING [0m [32mdefault[0m ➜ [33mcleanup[0m: [35mExecuted: Missing playbook[0m [2m(Remove from test_sequence to suppress)[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mdestroy[0m: [36mExecuting[0m
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.NPtG.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest[0m
+  [2m│ /home/ghost/.local/share/pipx/venvs/molecule/lib/python3.14/site-packages/mo[0m
+  [2m│   lecule_plugins/docker/playbooks/destroy.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m PLAY [Destroy]
+  [2m│[0m   *****************************************************************
+  [2m│[0m 
+  [2m│[0m TASK [Set async_dir for HOME env]
+  [2m│[0m   **********************************************
+  [2m[32m│[0m [0;32mok: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Destroy molecule instance(s)]
+  [2m│[0m   ********************************************
+  [2m[33m│[0m [0;33mchanged: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Wait for instance(s) deletion to complete]
+  [2m│[0m   *******************************
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (300 retries left).
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (299 retries left).
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (298 retries left).
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (297 retries left).
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (296 retries left).
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (295 retries left).
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (294 retries left).
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (293 retries left).
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (292 retries left).
+  [2m[33m│[0m [0;33mchanged: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Delete docker networks(s)]
+  [2m│[0m   ***********************************************
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m PLAY RECAP
+  [2m│[0m   *********************************************************************
+  [2m[33m│[0m [33mlocalhost                  : ok=3    changed=2    unreachable=0    failed=0[0m
+  [2m[33m│[0m [33m  skipped=1    rescued=0    ignored=0[0m
+  [2m│[0m 
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mdestroy[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mscenario[0m: Pruning extra files from scenario ephemeral directory
+[31mERROR   [0m Idempotence test failed because of the following tasks:
+*  => redis : Run the injector
+[35mWARNING [0m Molecule executed 1 scenario ([35m1 missing files[0m)
+
+[1m[4mDETAILS                                                                        [0m
+[32mdefault[0m ➜ [33mdependency[0m: [35mExecuted: 2 missing[0m [2m(Remove from test_sequence to suppress)[0m
+[32mdefault[0m ➜ [33mcleanup[0m: [35mExecuted: Missing playbook[0m [2m(Remove from test_sequence to suppress)[0m
+[32mdefault[0m ➜ [33mdestroy[0m: [32mExecuted: Successful[0m
+[32mdefault[0m ➜ [33msyntax[0m: [32mExecuted: Successful[0m
+[32mdefault[0m ➜ [33mcreate[0m: [32mExecuted: Successful[0m
+[32mdefault[0m ➜ [33mprepare[0m: [32mExecuted: Successful[0m
+[32mdefault[0m ➜ [33mconverge[0m: [32mExecuted: Successful[0m
+[32mdefault[0m ➜ [33midempotence[0m: [32mExecuted: Successful[0m
+[32mdefault[0m ➜ [33mcleanup[0m: [35mExecuted: Missing playbook[0m [2m(Remove from test_sequence to suppress)[0m
+[32mdefault[0m ➜ [33mdestroy[0m: [32mExecuted: Successful[0m
+
+[1m[4mSCENARIO RECAP                                                                 [0m
+[32mdefault                   [0m: [33mactions=10[0m  [32msuccessful=7[0m  disabled=0  skipped=0  [35mmissing=4[0m  failed=0
+
+Test failed: redis
+Retrying in 5s...
+Running attempt 2/5
+[36mINFO    [0m [32mdefault[0m ➜ [33mdiscovery[0m: scenario test matrix: dependency, cleanup, destroy, syntax, create, prepare, converge, idempotence, side_effect, verify, cleanup, destroy
+[36mINFO    [0m [32mdefault[0m ➜ [33mprerun[0m: Performing prerun with role_name_check=0...
+[35mWARNING [0m Another version of 'ansible.posix' 2.1.0 was found installed in /usr/lib/python3/dist-packages/ansible_collections, only the first one will be used, 2.2.2 (/home/ghost/.ansible/collections/ansible_collections).
+[35mWARNING [0m Another version of 'community.docker' 5.0.4 was found installed in /usr/lib/python3/dist-packages/ansible_collections, only the first one will be used, 5.2.1 (/home/ghost/.ansible/collections/ansible_collections).
+[36mINFO    [0m [32mdefault[0m ➜ [33mdependency[0m: [36mExecuting[0m
+[35mWARNING [0m [32mdefault[0m ➜ [33mdependency[0m: Missing roles requirements file: requirements.yml
+[35mWARNING [0m [32mdefault[0m ➜ [33mdependency[0m: Missing collections requirements file: collections.yml
+[35mWARNING [0m [32mdefault[0m ➜ [33mdependency[0m: [35mExecuted: 2 missing[0m [2m(Remove from test_sequence to suppress)[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mcleanup[0m: [36mExecuting[0m
+[35mWARNING [0m [32mdefault[0m ➜ [33mcleanup[0m: [35mExecuted: Missing playbook[0m [2m(Remove from test_sequence to suppress)[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mdestroy[0m: [36mExecuting[0m
+[36mINFO    [0m Sanity checks: 'docker'
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.NPtG.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest[0m
+  [2m│ /home/ghost/.local/share/pipx/venvs/molecule/lib/python3.14/site-packages/mo[0m
+  [2m│   lecule_plugins/docker/playbooks/destroy.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m PLAY [Destroy]
+  [2m│[0m   *****************************************************************
+  [2m│[0m 
+  [2m│[0m TASK [Set async_dir for HOME env]
+  [2m│[0m   **********************************************
+  [2m[32m│[0m [0;32mok: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Destroy molecule instance(s)]
+  [2m│[0m   ********************************************
+  [2m[33m│[0m [0;33mchanged: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Wait for instance(s) deletion to complete]
+  [2m│[0m   *******************************
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (300 retries left).
+  [2m[32m│[0m [0;32mok: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Delete docker networks(s)]
+  [2m│[0m   ***********************************************
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m PLAY RECAP
+  [2m│[0m   *********************************************************************
+  [2m[33m│[0m [33mlocalhost                  : ok=3    changed=1    unreachable=0    failed=0[0m
+  [2m[33m│[0m [33m  skipped=1    rescued=0    ignored=0[0m
+  [2m│[0m 
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mdestroy[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33msyntax[0m: [36mExecuting[0m
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.NPtG.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest[0m
+  [2m│ --syntax-check[0m
+  [2m│   /home/ghost/ansible-devops-lab/roles/redis/molecule/default/converge.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m playbook:
+  [2m│[0m   /home/ghost/ansible-devops-lab/roles/redis/molecule/default/converge.yml
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33msyntax[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mcreate[0m: [36mExecuting[0m
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.NPtG.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest[0m
+  [2m│ /home/ghost/.local/share/pipx/venvs/molecule/lib/python3.14/site-packages/mo[0m
+  [2m│   lecule_plugins/docker/playbooks/create.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m PLAY [Create]
+  [2m│[0m   ******************************************************************
+  [2m│[0m 
+  [2m│[0m TASK [Set async_dir for HOME env]
+  [2m│[0m   **********************************************
+  [2m[32m│[0m [0;32mok: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Log into a Docker registry]
+  [2m│[0m   **********************************************
+  [2m[36m│[0m [0;36mskipping: [localhost] => (item=(censored due to no_log)) [0m
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Check presence of custom Dockerfiles]
+  [2m│[0m   ************************************
+  [2m[32m│[0m [0;32mok: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Create Dockerfiles from image names]
+  [2m│[0m   *************************************
+  [2m[36m│[0m [0;36mskipping: [localhost] => (item=redis-test) [0m
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Synchronization the context]
+  [2m│[0m   *********************************************
+  [2m[36m│[0m [0;36mskipping: [localhost] => (item=redis-test) [0m
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Discover local Docker images]
+  [2m│[0m   ********************************************
+  [2m[32m│[0m [0;32mok: [localhost] => (item=unix://var/run/docker.sock)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Create docker network(s)]
+  [2m│[0m   ************************************************
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Build an Ansible compatible image (new)]
+  [2m│[0m   *********************************
+  [2m[36m│[0m [36mskipping: [localhost] =>[0m
+  [2m[36m│[0m [36m  (item=molecule_local/geerlingguy/docker-ubuntu2404-ansible:latest) [0m
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Determine the CMD directives]
+  [2m│[0m   ********************************************
+  [2m[32m│[0m [0;32mok: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Create molecule instance(s)]
+  [2m│[0m   *********************************************
+  [2m[33m│[0m [0;33mchanged: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Wait for instance(s) creation to complete]
+  [2m│[0m   *******************************
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) creation to complete
+  [2m│[0m   (300 retries left).
+  [2m[33m│[0m [0;33mchanged: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m PLAY RECAP
+  [2m│[0m   *********************************************************************
+  [2m[33m│[0m [33mlocalhost                  : ok=6    changed=2    unreachable=0    failed=0[0m
+  [2m[33m│[0m [33m  skipped=5    rescued=0    ignored=0[0m
+  [2m│[0m 
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mcreate[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mprepare[0m: [36mExecuting[0m
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.NPtG.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest[0m
+  [2m│   /home/ghost/ansible-devops-lab/roles/redis/molecule/default/prepare.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m PLAY [Prepare Redis test environment]
+  [2m│[0m   ******************************************
+  [2m│[0m 
+  [2m│[0m TASK [Gathering Facts]
+  [2m│[0m   *********************************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : Verify Version]
+  [2m│[0m   *****************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : Install Docker]
+  [2m│[0m   *****************************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : Check if docker is started and running]
+  [2m│[0m   *****************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : Docker version]
+  [2m│[0m   *****************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : fail when docker can't verify version]
+  [2m│[0m   ******************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : Check if docker is running]
+  [2m│[0m   *****************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : fail when docker compose isn't running]
+  [2m│[0m   *****************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : Docker compose version]
+  [2m│[0m   *********************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : fail when docker compose can't verify version]
+  [2m│[0m   **********
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [Install test dependencies]
+  [2m│[0m   ***********************************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [Configure Docker for nested container testing]
+  [2m│[0m   ***************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [Restart Docker]
+  [2m│[0m   **********************************************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m PLAY RECAP
+  [2m│[0m   *********************************************************************
+  [2m[33m│[0m [33mredis-test                 : ok=10   changed=5    unreachable=0    failed=0[0m
+  [2m[33m│[0m [33m  skipped=3    rescued=0    ignored=0[0m
+  [2m│[0m 
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mprepare[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mconverge[0m: [36mExecuting[0m
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.NPtG.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest[0m
+  [2m│   /home/ghost/ansible-devops-lab/roles/redis/molecule/default/converge.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m PLAY [Converge Redis]
+  [2m│[0m   **********************************************************
+  [2m│[0m 
+  [2m│[0m TASK [Gathering Facts]
+  [2m│[0m   *********************************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Docker compose version]
+  [2m│[0m   **********************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Docker compose is not installed]
+  [2m│[0m   *************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Get docker compose information]
+  [2m│[0m   **************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Failed when docker info can't be verified]
+  [2m│[0m   ***************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Create /opt/compose_stack]
+  [2m│[0m   *******************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Create service data directories]
+  [2m│[0m   *************************
+  [2m[33m│[0m [33mchanged: [redis-test] => (item={'path': '/opt/redis/data', 'owner': '999',[0m
+  [2m[33m│[0m [33m  'group': '0'})[0m
+  [2m[33m│[0m [33mchanged: [redis-test] => (item={'path': '/opt/rabbitmq/data', 'owner':[0m
+  [2m[33m│[0m [33m  '999', 'group': '0'})[0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Deploy docker-compose.yml]
+  [2m│[0m   *******************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Start the Compose stack]
+  [2m│[0m   *********************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Get Redis container information]
+  [2m│[0m   *********************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Failed when redis can't gather information]
+  [2m│[0m   **********************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Check if it pongs]
+  [2m│[0m   ***********************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : if it fails to pongs]
+  [2m│[0m   ********************************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Check Redis AOF is enabled]
+  [2m│[0m   **************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Fail when redis_aof not verified.]
+  [2m│[0m   *******************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Create Redis config directory]
+  [2m│[0m   ***********************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Copy Redis JSON configs]
+  [2m│[0m   *****************************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Copy injector script]
+  [2m│[0m   ********************************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Run the injector]
+  [2m│[0m   ************************************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Print injector result]
+  [2m│[0m   *******************************************
+  [2m[32m│[0m [0;32mok: [redis-test] => {[0m
+  [2m[32m│[0m [32m    "msg": "Processed configuration file: app:setting PASS:[0m
+  [2m[32m│[0m [32m  'app_setting.json' contains valid JSON Set new key: app:setting Processed[0m
+  [2m[32m│[0m [32m  configuration file: feature:flags PASS: 'feature_flags.json' contains[0m
+  [2m[32m│[0m [32m  valid JSON Set new key: feature:flags Processed configuration file:[0m
+  [2m[32m│[0m [32m  service:limits PASS: 'service_limits.json' contains valid JSON Set new[0m
+  [2m[32m│[0m [32m  key: service:limits Processed configuration file: ui:settings PASS:[0m
+  [2m[32m│[0m [32m  'ui_settings.json' contains valid JSON Set new key: ui:settings  [0m
+  [2m[32m│[0m [32m  Injection Summary  Keys set:     4 Keys skipped: 0 Keys failed:  0[0m
+  [2m[32m│[0m [32m  Duration:     1s Log file:    [0m
+  [2m[32m│[0m [32m  /usr/local/bin/logs/inject_config_2026-09-02_16-18-16.log Config[0m
+  [2m[32m│[0m [32m  injection complete"[0m
+  [2m[32m│[0m [0;32m}[0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Fail when injector did not work]
+  [2m│[0m   *********************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m PLAY RECAP
+  [2m│[0m   *********************************************************************
+  [2m[33m│[0m [33mredis-test                 : ok=15   changed=8    unreachable=0    failed=0[0m
+  [2m[33m│[0m [33m  skipped=6    rescued=0    ignored=0[0m
+  [2m│[0m 
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mconverge[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33midempotence[0m: [36mExecuting[0m
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.NPtG.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest,molecule-idempotence-notest[0m
+  [2m│   /home/ghost/ansible-devops-lab/roles/redis/molecule/default/converge.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m PLAY [Converge Redis]
+  [2m│[0m   **********************************************************
+  [2m│[0m 
+  [2m│[0m TASK [Gathering Facts]
+  [2m│[0m   *********************************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Docker compose version]
+  [2m│[0m   **********************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Docker compose is not installed]
+  [2m│[0m   *************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Get docker compose information]
+  [2m│[0m   **************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Failed when docker info can't be verified]
+  [2m│[0m   ***************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Create /opt/compose_stack]
+  [2m│[0m   *******************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Create service data directories]
+  [2m│[0m   *************************
+  [2m[32m│[0m [32mok: [redis-test] => (item={'path': '/opt/redis/data', 'owner': '999',[0m
+  [2m[32m│[0m [32m  'group': '0'})[0m
+  [2m[32m│[0m [32mok: [redis-test] => (item={'path': '/opt/rabbitmq/data', 'owner': '999',[0m
+  [2m[32m│[0m [32m  'group': '0'})[0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Deploy docker-compose.yml]
+  [2m│[0m   *******************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Start the Compose stack]
+  [2m│[0m   *********************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Get Redis container information]
+  [2m│[0m   *********************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Failed when redis can't gather information]
+  [2m│[0m   **********************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Check if it pongs]
+  [2m│[0m   ***********************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : if it fails to pongs]
+  [2m│[0m   ********************************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Check Redis AOF is enabled]
+  [2m│[0m   **************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Fail when redis_aof not verified.]
+  [2m│[0m   *******************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Create Redis config directory]
+  [2m│[0m   ***********************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Copy Redis JSON configs]
+  [2m│[0m   *****************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Copy injector script]
+  [2m│[0m   ********************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Run the injector]
+  [2m│[0m   ************************************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Print injector result]
+  [2m│[0m   *******************************************
+  [2m[32m│[0m [0;32mok: [redis-test] => {[0m
+  [2m[32m│[0m [32m    "msg": "Processed configuration file: app:setting PASS:[0m
+  [2m[32m│[0m [32m  'app_setting.json' contains valid JSON Skipped existing: app:setting[0m
+  [2m[32m│[0m [32m  Processed configuration file: feature:flags PASS: 'feature_flags.json'[0m
+  [2m[32m│[0m [32m  contains valid JSON Skipped existing: feature:flags Processed[0m
+  [2m[32m│[0m [32m  configuration file: service:limits PASS: 'service_limits.json' contains[0m
+  [2m[32m│[0m [32m  valid JSON Skipped existing: service:limits Processed configuration file:[0m
+  [2m[32m│[0m [32m  ui:settings PASS: 'ui_settings.json' contains valid JSON Skipped[0m
+  [2m[32m│[0m [32m  existing: ui:settings   Injection Summary  Keys set:     0 Keys skipped:[0m
+  [2m[32m│[0m [32m  4 Keys failed:  0 Duration:     1s Log file:    [0m
+  [2m[32m│[0m [32m  /usr/local/bin/logs/inject_config_2026-09-02_16-18-57.log Config[0m
+  [2m[32m│[0m [32m  injection complete"[0m
+  [2m[32m│[0m [0;32m}[0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Fail when injector did not work]
+  [2m│[0m   *********************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m PLAY RECAP
+  [2m│[0m   *********************************************************************
+  [2m[33m│[0m [33mredis-test                 : ok=15   changed=1    unreachable=0    failed=0[0m
+  [2m[33m│[0m [33m  skipped=6    rescued=0    ignored=0[0m
+  [2m│[0m 
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[31m[1mCRITICAL[0m Idempotence test failed because of the following tasks:
+*  => redis : Run the injector
+[31mERROR   [0m [32mdefault[0m ➜ [33midempotence[0m: [31mExecuted: Failed[0m
+[35mWARNING [0m [32mdefault[0m ➜ [33midempotence[0m: An error occurred during the test sequence action: 'idempotence'. Cleaning up.
+[36mINFO    [0m [32mdefault[0m ➜ [33mcleanup[0m: [36mExecuting[0m
+[35mWARNING [0m [32mdefault[0m ➜ [33mcleanup[0m: [35mExecuted: Missing playbook[0m [2m(Remove from test_sequence to suppress)[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mdestroy[0m: [36mExecuting[0m
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.NPtG.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest[0m
+  [2m│ /home/ghost/.local/share/pipx/venvs/molecule/lib/python3.14/site-packages/mo[0m
+  [2m│   lecule_plugins/docker/playbooks/destroy.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m PLAY [Destroy]
+  [2m│[0m   *****************************************************************
+  [2m│[0m 
+  [2m│[0m TASK [Set async_dir for HOME env]
+  [2m│[0m   **********************************************
+  [2m[32m│[0m [0;32mok: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Destroy molecule instance(s)]
+  [2m│[0m   ********************************************
+  [2m[33m│[0m [0;33mchanged: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Wait for instance(s) deletion to complete]
+  [2m│[0m   *******************************
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (300 retries left).
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (299 retries left).
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (298 retries left).
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (297 retries left).
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (296 retries left).
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (295 retries left).
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (294 retries left).
+  [2m[33m│[0m [0;33mchanged: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Delete docker networks(s)]
+  [2m│[0m   ***********************************************
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m PLAY RECAP
+  [2m│[0m   *********************************************************************
+  [2m[33m│[0m [33mlocalhost                  : ok=3    changed=2    unreachable=0    failed=0[0m
+  [2m[33m│[0m [33m  skipped=1    rescued=0    ignored=0[0m
+  [2m│[0m 
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mdestroy[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mscenario[0m: Pruning extra files from scenario ephemeral directory
+[31mERROR   [0m Idempotence test failed because of the following tasks:
+*  => redis : Run the injector
+[35mWARNING [0m Molecule executed 1 scenario ([35m1 missing files[0m)
+
+[1m[4mDETAILS                                                                        [0m
+[32mdefault[0m ➜ [33mdependency[0m: [35mExecuted: 2 missing[0m [2m(Remove from test_sequence to suppress)[0m
+[32mdefault[0m ➜ [33mcleanup[0m: [35mExecuted: Missing playbook[0m [2m(Remove from test_sequence to suppress)[0m
+[32mdefault[0m ➜ [33mdestroy[0m: [32mExecuted: Successful[0m
+[32mdefault[0m ➜ [33msyntax[0m: [32mExecuted: Successful[0m
+[32mdefault[0m ➜ [33mcreate[0m: [32mExecuted: Successful[0m
+[32mdefault[0m ➜ [33mprepare[0m: [32mExecuted: Successful[0m
+[32mdefault[0m ➜ [33mconverge[0m: [32mExecuted: Successful[0m
+[32mdefault[0m ➜ [33midempotence[0m: [32mExecuted: Successful[0m
+[32mdefault[0m ➜ [33mcleanup[0m: [35mExecuted: Missing playbook[0m [2m(Remove from test_sequence to suppress)[0m
+[32mdefault[0m ➜ [33mdestroy[0m: [32mExecuted: Successful[0m
+
+[1m[4mSCENARIO RECAP                                                                 [0m
+[32mdefault                   [0m: [33mactions=10[0m  [32msuccessful=7[0m  disabled=0  skipped=0  [35mmissing=4[0m  failed=0
+
+Test failed: redis
+Retrying in 5s...
+Running attempt 3/5
+[36mINFO    [0m [32mdefault[0m ➜ [33mdiscovery[0m: scenario test matrix: dependency, cleanup, destroy, syntax, create, prepare, converge, idempotence, side_effect, verify, cleanup, destroy
+[36mINFO    [0m [32mdefault[0m ➜ [33mprerun[0m: Performing prerun with role_name_check=0...
+[35mWARNING [0m Another version of 'ansible.posix' 2.1.0 was found installed in /usr/lib/python3/dist-packages/ansible_collections, only the first one will be used, 2.2.2 (/home/ghost/.ansible/collections/ansible_collections).
+[35mWARNING [0m Another version of 'community.docker' 5.0.4 was found installed in /usr/lib/python3/dist-packages/ansible_collections, only the first one will be used, 5.2.1 (/home/ghost/.ansible/collections/ansible_collections).
+[36mINFO    [0m [32mdefault[0m ➜ [33mdependency[0m: [36mExecuting[0m
+[35mWARNING [0m [32mdefault[0m ➜ [33mdependency[0m: Missing roles requirements file: requirements.yml
+[35mWARNING [0m [32mdefault[0m ➜ [33mdependency[0m: Missing collections requirements file: collections.yml
+[35mWARNING [0m [32mdefault[0m ➜ [33mdependency[0m: [35mExecuted: 2 missing[0m [2m(Remove from test_sequence to suppress)[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mcleanup[0m: [36mExecuting[0m
+[35mWARNING [0m [32mdefault[0m ➜ [33mcleanup[0m: [35mExecuted: Missing playbook[0m [2m(Remove from test_sequence to suppress)[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mdestroy[0m: [36mExecuting[0m
+[36mINFO    [0m Sanity checks: 'docker'
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.NPtG.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest[0m
+  [2m│ /home/ghost/.local/share/pipx/venvs/molecule/lib/python3.14/site-packages/mo[0m
+  [2m│   lecule_plugins/docker/playbooks/destroy.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m PLAY [Destroy]
+  [2m│[0m   *****************************************************************
+  [2m│[0m 
+  [2m│[0m TASK [Set async_dir for HOME env]
+  [2m│[0m   **********************************************
+  [2m[32m│[0m [0;32mok: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Destroy molecule instance(s)]
+  [2m│[0m   ********************************************
+  [2m[33m│[0m [0;33mchanged: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Wait for instance(s) deletion to complete]
+  [2m│[0m   *******************************
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (300 retries left).
+  [2m[32m│[0m [0;32mok: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Delete docker networks(s)]
+  [2m│[0m   ***********************************************
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m PLAY RECAP
+  [2m│[0m   *********************************************************************
+  [2m[33m│[0m [33mlocalhost                  : ok=3    changed=1    unreachable=0    failed=0[0m
+  [2m[33m│[0m [33m  skipped=1    rescued=0    ignored=0[0m
+  [2m│[0m 
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mdestroy[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33msyntax[0m: [36mExecuting[0m
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.NPtG.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest[0m
+  [2m│ --syntax-check[0m
+  [2m│   /home/ghost/ansible-devops-lab/roles/redis/molecule/default/converge.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m playbook:
+  [2m│[0m   /home/ghost/ansible-devops-lab/roles/redis/molecule/default/converge.yml
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33msyntax[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mcreate[0m: [36mExecuting[0m
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.NPtG.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest[0m
+  [2m│ /home/ghost/.local/share/pipx/venvs/molecule/lib/python3.14/site-packages/mo[0m
+  [2m│   lecule_plugins/docker/playbooks/create.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m PLAY [Create]
+  [2m│[0m   ******************************************************************
+  [2m│[0m 
+  [2m│[0m TASK [Set async_dir for HOME env]
+  [2m│[0m   **********************************************
+  [2m[32m│[0m [0;32mok: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Log into a Docker registry]
+  [2m│[0m   **********************************************
+  [2m[36m│[0m [0;36mskipping: [localhost] => (item=(censored due to no_log)) [0m
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Check presence of custom Dockerfiles]
+  [2m│[0m   ************************************
+  [2m[32m│[0m [0;32mok: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Create Dockerfiles from image names]
+  [2m│[0m   *************************************
+  [2m[36m│[0m [0;36mskipping: [localhost] => (item=redis-test) [0m
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Synchronization the context]
+  [2m│[0m   *********************************************
+  [2m[36m│[0m [0;36mskipping: [localhost] => (item=redis-test) [0m
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Discover local Docker images]
+  [2m│[0m   ********************************************
+  [2m[32m│[0m [0;32mok: [localhost] => (item=unix://var/run/docker.sock)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Create docker network(s)]
+  [2m│[0m   ************************************************
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Build an Ansible compatible image (new)]
+  [2m│[0m   *********************************
+  [2m[36m│[0m [36mskipping: [localhost] =>[0m
+  [2m[36m│[0m [36m  (item=molecule_local/geerlingguy/docker-ubuntu2404-ansible:latest) [0m
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Determine the CMD directives]
+  [2m│[0m   ********************************************
+  [2m[32m│[0m [0;32mok: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Create molecule instance(s)]
+  [2m│[0m   *********************************************
+  [2m[33m│[0m [0;33mchanged: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Wait for instance(s) creation to complete]
+  [2m│[0m   *******************************
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) creation to complete
+  [2m│[0m   (300 retries left).
+  [2m[33m│[0m [0;33mchanged: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m PLAY RECAP
+  [2m│[0m   *********************************************************************
+  [2m[33m│[0m [33mlocalhost                  : ok=6    changed=2    unreachable=0    failed=0[0m
+  [2m[33m│[0m [33m  skipped=5    rescued=0    ignored=0[0m
+  [2m│[0m 
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mcreate[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mprepare[0m: [36mExecuting[0m
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.NPtG.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest[0m
+  [2m│   /home/ghost/ansible-devops-lab/roles/redis/molecule/default/prepare.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m PLAY [Prepare Redis test environment]
+  [2m│[0m   ******************************************
+  [2m│[0m 
+  [2m│[0m TASK [Gathering Facts]
+  [2m│[0m   *********************************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : Verify Version]
+  [2m│[0m   *****************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : Install Docker]
+  [2m│[0m   *****************************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : Check if docker is started and running]
+  [2m│[0m   *****************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : Docker version]
+  [2m│[0m   *****************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : fail when docker can't verify version]
+  [2m│[0m   ******************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : Check if docker is running]
+  [2m│[0m   *****************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : fail when docker compose isn't running]
+  [2m│[0m   *****************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : Docker compose version]
+  [2m│[0m   *********************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : fail when docker compose can't verify version]
+  [2m│[0m   **********
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [Install test dependencies]
+  [2m│[0m   ***********************************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [Configure Docker for nested container testing]
+  [2m│[0m   ***************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [Restart Docker]
+  [2m│[0m   **********************************************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m PLAY RECAP
+  [2m│[0m   *********************************************************************
+  [2m[33m│[0m [33mredis-test                 : ok=10   changed=5    unreachable=0    failed=0[0m
+  [2m[33m│[0m [33m  skipped=3    rescued=0    ignored=0[0m
+  [2m│[0m 
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mprepare[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mconverge[0m: [36mExecuting[0m
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.NPtG.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest[0m
+  [2m│   /home/ghost/ansible-devops-lab/roles/redis/molecule/default/converge.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m PLAY [Converge Redis]
+  [2m│[0m   **********************************************************
+  [2m│[0m 
+  [2m│[0m TASK [Gathering Facts]
+  [2m│[0m   *********************************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Docker compose version]
+  [2m│[0m   **********************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Docker compose is not installed]
+  [2m│[0m   *************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Get docker compose information]
+  [2m│[0m   **************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Failed when docker info can't be verified]
+  [2m│[0m   ***************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Create /opt/compose_stack]
+  [2m│[0m   *******************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Create service data directories]
+  [2m│[0m   *************************
+  [2m[33m│[0m [33mchanged: [redis-test] => (item={'path': '/opt/redis/data', 'owner': '999',[0m
+  [2m[33m│[0m [33m  'group': '0'})[0m
+  [2m[33m│[0m [33mchanged: [redis-test] => (item={'path': '/opt/rabbitmq/data', 'owner':[0m
+  [2m[33m│[0m [33m  '999', 'group': '0'})[0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Deploy docker-compose.yml]
+  [2m│[0m   *******************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Start the Compose stack]
+  [2m│[0m   *********************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Get Redis container information]
+  [2m│[0m   *********************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Failed when redis can't gather information]
+  [2m│[0m   **********************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Check if it pongs]
+  [2m│[0m   ***********************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : if it fails to pongs]
+  [2m│[0m   ********************************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Check Redis AOF is enabled]
+  [2m│[0m   **************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Fail when redis_aof not verified.]
+  [2m│[0m   *******************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Create Redis config directory]
+  [2m│[0m   ***********************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Copy Redis JSON configs]
+  [2m│[0m   *****************************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Copy injector script]
+  [2m│[0m   ********************************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Run the injector]
+  [2m│[0m   ************************************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Print injector result]
+  [2m│[0m   *******************************************
+  [2m[32m│[0m [0;32mok: [redis-test] => {[0m
+  [2m[32m│[0m [32m    "msg": "Processed configuration file: app:setting PASS:[0m
+  [2m[32m│[0m [32m  'app_setting.json' contains valid JSON Set new key: app:setting Processed[0m
+  [2m[32m│[0m [32m  configuration file: feature:flags PASS: 'feature_flags.json' contains[0m
+  [2m[32m│[0m [32m  valid JSON Set new key: feature:flags Processed configuration file:[0m
+  [2m[32m│[0m [32m  service:limits PASS: 'service_limits.json' contains valid JSON Set new[0m
+  [2m[32m│[0m [32m  key: service:limits Processed configuration file: ui:settings PASS:[0m
+  [2m[32m│[0m [32m  'ui_settings.json' contains valid JSON Set new key: ui:settings  [0m
+  [2m[32m│[0m [32m  Injection Summary  Keys set:     4 Keys skipped: 0 Keys failed:  0[0m
+  [2m[32m│[0m [32m  Duration:     2s Log file:    [0m
+  [2m[32m│[0m [32m  /usr/local/bin/logs/inject_config_2026-09-02_16-32-35.log Config[0m
+  [2m[32m│[0m [32m  injection complete"[0m
+  [2m[32m│[0m [0;32m}[0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Fail when injector did not work]
+  [2m│[0m   *********************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m PLAY RECAP
+  [2m│[0m   *********************************************************************
+  [2m[33m│[0m [33mredis-test                 : ok=15   changed=8    unreachable=0    failed=0[0m
+  [2m[33m│[0m [33m  skipped=6    rescued=0    ignored=0[0m
+  [2m│[0m 
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mconverge[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33midempotence[0m: [36mExecuting[0m
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.NPtG.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest,molecule-idempotence-notest[0m
+  [2m│   /home/ghost/ansible-devops-lab/roles/redis/molecule/default/converge.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m PLAY [Converge Redis]
+  [2m│[0m   **********************************************************
+  [2m│[0m 
+  [2m│[0m TASK [Gathering Facts]
+  [2m│[0m   *********************************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Docker compose version]
+  [2m│[0m   **********************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Docker compose is not installed]
+  [2m│[0m   *************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Get docker compose information]
+  [2m│[0m   **************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Failed when docker info can't be verified]
+  [2m│[0m   ***************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Create /opt/compose_stack]
+  [2m│[0m   *******************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Create service data directories]
+  [2m│[0m   *************************
+  [2m[32m│[0m [32mok: [redis-test] => (item={'path': '/opt/redis/data', 'owner': '999',[0m
+  [2m[32m│[0m [32m  'group': '0'})[0m
+  [2m[32m│[0m [32mok: [redis-test] => (item={'path': '/opt/rabbitmq/data', 'owner': '999',[0m
+  [2m[32m│[0m [32m  'group': '0'})[0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Deploy docker-compose.yml]
+  [2m│[0m   *******************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Start the Compose stack]
+  [2m│[0m   *********************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Get Redis container information]
+  [2m│[0m   *********************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Failed when redis can't gather information]
+  [2m│[0m   **********************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Check if it pongs]
+  [2m│[0m   ***********************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : if it fails to pongs]
+  [2m│[0m   ********************************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Check Redis AOF is enabled]
+  [2m│[0m   **************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Fail when redis_aof not verified.]
+  [2m│[0m   *******************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Create Redis config directory]
+  [2m│[0m   ***********************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Copy Redis JSON configs]
+  [2m│[0m   *****************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Copy injector script]
+  [2m│[0m   ********************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Run the injector]
+  [2m│[0m   ************************************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Print injector result]
+  [2m│[0m   *******************************************
+  [2m[32m│[0m [0;32mok: [redis-test] => {[0m
+  [2m[32m│[0m [32m    "msg": "Processed configuration file: app:setting PASS:[0m
+  [2m[32m│[0m [32m  'app_setting.json' contains valid JSON Skipped existing: app:setting[0m
+  [2m[32m│[0m [32m  Processed configuration file: feature:flags PASS: 'feature_flags.json'[0m
+  [2m[32m│[0m [32m  contains valid JSON Skipped existing: feature:flags Processed[0m
+  [2m[32m│[0m [32m  configuration file: service:limits PASS: 'service_limits.json' contains[0m
+  [2m[32m│[0m [32m  valid JSON Skipped existing: service:limits Processed configuration file:[0m
+  [2m[32m│[0m [32m  ui:settings PASS: 'ui_settings.json' contains valid JSON Skipped[0m
+  [2m[32m│[0m [32m  existing: ui:settings   Injection Summary  Keys set:     0 Keys skipped:[0m
+  [2m[32m│[0m [32m  4 Keys failed:  0 Duration:     0s Log file:    [0m
+  [2m[32m│[0m [32m  /usr/local/bin/logs/inject_config_2026-09-02_16-33-23.log Config[0m
+  [2m[32m│[0m [32m  injection complete"[0m
+  [2m[32m│[0m [0;32m}[0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Fail when injector did not work]
+  [2m│[0m   *********************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m PLAY RECAP
+  [2m│[0m   *********************************************************************
+  [2m[33m│[0m [33mredis-test                 : ok=15   changed=1    unreachable=0    failed=0[0m
+  [2m[33m│[0m [33m  skipped=6    rescued=0    ignored=0[0m
+  [2m│[0m 
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[31m[1mCRITICAL[0m Idempotence test failed because of the following tasks:
+*  => redis : Run the injector
+[31mERROR   [0m [32mdefault[0m ➜ [33midempotence[0m: [31mExecuted: Failed[0m
+[35mWARNING [0m [32mdefault[0m ➜ [33midempotence[0m: An error occurred during the test sequence action: 'idempotence'. Cleaning up.
+[36mINFO    [0m [32mdefault[0m ➜ [33mcleanup[0m: [36mExecuting[0m
+[35mWARNING [0m [32mdefault[0m ➜ [33mcleanup[0m: [35mExecuted: Missing playbook[0m [2m(Remove from test_sequence to suppress)[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mdestroy[0m: [36mExecuting[0m
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.NPtG.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest[0m
+  [2m│ /home/ghost/.local/share/pipx/venvs/molecule/lib/python3.14/site-packages/mo[0m
+  [2m│   lecule_plugins/docker/playbooks/destroy.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m PLAY [Destroy]
+  [2m│[0m   *****************************************************************
+  [2m│[0m 
+  [2m│[0m TASK [Set async_dir for HOME env]
+  [2m│[0m   **********************************************
+  [2m[32m│[0m [0;32mok: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Destroy molecule instance(s)]
+  [2m│[0m   ********************************************
+  [2m[33m│[0m [0;33mchanged: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Wait for instance(s) deletion to complete]
+  [2m│[0m   *******************************
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (300 retries left).
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (299 retries left).
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (298 retries left).
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (297 retries left).
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (296 retries left).
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (295 retries left).
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (294 retries left).
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (293 retries left).
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (292 retries left).
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (291 retries left).
+  [2m[33m│[0m [0;33mchanged: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Delete docker networks(s)]
+  [2m│[0m   ***********************************************
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m PLAY RECAP
+  [2m│[0m   *********************************************************************
+  [2m[33m│[0m [33mlocalhost                  : ok=3    changed=2    unreachable=0    failed=0[0m
+  [2m[33m│[0m [33m  skipped=1    rescued=0    ignored=0[0m
+  [2m│[0m 
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mdestroy[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mscenario[0m: Pruning extra files from scenario ephemeral directory
+[31mERROR   [0m Idempotence test failed because of the following tasks:
+*  => redis : Run the injector
+[35mWARNING [0m Molecule executed 1 scenario ([35m1 missing files[0m)
+
+[1m[4mDETAILS                                                                        [0m
+[32mdefault[0m ➜ [33mdependency[0m: [35mExecuted: 2 missing[0m [2m(Remove from test_sequence to suppress)[0m
+[32mdefault[0m ➜ [33mcleanup[0m: [35mExecuted: Missing playbook[0m [2m(Remove from test_sequence to suppress)[0m
+[32mdefault[0m ➜ [33mdestroy[0m: [32mExecuted: Successful[0m
+[32mdefault[0m ➜ [33msyntax[0m: [32mExecuted: Successful[0m
+[32mdefault[0m ➜ [33mcreate[0m: [32mExecuted: Successful[0m
+[32mdefault[0m ➜ [33mprepare[0m: [32mExecuted: Successful[0m
+[32mdefault[0m ➜ [33mconverge[0m: [32mExecuted: Successful[0m
+[32mdefault[0m ➜ [33midempotence[0m: [32mExecuted: Successful[0m
+[32mdefault[0m ➜ [33mcleanup[0m: [35mExecuted: Missing playbook[0m [2m(Remove from test_sequence to suppress)[0m
+[32mdefault[0m ➜ [33mdestroy[0m: [32mExecuted: Successful[0m
+
+[1m[4mSCENARIO RECAP                                                                 [0m
+[32mdefault                   [0m: [33mactions=10[0m  [32msuccessful=7[0m  disabled=0  skipped=0  [35mmissing=4[0m  failed=0
+
+Test failed: redis
+Retrying in 5s...
+Running attempt 4/5
+[36mINFO    [0m [32mdefault[0m ➜ [33mdiscovery[0m: scenario test matrix: dependency, cleanup, destroy, syntax, create, prepare, converge, idempotence, side_effect, verify, cleanup, destroy
+[36mINFO    [0m [32mdefault[0m ➜ [33mprerun[0m: Performing prerun with role_name_check=0...
+[35mWARNING [0m Another version of 'ansible.posix' 2.1.0 was found installed in /usr/lib/python3/dist-packages/ansible_collections, only the first one will be used, 2.2.2 (/home/ghost/.ansible/collections/ansible_collections).
+[35mWARNING [0m Another version of 'community.docker' 5.0.4 was found installed in /usr/lib/python3/dist-packages/ansible_collections, only the first one will be used, 5.2.1 (/home/ghost/.ansible/collections/ansible_collections).
+[36mINFO    [0m [32mdefault[0m ➜ [33mdependency[0m: [36mExecuting[0m
+[35mWARNING [0m [32mdefault[0m ➜ [33mdependency[0m: Missing roles requirements file: requirements.yml
+[35mWARNING [0m [32mdefault[0m ➜ [33mdependency[0m: Missing collections requirements file: collections.yml
+[35mWARNING [0m [32mdefault[0m ➜ [33mdependency[0m: [35mExecuted: 2 missing[0m [2m(Remove from test_sequence to suppress)[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mcleanup[0m: [36mExecuting[0m
+[35mWARNING [0m [32mdefault[0m ➜ [33mcleanup[0m: [35mExecuted: Missing playbook[0m [2m(Remove from test_sequence to suppress)[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mdestroy[0m: [36mExecuting[0m
+[36mINFO    [0m Sanity checks: 'docker'
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.NPtG.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest[0m
+  [2m│ /home/ghost/.local/share/pipx/venvs/molecule/lib/python3.14/site-packages/mo[0m
+  [2m│   lecule_plugins/docker/playbooks/destroy.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m PLAY [Destroy]
+  [2m│[0m   *****************************************************************
+  [2m│[0m 
+  [2m│[0m TASK [Set async_dir for HOME env]
+  [2m│[0m   **********************************************
+  [2m[32m│[0m [0;32mok: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Destroy molecule instance(s)]
+  [2m│[0m   ********************************************
+  [2m[33m│[0m [0;33mchanged: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Wait for instance(s) deletion to complete]
+  [2m│[0m   *******************************
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (300 retries left).
+  [2m[32m│[0m [0;32mok: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Delete docker networks(s)]
+  [2m│[0m   ***********************************************
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m PLAY RECAP
+  [2m│[0m   *********************************************************************
+  [2m[33m│[0m [33mlocalhost                  : ok=3    changed=1    unreachable=0    failed=0[0m
+  [2m[33m│[0m [33m  skipped=1    rescued=0    ignored=0[0m
+  [2m│[0m 
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mdestroy[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33msyntax[0m: [36mExecuting[0m
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.NPtG.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest[0m
+  [2m│ --syntax-check[0m
+  [2m│   /home/ghost/ansible-devops-lab/roles/redis/molecule/default/converge.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m playbook:
+  [2m│[0m   /home/ghost/ansible-devops-lab/roles/redis/molecule/default/converge.yml
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33msyntax[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mcreate[0m: [36mExecuting[0m
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.NPtG.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest[0m
+  [2m│ /home/ghost/.local/share/pipx/venvs/molecule/lib/python3.14/site-packages/mo[0m
+  [2m│   lecule_plugins/docker/playbooks/create.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m PLAY [Create]
+  [2m│[0m   ******************************************************************
+  [2m│[0m 
+  [2m│[0m TASK [Set async_dir for HOME env]
+  [2m│[0m   **********************************************
+  [2m[32m│[0m [0;32mok: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Log into a Docker registry]
+  [2m│[0m   **********************************************
+  [2m[36m│[0m [0;36mskipping: [localhost] => (item=(censored due to no_log)) [0m
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Check presence of custom Dockerfiles]
+  [2m│[0m   ************************************
+  [2m[32m│[0m [0;32mok: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Create Dockerfiles from image names]
+  [2m│[0m   *************************************
+  [2m[36m│[0m [0;36mskipping: [localhost] => (item=redis-test) [0m
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Synchronization the context]
+  [2m│[0m   *********************************************
+  [2m[36m│[0m [0;36mskipping: [localhost] => (item=redis-test) [0m
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Discover local Docker images]
+  [2m│[0m   ********************************************
+  [2m[32m│[0m [0;32mok: [localhost] => (item=unix://var/run/docker.sock)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Create docker network(s)]
+  [2m│[0m   ************************************************
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Build an Ansible compatible image (new)]
+  [2m│[0m   *********************************
+  [2m[36m│[0m [36mskipping: [localhost] =>[0m
+  [2m[36m│[0m [36m  (item=molecule_local/geerlingguy/docker-ubuntu2404-ansible:latest) [0m
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Determine the CMD directives]
+  [2m│[0m   ********************************************
+  [2m[32m│[0m [0;32mok: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Create molecule instance(s)]
+  [2m│[0m   *********************************************
+  [2m[33m│[0m [0;33mchanged: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Wait for instance(s) creation to complete]
+  [2m│[0m   *******************************
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) creation to complete
+  [2m│[0m   (300 retries left).
+  [2m[33m│[0m [0;33mchanged: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m PLAY RECAP
+  [2m│[0m   *********************************************************************
+  [2m[33m│[0m [33mlocalhost                  : ok=6    changed=2    unreachable=0    failed=0[0m
+  [2m[33m│[0m [33m  skipped=5    rescued=0    ignored=0[0m
+  [2m│[0m 
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mcreate[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mprepare[0m: [36mExecuting[0m
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.NPtG.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest[0m
+  [2m│   /home/ghost/ansible-devops-lab/roles/redis/molecule/default/prepare.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m PLAY [Prepare Redis test environment]
+  [2m│[0m   ******************************************
+  [2m│[0m 
+  [2m│[0m TASK [Gathering Facts]
+  [2m│[0m   *********************************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : Verify Version]
+  [2m│[0m   *****************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : Install Docker]
+  [2m│[0m   *****************************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : Check if docker is started and running]
+  [2m│[0m   *****************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : Docker version]
+  [2m│[0m   *****************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : fail when docker can't verify version]
+  [2m│[0m   ******************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : Check if docker is running]
+  [2m│[0m   *****************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : fail when docker compose isn't running]
+  [2m│[0m   *****************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : Docker compose version]
+  [2m│[0m   *********************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : fail when docker compose can't verify version]
+  [2m│[0m   **********
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [Install test dependencies]
+  [2m│[0m   ***********************************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [Configure Docker for nested container testing]
+  [2m│[0m   ***************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [Restart Docker]
+  [2m│[0m   **********************************************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m PLAY RECAP
+  [2m│[0m   *********************************************************************
+  [2m[33m│[0m [33mredis-test                 : ok=10   changed=5    unreachable=0    failed=0[0m
+  [2m[33m│[0m [33m  skipped=3    rescued=0    ignored=0[0m
+  [2m│[0m 
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mprepare[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mconverge[0m: [36mExecuting[0m
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.NPtG.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest[0m
+  [2m│   /home/ghost/ansible-devops-lab/roles/redis/molecule/default/converge.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m PLAY [Converge Redis]
+  [2m│[0m   **********************************************************
+  [2m│[0m 
+  [2m│[0m TASK [Gathering Facts]
+  [2m│[0m   *********************************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Docker compose version]
+  [2m│[0m   **********************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Docker compose is not installed]
+  [2m│[0m   *************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Get docker compose information]
+  [2m│[0m   **************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Failed when docker info can't be verified]
+  [2m│[0m   ***************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Create /opt/compose_stack]
+  [2m│[0m   *******************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Create service data directories]
+  [2m│[0m   *************************
+  [2m[33m│[0m [33mchanged: [redis-test] => (item={'path': '/opt/redis/data', 'owner': '999',[0m
+  [2m[33m│[0m [33m  'group': '0'})[0m
+  [2m[33m│[0m [33mchanged: [redis-test] => (item={'path': '/opt/rabbitmq/data', 'owner':[0m
+  [2m[33m│[0m [33m  '999', 'group': '0'})[0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Deploy docker-compose.yml]
+  [2m│[0m   *******************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Start the Compose stack]
+  [2m│[0m   *********************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Get Redis container information]
+  [2m│[0m   *********************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Failed when redis can't gather information]
+  [2m│[0m   **********************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Check if it pongs]
+  [2m│[0m   ***********************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : if it fails to pongs]
+  [2m│[0m   ********************************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Check Redis AOF is enabled]
+  [2m│[0m   **************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Fail when redis_aof not verified.]
+  [2m│[0m   *******************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Create Redis config directory]
+  [2m│[0m   ***********************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Copy Redis JSON configs]
+  [2m│[0m   *****************************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Copy injector script]
+  [2m│[0m   ********************************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Run the injector]
+  [2m│[0m   ************************************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Print injector result]
+  [2m│[0m   *******************************************
+  [2m[32m│[0m [0;32mok: [redis-test] => {[0m
+  [2m[32m│[0m [32m    "msg": "Processed configuration file: app:setting PASS:[0m
+  [2m[32m│[0m [32m  'app_setting.json' contains valid JSON Set new key: app:setting Processed[0m
+  [2m[32m│[0m [32m  configuration file: feature:flags PASS: 'feature_flags.json' contains[0m
+  [2m[32m│[0m [32m  valid JSON Set new key: feature:flags Processed configuration file:[0m
+  [2m[32m│[0m [32m  service:limits PASS: 'service_limits.json' contains valid JSON Set new[0m
+  [2m[32m│[0m [32m  key: service:limits Processed configuration file: ui:settings PASS:[0m
+  [2m[32m│[0m [32m  'ui_settings.json' contains valid JSON Set new key: ui:settings  [0m
+  [2m[32m│[0m [32m  Injection Summary  Keys set:     4 Keys skipped: 0 Keys failed:  0[0m
+  [2m[32m│[0m [32m  Duration:     2s Log file:    [0m
+  [2m[32m│[0m [32m  /usr/local/bin/logs/inject_config_2026-09-02_16-45-34.log Config[0m
+  [2m[32m│[0m [32m  injection complete"[0m
+  [2m[32m│[0m [0;32m}[0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Fail when injector did not work]
+  [2m│[0m   *********************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m PLAY RECAP
+  [2m│[0m   *********************************************************************
+  [2m[33m│[0m [33mredis-test                 : ok=15   changed=8    unreachable=0    failed=0[0m
+  [2m[33m│[0m [33m  skipped=6    rescued=0    ignored=0[0m
+  [2m│[0m 
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mconverge[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33midempotence[0m: [36mExecuting[0m
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.NPtG.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest,molecule-idempotence-notest[0m
+  [2m│   /home/ghost/ansible-devops-lab/roles/redis/molecule/default/converge.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m PLAY [Converge Redis]
+  [2m│[0m   **********************************************************
+  [2m│[0m 
+  [2m│[0m TASK [Gathering Facts]
+  [2m│[0m   *********************************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Docker compose version]
+  [2m│[0m   **********************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Docker compose is not installed]
+  [2m│[0m   *************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Get docker compose information]
+  [2m│[0m   **************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Failed when docker info can't be verified]
+  [2m│[0m   ***************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Create /opt/compose_stack]
+  [2m│[0m   *******************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Create service data directories]
+  [2m│[0m   *************************
+  [2m[32m│[0m [32mok: [redis-test] => (item={'path': '/opt/redis/data', 'owner': '999',[0m
+  [2m[32m│[0m [32m  'group': '0'})[0m
+  [2m[32m│[0m [32mok: [redis-test] => (item={'path': '/opt/rabbitmq/data', 'owner': '999',[0m
+  [2m[32m│[0m [32m  'group': '0'})[0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Deploy docker-compose.yml]
+  [2m│[0m   *******************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Start the Compose stack]
+  [2m│[0m   *********************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Get Redis container information]
+  [2m│[0m   *********************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Failed when redis can't gather information]
+  [2m│[0m   **********************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Check if it pongs]
+  [2m│[0m   ***********************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : if it fails to pongs]
+  [2m│[0m   ********************************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Check Redis AOF is enabled]
+  [2m│[0m   **************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Fail when redis_aof not verified.]
+  [2m│[0m   *******************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Create Redis config directory]
+  [2m│[0m   ***********************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Copy Redis JSON configs]
+  [2m│[0m   *****************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Copy injector script]
+  [2m│[0m   ********************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Run the injector]
+  [2m│[0m   ************************************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Print injector result]
+  [2m│[0m   *******************************************
+  [2m[32m│[0m [0;32mok: [redis-test] => {[0m
+  [2m[32m│[0m [32m    "msg": "Processed configuration file: app:setting PASS:[0m
+  [2m[32m│[0m [32m  'app_setting.json' contains valid JSON Skipped existing: app:setting[0m
+  [2m[32m│[0m [32m  Processed configuration file: feature:flags PASS: 'feature_flags.json'[0m
+  [2m[32m│[0m [32m  contains valid JSON Skipped existing: feature:flags Processed[0m
+  [2m[32m│[0m [32m  configuration file: service:limits PASS: 'service_limits.json' contains[0m
+  [2m[32m│[0m [32m  valid JSON Skipped existing: service:limits Processed configuration file:[0m
+  [2m[32m│[0m [32m  ui:settings PASS: 'ui_settings.json' contains valid JSON Skipped[0m
+  [2m[32m│[0m [32m  existing: ui:settings   Injection Summary  Keys set:     0 Keys skipped:[0m
+  [2m[32m│[0m [32m  4 Keys failed:  0 Duration:     0s Log file:    [0m
+  [2m[32m│[0m [32m  /usr/local/bin/logs/inject_config_2026-09-02_16-46-23.log Config[0m
+  [2m[32m│[0m [32m  injection complete"[0m
+  [2m[32m│[0m [0;32m}[0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Fail when injector did not work]
+  [2m│[0m   *********************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m PLAY RECAP
+  [2m│[0m   *********************************************************************
+  [2m[33m│[0m [33mredis-test                 : ok=15   changed=1    unreachable=0    failed=0[0m
+  [2m[33m│[0m [33m  skipped=6    rescued=0    ignored=0[0m
+  [2m│[0m 
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[31m[1mCRITICAL[0m Idempotence test failed because of the following tasks:
+*  => redis : Run the injector
+[31mERROR   [0m [32mdefault[0m ➜ [33midempotence[0m: [31mExecuted: Failed[0m
+[35mWARNING [0m [32mdefault[0m ➜ [33midempotence[0m: An error occurred during the test sequence action: 'idempotence'. Cleaning up.
+[36mINFO    [0m [32mdefault[0m ➜ [33mcleanup[0m: [36mExecuting[0m
+[35mWARNING [0m [32mdefault[0m ➜ [33mcleanup[0m: [35mExecuted: Missing playbook[0m [2m(Remove from test_sequence to suppress)[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mdestroy[0m: [36mExecuting[0m
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.NPtG.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest[0m
+  [2m│ /home/ghost/.local/share/pipx/venvs/molecule/lib/python3.14/site-packages/mo[0m
+  [2m│   lecule_plugins/docker/playbooks/destroy.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m PLAY [Destroy]
+  [2m│[0m   *****************************************************************
+  [2m│[0m 
+  [2m│[0m TASK [Set async_dir for HOME env]
+  [2m│[0m   **********************************************
+  [2m[32m│[0m [0;32mok: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Destroy molecule instance(s)]
+  [2m│[0m   ********************************************
+  [2m[33m│[0m [0;33mchanged: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Wait for instance(s) deletion to complete]
+  [2m│[0m   *******************************
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (300 retries left).
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (299 retries left).
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (298 retries left).
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (297 retries left).
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (296 retries left).
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (295 retries left).
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (294 retries left).
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (293 retries left).
+  [2m[33m│[0m [0;33mchanged: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Delete docker networks(s)]
+  [2m│[0m   ***********************************************
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m PLAY RECAP
+  [2m│[0m   *********************************************************************
+  [2m[33m│[0m [33mlocalhost                  : ok=3    changed=2    unreachable=0    failed=0[0m
+  [2m[33m│[0m [33m  skipped=1    rescued=0    ignored=0[0m
+  [2m│[0m 
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mdestroy[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mscenario[0m: Pruning extra files from scenario ephemeral directory
+[31mERROR   [0m Idempotence test failed because of the following tasks:
+*  => redis : Run the injector
+[35mWARNING [0m Molecule executed 1 scenario ([35m1 missing files[0m)
+
+[1m[4mDETAILS                                                                        [0m
+[32mdefault[0m ➜ [33mdependency[0m: [35mExecuted: 2 missing[0m [2m(Remove from test_sequence to suppress)[0m
+[32mdefault[0m ➜ [33mcleanup[0m: [35mExecuted: Missing playbook[0m [2m(Remove from test_sequence to suppress)[0m
+[32mdefault[0m ➜ [33mdestroy[0m: [32mExecuted: Successful[0m
+[32mdefault[0m ➜ [33msyntax[0m: [32mExecuted: Successful[0m
+[32mdefault[0m ➜ [33mcreate[0m: [32mExecuted: Successful[0m
+[32mdefault[0m ➜ [33mprepare[0m: [32mExecuted: Successful[0m
+[32mdefault[0m ➜ [33mconverge[0m: [32mExecuted: Successful[0m
+[32mdefault[0m ➜ [33midempotence[0m: [32mExecuted: Successful[0m
+[32mdefault[0m ➜ [33mcleanup[0m: [35mExecuted: Missing playbook[0m [2m(Remove from test_sequence to suppress)[0m
+[32mdefault[0m ➜ [33mdestroy[0m: [32mExecuted: Successful[0m
+
+[1m[4mSCENARIO RECAP                                                                 [0m
+[32mdefault                   [0m: [33mactions=10[0m  [32msuccessful=7[0m  disabled=0  skipped=0  [35mmissing=4[0m  failed=0
+
+Test failed: redis
+Retrying in 5s...
+Running attempt 5/5
+[36mINFO    [0m [32mdefault[0m ➜ [33mdiscovery[0m: scenario test matrix: dependency, cleanup, destroy, syntax, create, prepare, converge, idempotence, side_effect, verify, cleanup, destroy
+[36mINFO    [0m [32mdefault[0m ➜ [33mprerun[0m: Performing prerun with role_name_check=0...
+[35mWARNING [0m Another version of 'ansible.posix' 2.1.0 was found installed in /usr/lib/python3/dist-packages/ansible_collections, only the first one will be used, 2.2.2 (/home/ghost/.ansible/collections/ansible_collections).
+[35mWARNING [0m Another version of 'community.docker' 5.0.4 was found installed in /usr/lib/python3/dist-packages/ansible_collections, only the first one will be used, 5.2.1 (/home/ghost/.ansible/collections/ansible_collections).
+[36mINFO    [0m [32mdefault[0m ➜ [33mdependency[0m: [36mExecuting[0m
+[35mWARNING [0m [32mdefault[0m ➜ [33mdependency[0m: Missing roles requirements file: requirements.yml
+[35mWARNING [0m [32mdefault[0m ➜ [33mdependency[0m: Missing collections requirements file: collections.yml
+[35mWARNING [0m [32mdefault[0m ➜ [33mdependency[0m: [35mExecuted: 2 missing[0m [2m(Remove from test_sequence to suppress)[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mcleanup[0m: [36mExecuting[0m
+[35mWARNING [0m [32mdefault[0m ➜ [33mcleanup[0m: [35mExecuted: Missing playbook[0m [2m(Remove from test_sequence to suppress)[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mdestroy[0m: [36mExecuting[0m
+[36mINFO    [0m Sanity checks: 'docker'
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.NPtG.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest[0m
+  [2m│ /home/ghost/.local/share/pipx/venvs/molecule/lib/python3.14/site-packages/mo[0m
+  [2m│   lecule_plugins/docker/playbooks/destroy.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m PLAY [Destroy]
+  [2m│[0m   *****************************************************************
+  [2m│[0m 
+  [2m│[0m TASK [Set async_dir for HOME env]
+  [2m│[0m   **********************************************
+  [2m[32m│[0m [0;32mok: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Destroy molecule instance(s)]
+  [2m│[0m   ********************************************
+  [2m[33m│[0m [0;33mchanged: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Wait for instance(s) deletion to complete]
+  [2m│[0m   *******************************
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (300 retries left).
+  [2m[32m│[0m [0;32mok: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Delete docker networks(s)]
+  [2m│[0m   ***********************************************
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m PLAY RECAP
+  [2m│[0m   *********************************************************************
+  [2m[33m│[0m [33mlocalhost                  : ok=3    changed=1    unreachable=0    failed=0[0m
+  [2m[33m│[0m [33m  skipped=1    rescued=0    ignored=0[0m
+  [2m│[0m 
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mdestroy[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33msyntax[0m: [36mExecuting[0m
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.NPtG.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest[0m
+  [2m│ --syntax-check[0m
+  [2m│   /home/ghost/ansible-devops-lab/roles/redis/molecule/default/converge.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m playbook:
+  [2m│[0m   /home/ghost/ansible-devops-lab/roles/redis/molecule/default/converge.yml
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33msyntax[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mcreate[0m: [36mExecuting[0m
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.NPtG.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest[0m
+  [2m│ /home/ghost/.local/share/pipx/venvs/molecule/lib/python3.14/site-packages/mo[0m
+  [2m│   lecule_plugins/docker/playbooks/create.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m PLAY [Create]
+  [2m│[0m   ******************************************************************
+  [2m│[0m 
+  [2m│[0m TASK [Set async_dir for HOME env]
+  [2m│[0m   **********************************************
+  [2m[32m│[0m [0;32mok: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Log into a Docker registry]
+  [2m│[0m   **********************************************
+  [2m[36m│[0m [0;36mskipping: [localhost] => (item=(censored due to no_log)) [0m
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Check presence of custom Dockerfiles]
+  [2m│[0m   ************************************
+  [2m[32m│[0m [0;32mok: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Create Dockerfiles from image names]
+  [2m│[0m   *************************************
+  [2m[36m│[0m [0;36mskipping: [localhost] => (item=redis-test) [0m
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Synchronization the context]
+  [2m│[0m   *********************************************
+  [2m[36m│[0m [0;36mskipping: [localhost] => (item=redis-test) [0m
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Discover local Docker images]
+  [2m│[0m   ********************************************
+  [2m[32m│[0m [0;32mok: [localhost] => (item=unix://var/run/docker.sock)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Create docker network(s)]
+  [2m│[0m   ************************************************
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Build an Ansible compatible image (new)]
+  [2m│[0m   *********************************
+  [2m[36m│[0m [36mskipping: [localhost] =>[0m
+  [2m[36m│[0m [36m  (item=molecule_local/geerlingguy/docker-ubuntu2404-ansible:latest) [0m
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Determine the CMD directives]
+  [2m│[0m   ********************************************
+  [2m[32m│[0m [0;32mok: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Create molecule instance(s)]
+  [2m│[0m   *********************************************
+  [2m[33m│[0m [0;33mchanged: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Wait for instance(s) creation to complete]
+  [2m│[0m   *******************************
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) creation to complete
+  [2m│[0m   (300 retries left).
+  [2m[33m│[0m [0;33mchanged: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m PLAY RECAP
+  [2m│[0m   *********************************************************************
+  [2m[33m│[0m [33mlocalhost                  : ok=6    changed=2    unreachable=0    failed=0[0m
+  [2m[33m│[0m [33m  skipped=5    rescued=0    ignored=0[0m
+  [2m│[0m 
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mcreate[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mprepare[0m: [36mExecuting[0m
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.NPtG.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest[0m
+  [2m│   /home/ghost/ansible-devops-lab/roles/redis/molecule/default/prepare.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m PLAY [Prepare Redis test environment]
+  [2m│[0m   ******************************************
+  [2m│[0m 
+  [2m│[0m TASK [Gathering Facts]
+  [2m│[0m   *********************************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : Verify Version]
+  [2m│[0m   *****************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : Install Docker]
+  [2m│[0m   *****************************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : Check if docker is started and running]
+  [2m│[0m   *****************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : Docker version]
+  [2m│[0m   *****************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : fail when docker can't verify version]
+  [2m│[0m   ******************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : Check if docker is running]
+  [2m│[0m   *****************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : fail when docker compose isn't running]
+  [2m│[0m   *****************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : Docker compose version]
+  [2m│[0m   *********************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [docker_install : fail when docker compose can't verify version]
+  [2m│[0m   **********
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [Install test dependencies]
+  [2m│[0m   ***********************************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [Configure Docker for nested container testing]
+  [2m│[0m   ***************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [Restart Docker]
+  [2m│[0m   **********************************************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m PLAY RECAP
+  [2m│[0m   *********************************************************************
+  [2m[33m│[0m [33mredis-test                 : ok=10   changed=5    unreachable=0    failed=0[0m
+  [2m[33m│[0m [33m  skipped=3    rescued=0    ignored=0[0m
+  [2m│[0m 
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mprepare[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mconverge[0m: [36mExecuting[0m
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.NPtG.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest[0m
+  [2m│   /home/ghost/ansible-devops-lab/roles/redis/molecule/default/converge.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m PLAY [Converge Redis]
+  [2m│[0m   **********************************************************
+  [2m│[0m 
+  [2m│[0m TASK [Gathering Facts]
+  [2m│[0m   *********************************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Docker compose version]
+  [2m│[0m   **********************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Docker compose is not installed]
+  [2m│[0m   *************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Get docker compose information]
+  [2m│[0m   **************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Failed when docker info can't be verified]
+  [2m│[0m   ***************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Create /opt/compose_stack]
+  [2m│[0m   *******************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Create service data directories]
+  [2m│[0m   *************************
+  [2m[33m│[0m [33mchanged: [redis-test] => (item={'path': '/opt/redis/data', 'owner': '999',[0m
+  [2m[33m│[0m [33m  'group': '0'})[0m
+  [2m[33m│[0m [33mchanged: [redis-test] => (item={'path': '/opt/rabbitmq/data', 'owner':[0m
+  [2m[33m│[0m [33m  '999', 'group': '0'})[0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Deploy docker-compose.yml]
+  [2m│[0m   *******************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Start the Compose stack]
+  [2m│[0m   *********************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Get Redis container information]
+  [2m│[0m   *********************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Failed when redis can't gather information]
+  [2m│[0m   **********************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Check if it pongs]
+  [2m│[0m   ***********************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : if it fails to pongs]
+  [2m│[0m   ********************************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Check Redis AOF is enabled]
+  [2m│[0m   **************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Fail when redis_aof not verified.]
+  [2m│[0m   *******************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Create Redis config directory]
+  [2m│[0m   ***********************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Copy Redis JSON configs]
+  [2m│[0m   *****************************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Copy injector script]
+  [2m│[0m   ********************************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Run the injector]
+  [2m│[0m   ************************************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Print injector result]
+  [2m│[0m   *******************************************
+  [2m[32m│[0m [0;32mok: [redis-test] => {[0m
+  [2m[32m│[0m [32m    "msg": "Processed configuration file: app:setting PASS:[0m
+  [2m[32m│[0m [32m  'app_setting.json' contains valid JSON Set new key: app:setting Processed[0m
+  [2m[32m│[0m [32m  configuration file: feature:flags PASS: 'feature_flags.json' contains[0m
+  [2m[32m│[0m [32m  valid JSON Set new key: feature:flags Processed configuration file:[0m
+  [2m[32m│[0m [32m  service:limits PASS: 'service_limits.json' contains valid JSON Set new[0m
+  [2m[32m│[0m [32m  key: service:limits Processed configuration file: ui:settings PASS:[0m
+  [2m[32m│[0m [32m  'ui_settings.json' contains valid JSON Set new key: ui:settings  [0m
+  [2m[32m│[0m [32m  Injection Summary  Keys set:     4 Keys skipped: 0 Keys failed:  0[0m
+  [2m[32m│[0m [32m  Duration:     1s Log file:    [0m
+  [2m[32m│[0m [32m  /usr/local/bin/logs/inject_config_2026-09-02_16-59-05.log Config[0m
+  [2m[32m│[0m [32m  injection complete"[0m
+  [2m[32m│[0m [0;32m}[0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Fail when injector did not work]
+  [2m│[0m   *********************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m PLAY RECAP
+  [2m│[0m   *********************************************************************
+  [2m[33m│[0m [33mredis-test                 : ok=15   changed=8    unreachable=0    failed=0[0m
+  [2m[33m│[0m [33m  skipped=6    rescued=0    ignored=0[0m
+  [2m│[0m 
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mconverge[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33midempotence[0m: [36mExecuting[0m
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.NPtG.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest,molecule-idempotence-notest[0m
+  [2m│   /home/ghost/ansible-devops-lab/roles/redis/molecule/default/converge.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m PLAY [Converge Redis]
+  [2m│[0m   **********************************************************
+  [2m│[0m 
+  [2m│[0m TASK [Gathering Facts]
+  [2m│[0m   *********************************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Docker compose version]
+  [2m│[0m   **********************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Docker compose is not installed]
+  [2m│[0m   *************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Get docker compose information]
+  [2m│[0m   **************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Failed when docker info can't be verified]
+  [2m│[0m   ***************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Create /opt/compose_stack]
+  [2m│[0m   *******************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Create service data directories]
+  [2m│[0m   *************************
+  [2m[32m│[0m [32mok: [redis-test] => (item={'path': '/opt/redis/data', 'owner': '999',[0m
+  [2m[32m│[0m [32m  'group': '0'})[0m
+  [2m[32m│[0m [32mok: [redis-test] => (item={'path': '/opt/rabbitmq/data', 'owner': '999',[0m
+  [2m[32m│[0m [32m  'group': '0'})[0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Deploy docker-compose.yml]
+  [2m│[0m   *******************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [compose_stack : Start the Compose stack]
+  [2m│[0m   *********************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Get Redis container information]
+  [2m│[0m   *********************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Failed when redis can't gather information]
+  [2m│[0m   **********************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Check if it pongs]
+  [2m│[0m   ***********************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : if it fails to pongs]
+  [2m│[0m   ********************************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Check Redis AOF is enabled]
+  [2m│[0m   **************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Fail when redis_aof not verified.]
+  [2m│[0m   *******************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Create Redis config directory]
+  [2m│[0m   ***********************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Copy Redis JSON configs]
+  [2m│[0m   *****************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Copy injector script]
+  [2m│[0m   ********************************************
+  [2m[32m│[0m [0;32mok: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Run the injector]
+  [2m│[0m   ************************************************
+  [2m[33m│[0m [0;33mchanged: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Print injector result]
+  [2m│[0m   *******************************************
+  [2m[32m│[0m [0;32mok: [redis-test] => {[0m
+  [2m[32m│[0m [32m    "msg": "Processed configuration file: app:setting PASS:[0m
+  [2m[32m│[0m [32m  'app_setting.json' contains valid JSON Skipped existing: app:setting[0m
+  [2m[32m│[0m [32m  Processed configuration file: feature:flags PASS: 'feature_flags.json'[0m
+  [2m[32m│[0m [32m  contains valid JSON Skipped existing: feature:flags Processed[0m
+  [2m[32m│[0m [32m  configuration file: service:limits PASS: 'service_limits.json' contains[0m
+  [2m[32m│[0m [32m  valid JSON Skipped existing: service:limits Processed configuration file:[0m
+  [2m[32m│[0m [32m  ui:settings PASS: 'ui_settings.json' contains valid JSON Skipped[0m
+  [2m[32m│[0m [32m  existing: ui:settings   Injection Summary  Keys set:     0 Keys skipped:[0m
+  [2m[32m│[0m [32m  4 Keys failed:  0 Duration:     1s Log file:    [0m
+  [2m[32m│[0m [32m  /usr/local/bin/logs/inject_config_2026-09-02_16-59-45.log Config[0m
+  [2m[32m│[0m [32m  injection complete"[0m
+  [2m[32m│[0m [0;32m}[0m
+  [2m│[0m 
+  [2m│[0m TASK [redis : Fail when injector did not work]
+  [2m│[0m   *********************************
+  [2m[36m│[0m [0;36mskipping: [redis-test][0m
+  [2m│[0m 
+  [2m│[0m PLAY RECAP
+  [2m│[0m   *********************************************************************
+  [2m[33m│[0m [33mredis-test                 : ok=15   changed=1    unreachable=0    failed=0[0m
+  [2m[33m│[0m [33m  skipped=6    rescued=0    ignored=0[0m
+  [2m│[0m 
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[31m[1mCRITICAL[0m Idempotence test failed because of the following tasks:
+*  => redis : Run the injector
+[31mERROR   [0m [32mdefault[0m ➜ [33midempotence[0m: [31mExecuted: Failed[0m
+[35mWARNING [0m [32mdefault[0m ➜ [33midempotence[0m: An error occurred during the test sequence action: 'idempotence'. Cleaning up.
+[36mINFO    [0m [32mdefault[0m ➜ [33mcleanup[0m: [36mExecuting[0m
+[35mWARNING [0m [32mdefault[0m ➜ [33mcleanup[0m: [35mExecuted: Missing playbook[0m [2m(Remove from test_sequence to suppress)[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mdestroy[0m: [36mExecuting[0m
+  [2m┌──────────────────────────────────────────────────────────────────────────────────[0m
+  [2m│ ansible-playbook --inventory[0m
+  [2m│ /home/ghost/.ansible/tmp/molecule.NPtG.default/inventory[0m
+  [2m│   --skip-tags molecule-notest,notest[0m
+  [2m│ /home/ghost/.local/share/pipx/venvs/molecule/lib/python3.14/site-packages/mo[0m
+  [2m│   lecule_plugins/docker/playbooks/destroy.yml[0m
+  [2m│[0m 
+  [2m│[0m 
+  [2m│[0m PLAY [Destroy]
+  [2m│[0m   *****************************************************************
+  [2m│[0m 
+  [2m│[0m TASK [Set async_dir for HOME env]
+  [2m│[0m   **********************************************
+  [2m[32m│[0m [0;32mok: [localhost][0m
+  [2m│[0m 
+  [2m│[0m TASK [Destroy molecule instance(s)]
+  [2m│[0m   ********************************************
+  [2m[33m│[0m [0;33mchanged: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Wait for instance(s) deletion to complete]
+  [2m│[0m   *******************************
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (300 retries left).
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (299 retries left).
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (298 retries left).
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (297 retries left).
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (296 retries left).
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (295 retries left).
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (294 retries left).
+  [2m│[0m FAILED - RETRYING: [localhost]: Wait for instance(s) deletion to complete
+  [2m│[0m   (293 retries left).
+  [2m[33m│[0m [0;33mchanged: [localhost] => (item=redis-test)[0m
+  [2m│[0m 
+  [2m│[0m TASK [Delete docker networks(s)]
+  [2m│[0m   ***********************************************
+  [2m[36m│[0m [0;36mskipping: [localhost][0m
+  [2m│[0m 
+  [2m│[0m PLAY RECAP
+  [2m│[0m   *********************************************************************
+  [2m[33m│[0m [33mlocalhost                  : ok=3    changed=2    unreachable=0    failed=0[0m
+  [2m[33m│[0m [33m  skipped=1    rescued=0    ignored=0[0m
+  [2m│[0m 
+  [2m[32m└─ Return code: 0 ─────────────────────────────────────────────────────────────────[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mdestroy[0m: [32mExecuted: Successful[0m
+[36mINFO    [0m [32mdefault[0m ➜ [33mscenario[0m: Pruning extra files from scenario ephemeral directory
+[31mERROR   [0m Idempotence test failed because of the following tasks:
+*  => redis : Run the injector
+[35mWARNING [0m Molecule executed 1 scenario ([35m1 missing files[0m)
+
+[1m[4mDETAILS                                                                        [0m
+[32mdefault[0m ➜ [33mdependency[0m: [35mExecuted: 2 missing[0m [2m(Remove from test_sequence to suppress)[0m
+[32mdefault[0m ➜ [33mcleanup[0m: [35mExecuted: Missing playbook[0m [2m(Remove from test_sequence to suppress)[0m
+[32mdefault[0m ➜ [33mdestroy[0m: [32mExecuted: Successful[0m
+[32mdefault[0m ➜ [33msyntax[0m: [32mExecuted: Successful[0m
+[32mdefault[0m ➜ [33mcreate[0m: [32mExecuted: Successful[0m
+[32mdefault[0m ➜ [33mprepare[0m: [32mExecuted: Successful[0m
+[32mdefault[0m ➜ [33mconverge[0m: [32mExecuted: Successful[0m
+[32mdefault[0m ➜ [33midempotence[0m: [32mExecuted: Successful[0m
+[32mdefault[0m ➜ [33mcleanup[0m: [35mExecuted: Missing playbook[0m [2m(Remove from test_sequence to suppress)[0m
+[32mdefault[0m ➜ [33mdestroy[0m: [32mExecuted: Successful[0m
+
+[1m[4mSCENARIO RECAP                                                                 [0m
+[32mdefault                   [0m: [33mactions=10[0m  [32msuccessful=7[0m  disabled=0  skipped=0  [35mmissing=4[0m  failed=0
+
+Test failed: redis
+All 5 attempts failed: redis
+68m 38s

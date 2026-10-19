@@ -1,0 +1,20 @@
+=================================
+DEVOPS LAB HEALTH CHECK
+=================================
+Started: Tue Sep 22 10:26:50 AM UTC 2026
+
+[HEALTHY] docker
+[HEALTHY] redis
+[HEALTHY] rabbitmq
+[HEALTHY] nginx - HTTP status: 200
+[HEALTHY] uptime_kuma - HTTP status: 302
+[HEALTHY] fail2ban
+
+=================================
+HEALTH CHECK SUMMARY
+=================================
+Healthy:   6
+Unhealthy: 0
+
+Completed: Tue Sep 22 10:26:52 AM UTC 2026
+=================================

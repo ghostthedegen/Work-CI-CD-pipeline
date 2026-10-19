@@ -5,32 +5,218 @@
   become: true
 
   tasks:
-    - name: Install Docker
-      ansible.builtin.import_role:
-        name: docker_install
-      tags:
-        - docker
 
-    - name: Compose_stack
+    # ==========================================
+    # Pre-deployment checks
+    # ==========================================
+
+    - name: Run deploy precheck
       ansible.builtin.import_role:
-        name: compose_stack
-      tags: 
-        - compose
+        name: deploy_precheck
+      tags:
+        - deploy_precheck
+
+    # ==========================================
+    # Create backups BEFORE deployment
+    # ==========================================
+    
+    - name: Backup Redis
+      ansible.builtin.include_role:
+        name: backup
+        apply:
+          tags: 
+            - backup
+      vars:
+        backup_service: redis
+        backup_source_dir: /opt/redis/data
+      tags:
+        - backup
+
+    - name: Backup RabbitMQ
+      ansible.builtin.include_role:
+        name: backup
+        apply:
+          tags:
+            - backup
+      vars:
+        backup_service: rabbitmq
+        backup_source_dir: /opt/rabbitmq/data
+      tags:
+        - backup
       
-    - name: Install Uptime Kuma
-      ansible.builtin.import_role:
-        name: uptime_kuma
+    - name: Validate backup files 
+      ansible.builtin.command:
+        cmd: python3 /home/ghost/ansible-devops-lab/scripts/python/backup_validator.py
+      delegate_to: localhost
+      run_once: true
+      become: false
+      changed_when: false
       tags:
-        - uptime_kuma
+        - backup 
+        - backup_validate
 
-    - name: Install Nginx
-      ansible.builtin.import_role:
-        name: nginx
-      tags:
-        - nginx
 
-    - name: Install and configure Fail2ban
-      ansible.builtin.import_role:
-        name: fail2ban
-      tags:
-        - fail2ban
+    # ==========================================
+    # Deployment
+    # ==========================================
+
+    - name: Run deployment with automatic rollback
+      block:
+
+        - name: Install Docker
+          ansible.builtin.import_role:
+            name: docker_install
+          tags:
+            - docker
+
+        - name: Compose_stack
+          ansible.builtin.import_role:
+            name: compose_stack
+          tags:
+            - compose
+
+        - name: Run deployment readiness
+          ansible.builtin.import_role:
+            name: deployment_readiness
+          tags:
+            - deployment_readiness
+
+        - name: Import health check redis
+          ansible.builtin.import_role:
+            name: redis
+            tasks_from: health.yml
+          tags:
+            - compose
+            - redis
+
+
+    # ==========================================
+    # Configuration drift checks
+    # ==========================================
+
+        - name: Check Redis configuration drift
+          ansible.builtin.include_role:
+            name: config_drift
+          vars:
+            config_drift_service: redis
+            config_drift_expected_image: "redis/redis-stack-server:latest"
+            config_drift_expected_port: "6379"
+            config_drift_data_directory: "/opt/redis/data"
+          tags:
+            - config_drift
+            - redis
+
+        - name: Check RabbitMQ configuration drift
+          ansible.builtin.include_role:
+            name: config_drift
+          vars:
+            config_drift_service: rabbitmq
+            config_drift_expected_image: "rabbitmq:4-management"
+            config_drift_expected_port: "5672"
+            config_drift_data_directory: "/opt/rabbitmq/data"
+          tags:
+            - config_drift
+            - rabbitmq
+
+
+        - name: Inject Redis configuration
+          ansible.builtin.import_role:
+            name: redis
+            tasks_from: inject.yml
+          tags:
+            - redis
+            - redis_inject
+
+        - name: Import health check rabbitmq
+          ansible.builtin.import_role:
+            name: rabbitmq
+            tasks_from: health.yml
+          tags:
+            - compose
+            - rabbitmq
+
+        - name: Install Uptime Kuma
+          ansible.builtin.import_role:
+            name: uptime_kuma
+          tags:
+            - uptime_kuma
+
+        - name: Install Nginx
+          ansible.builtin.import_role:
+            name: nginx
+          tags:
+            - nginx
+
+        - name: Install and configure Fail2ban
+          ansible.builtin.import_role:
+            name: fail2ban
+          tags:
+            - fail2ban
+
+        - name: Health check
+          ansible.builtin.import_role:
+            name: health_check
+          tags:
+            - health_check
+
+      # ==========================================
+      # Automatic rollback
+      # ==========================================
+
+      rescue:
+
+        - name: Show failed deployment task
+          ansible.builtin.debug:
+            msg: "Deployment failed at task: {{ ansible_failed_task.name }}"
+
+        - name: Show deployment failure reason
+          ansible.builtin.debug:
+            msg: "Failure reason: {{ ansible_failed_result.msg }}"
+
+        - name: Roll back Redis and RabbitMQ
+          ansible.builtin.include_role:
+            name: deployment_rollback
+          vars:
+            deployment_rollback_service: "{{ rollback_item.service }}"
+            deployment_rollback_backup_file: "{{ rollback_item.backup_file }}"
+          loop:
+            - service: redis
+              backup_file: "{{ redis_backup_file }}"
+            - service: rabbitmq
+              backup_file: "{{ rabbitmq_backup_file }}"
+          loop_control:
+            loop_var: rollback_item
+          tags:
+            - rollback
+
+      # ==========================================
+      # Always runs
+      # ==========================================
+
+      always:
+
+        - name: Deployment process finished
+          ansible.builtin.debug:
+            msg: "Deployment process finished"
+        
+        - name: Run automated lab report
+          ansible.builtin.command:
+            cmd: /home/ghost/ansible-devops-lab/scripts/run_lab_report.sh
+          delegate_to: localhost
+          run_once: true
+          become: false
+          register: run_lab_report
+          changed_when: false
+
+        - name: Show automated lab report
+          ansible.builtin.debug:
+            var: run_lab_report.stderr_lines
+          delegate_to: localhost
+          run_once: true
+
+        - name: Show lab report error  
+          ansible.builtin.debug:
+            msg: "Lab report failed: {{ run_lab_report.stderr }}"
+          when: run_lab_report.rc != 0
+          run_once: true
+

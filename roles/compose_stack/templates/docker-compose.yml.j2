@@ -1,0 +1,49 @@
+---
+services:
+  redis:
+    image: "{{ redis_image }}"
+    container_name: "{{ redis_container_name }}"
+
+    ports:
+      - "{{ redis_port }}:6379"
+
+    volumes:
+      - "{{ redis_data_dir }}:/data"
+
+    environment:
+      REDIS_ARGS: "--appendonly {{ redis_appendonly }}"
+
+    restart: unless-stopped
+
+    deploy:
+      resources:
+        limits:
+          memory: "{{ redis_mem_limit }}"
+        reservations:
+          memory: "{{ redis_mem_reservation }}"
+
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+
+  rabbitmq:
+    image: "{{ rabbitmq_image }}"
+    container_name: "{{ rabbitmq_container_name }}"
+
+    ports:
+      - "{{ rabbitmq_amqp_port }}:5672"
+      - "{{ rabbitmq_management_port }}:15672"
+
+    volumes:
+      - "{{ rabbitmq_data_dir }}:/var/lib/rabbitmq"
+
+    restart: unless-stopped
+
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3

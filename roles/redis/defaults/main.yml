@@ -1,13 +1,20 @@
-#SPDX-License-Identifier: MIT-0
 ---
-redis_image: redis:7-alpine
-redis_container_name: redis
+# SPDX-License-Identifier: MIT-0
+
+redis_image: "redis/redis-stack-server:latest"
+redis_container_name: "redis"
 redis_port: 6379
-redis_data_dir: /opt/redis/data
-redis_compose_dir: /opt/redis
+
+redis_data_dir: "/opt/redis/data"
+redis_compose_dir: "/opt/redis"
+redis_config_dir: "/opt/redis/configs"
 
 redis_mem_limit: "512m"
 redis_mem_reservation: "256m"
 
 redis_appendonly: "yes"
 
+# Redis config injection
+redis_inject_script_dest: "/usr/local/bin/inject_config.sh"
+redis_inject_mode: "safe"
+redis_target_keys: ""

@@ -1,0 +1,34 @@
+======================================
+Starting test: '1788254062'
+================================
+LOG ANALYSIS
+================================
+File: '/var/log/syslog'
+Line checked: '1000'
+Total lines: '1000'
+Errors: '19'
+Warnings: '16'
+Info: '117'
+================================
+Recent Errors: '2026-09-01T07:48:17.039514+00:00 workstation dockerd[1400]: time="2026-09-01T07:48:17.039310318Z" level=error msg="failed to load container mount" container=371f129087f073b4df9f569bc9932cfb6369b100c0d2a33c3a2caa07fc313c17 error="RW layer for container 371f129087f073b4df9f569bc9932cfb6369b100c0d2a33c3a2caa07fc313c17 not found"
+2026-09-01T07:48:18.164745+00:00 workstation dockerd[1400]: time="2026-09-01T07:48:18.164006122Z" level=info msg="Deleting nftables IPv4 rules" error="exit status 1"
+2026-09-01T07:48:18.171887+00:00 workstation dockerd[1400]: time="2026-09-01T07:48:18.171700385Z" level=info msg="Deleting nftables IPv6 rules" error="exit status 1"
+2026-09-01T07:48:20.695762+00:00 workstation dockerd[1400]: time="2026-09-01T07:48:20.694836470Z" level=warning msg="error locating sandbox id 207c55bb8fedddbbbb4383d6748dd03d0b65cb4391f4af8bbc01d7900d2145c8: sandbox 207c55bb8fedddbbbb4383d6748dd03d0b65cb4391f4af8bbc01d7900d2145c8 not found"
+2026-09-01T07:53:08.260078+00:00 workstation dockerd[1400]: time="2026-09-01T07:53:08.248818486Z" level=error msg="Could not send KILL signal to container process" container=668da9187adcc4aab6eb16096537c2169a37b707f51f0cc1c1800e05a4a592ff error="NotFound: process already finished: not found" execID=88052ab35df689bcce82481e383ce4a0cb8c2962bcc955dcb1c7f6306e7ebbd8'
+Analysis time: 1s
+[FAIL] error threshold reached
+======================================
+Starting test: '1788254063'
+================================
+LOG ANALYSIS
+================================
+File: '/var/log/syslog'
+Line checked: '100'
+Total lines: '100'
+Errors: '1'
+Warnings: '0'
+Info: '0'
+================================
+Recent Errors: '2026-09-01T07:53:08.260078+00:00 workstation dockerd[1400]: time="2026-09-01T07:53:08.248818486Z" level=error msg="Could not send KILL signal to container process" container=668da9187adcc4aab6eb16096537c2169a37b707f51f0cc1c1800e05a4a592ff error="NotFound: process already finished: not found" execID=88052ab35df689bcce82481e383ce4a0cb8c2962bcc955dcb1c7f6306e7ebbd8'
+Analysis time: 0s
+[PASS] error count is acceptable

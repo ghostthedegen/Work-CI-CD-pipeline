@@ -8,16 +8,27 @@
         project_src: "{{ nginx_compose_dir }}"
         state: absent
 
-    - name: Delete directory
+    - name: Delete HTML directory
       ansible.builtin.file:
         path: "{{ nginx_html_dir }}"
         state: absent
 
-- name: Create directory
+
+- name: Create HTML directory
   ansible.builtin.file:
     path: "{{ nginx_html_dir }}"
     state: directory
     mode: "0755"
+
+
+- name: Create Nginx config directory
+  ansible.builtin.file:
+    path: "{{ nginx_config_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
 
 - name: Deploy custom webpage
   ansible.builtin.template:
@@ -25,15 +36,41 @@
     dest: "{{ nginx_html_dir }}/index.html"
     mode: "0644"
 
-- name: Deploy docker
+
+- name: Deploy Nginx config
+  ansible.builtin.template:
+    src: nginx.conf.j2
+    dest: "{{ nginx_config_path }}"
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Reload nginx
+
+
+- name: Deploy Docker Compose config
   ansible.builtin.template:
     src: docker-compose.yml.j2
     dest: "{{ nginx_compose_dir }}/docker-compose.yml"
     mode: "0644"
+
 
 - name: Start nginx
   community.docker.docker_compose_v2:
     project_src: "{{ nginx_compose_dir }}"
     state: present
 
-  
+- name: Validate Nginx configuration
+  ansible.builtin.command:
+    cmd: "docker exec {{ nginx_container_name }} nginx -t"
+  register: conf_test
+  changed_when: false 
+  failed_when: false
+
+- name: Fail when unable to validate config
+  ansible.builtin.fail:
+    msg: >- 
+      "Couldn't validate config"
+  when: conf_test.rc != 0
+
+- name: Run Nginx handlers before health check
+  ansible.builtin.meta: flush_handlers

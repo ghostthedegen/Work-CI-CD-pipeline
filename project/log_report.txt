@@ -1,0 +1,7 @@
+Info: 3
+Warning: 1
+Error: 3
+Critical: True
+Error_message: ERROR redis connection failed
+Error_message: ERROR postgres unavailable
+Error_message: ERROR rabbitmq timeout

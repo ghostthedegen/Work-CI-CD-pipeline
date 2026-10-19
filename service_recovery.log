@@ -1,0 +1,4 @@
+2026-08-19_16-31-35 [PASS] docker is running
+2026-08-19_16-31-35 [FAIL] nginx is not running: restarting
+2026-08-19_16-31-44 nginx has failed to restart
+2026-08-19_16-31-44 [FAIL] fail2ban is not running: restarting

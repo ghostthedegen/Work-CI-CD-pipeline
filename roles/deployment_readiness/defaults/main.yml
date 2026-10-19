@@ -1,0 +1,7 @@
+---
+deployment_readiness_target_server: "{{ ansible_host }}"
+deployment_readiness_ssh_timeout: 5
+deployment_readiness_warning_threshold: 80
+deployment_readiness_critical_threshold: 90
+
+

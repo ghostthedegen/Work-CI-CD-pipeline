@@ -1,0 +1,5 @@
+{
+  "environment": "dev",
+  "debug": true,
+  "max_connections": 100
+}

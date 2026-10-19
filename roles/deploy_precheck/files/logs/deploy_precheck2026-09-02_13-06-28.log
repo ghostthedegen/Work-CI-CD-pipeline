@@ -1,0 +1,4 @@
+===========================
+/home/ghost/ansible-devops-lab/roles/deploy_precheck/files/deploy_precheck.sh: line 39: START_TIMESTAMP: unbound variable
+===========================
+/home/ghost/ansible-devops-lab/roles/deploy_precheck/files/deploy_precheck.sh: line 39: START_TIMESTAMP: unbound variable

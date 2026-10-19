@@ -1,0 +1,43 @@
+---
+- name: Validate rollback variables
+  ansible.builtin.fail:
+    msg: "Rollback service and backup file must be provided"
+  when:
+    - deployment_rollback_service | length == 0
+      or deployment_rollback_backup_file | length == 0
+
+- name: Validate supporting rollback services
+  ansible.builtin.fail:
+    msg: "The service must only include redis or rabbitmq"
+  when: deployment_rollback_service not in ['redis', 'rabbitmq']
+
+- name: Copy rollback script
+  ansible.builtin.copy:
+    src: "{{ deployment_rollback_script_src }}"
+    dest: "{{ deployment_rollback_script_dest }}"
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Run rollback script
+  ansible.builtin.command:
+    argv:
+      - "{{ deployment_rollback_script_dest }}"
+      - "{{ deployment_rollback_service }}"
+      - "{{ deployment_rollback_backup_file }}"
+  register: dr_sh
+  changed_when: dr_sh.rc == 0
+  failed_when: false
+
+- name: Report successful rollback
+  ansible.builtin.debug:
+    msg: "Rollback completed successfully for {{ deployment_rollback_service }}"
+  when: dr_sh.rc == 0
+
+- name: Fail when rollback failed
+  ansible.builtin.fail:
+    msg: >-
+      Rollback failed for {{ deployment_rollback_service }}.
+      stdout: {{ dr_sh.stdout }}
+      stderr: {{ dr_sh.stderr }}
+  when: dr_sh.rc != 0

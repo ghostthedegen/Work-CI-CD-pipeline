@@ -1,0 +1,5 @@
+---
+deploy_precheck_script_path: "{{ role_path }}/files/deploy_precheck.sh"
+deploy_precheck_target_host: "{{ ansible_host }}"
+deploy_precheck_disk_space: 20
+deploy_precheck_min_memory_mb: 512

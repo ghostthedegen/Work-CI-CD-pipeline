@@ -1,3 +1,17 @@
-#SPDX-License-Identifier: MIT-0
 ---
-# defaults file for roles/compose_stack
+redis_image: "redis/redis-stack-server:latest"
+redis_container_name: "redis"
+redis_port: 6379
+redis_data_dir: "/opt/redis/data"
+
+redis_mem_limit: "512m"
+redis_mem_reservation: "256m"
+redis_appendonly: "yes"
+
+rabbitmq_image: "rabbitmq:4-management"
+rabbitmq_container_name: "rabbitmq"
+rabbitmq_amqp_port: 5672
+rabbitmq_management_port: 15672
+rabbitmq_data_dir: "/opt/rabbitmq/data"
+
+compose_stack_dir: "/opt/compose_stack"

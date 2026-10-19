@@ -1,9 +1,35 @@
 ---
 # SPDX-License-Identifier: MIT-0
 
+- name: Docker compose version
+  ansible.builtin.command:
+    cmd: docker compose --version
+  register: dc_v
+  failed_when: false
+  changed_when: false
+
+- name: Docker compose is not installed
+  ansible.builtin.fail:
+    msg: >-
+      Docker compose is not installed
+  when: dc_v.rc != 0
+
+- name: Get docker compose information
+  ansible.builtin.command:
+    cmd: docker info 
+  register: di
+  failed_when: false
+  changed_when: false
+
+- name: Failed when docker info can't be verified
+  ansible.builtin.fail: 
+    msg: >-
+      Couldn't get docker information
+  when: di.rc != 0
+
 - name: Create /opt/compose_stack
   ansible.builtin.file:
-    path: /opt/compose_stack
+    path: "{{compose_stack_dir}}"
     state: directory
     owner: root
     group: root
@@ -14,18 +40,23 @@
   ansible.builtin.file:
     path: "{{ item }}"
     state: directory
-    owner: "999"
-    group: "0"
+    owner: "{{ item.owner }}"
+    group: "{{ item.group }}"
     mode: "0755"
   loop:
-    - /opt/redis/data
-    - /opt/rabbitmq/data
+    - path: "{{ redis_data_dir }}"
+      owner: "999"
+      group: "0"
+      
+    - path: "{{ rabbitmq_data_dir }}"
+      owner: "999"
+      group: "0"
   become: true
 
-- name: Copy docker-compose.yml
-  ansible.builtin.copy:
-    src: docker-compose.yml
-    dest: /opt/compose_stack/docker-compose.yml
+- name: Deploy docker-compose.yml
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: "{{compose_stack_dir}}/docker-compose.yml"
     owner: root
     group: root
     mode: "0644"
@@ -33,6 +64,6 @@
 
 - name: Start the Compose stack
   community.docker.docker_compose_v2:
-    project_src: /opt/compose_stack
+    project_src: "{{compose_stack_dir}}"
     state: present
   become: true

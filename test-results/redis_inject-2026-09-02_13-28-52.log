@@ -1,0 +1,36 @@
+
+PLAY [Test connection to Ubuntu server] ****************************************
+
+TASK [redis : Create Redis config directory] ***********************************
+ok: [devops1]
+ok: [devops2]
+
+TASK [redis : Copy Redis JSON configs] *****************************************
+ok: [devops2]
+ok: [devops1]
+
+TASK [redis : Copy injector script] ********************************************
+ok: [devops2]
+ok: [devops1]
+
+TASK [redis : Run the injector] ************************************************
+changed: [devops1]
+changed: [devops2]
+
+TASK [redis : Print injector result] *******************************************
+ok: [devops1] => {
+    "msg": "Processed configuration file: app:setting PASS: 'app_setting.json' contains valid JSON Skipped existing: app:setting Processed configuration file: feature:flags PASS: 'feature_flags.json' contains valid JSON Skipped existing: feature:flags Processed configuration file: service:limits PASS: 'service_limits.json' contains valid JSON Skipped existing: service:limits Processed configuration file: ui:settings PASS: 'ui_settings.json' contains valid JSON Skipped existing: ui:settings   Injection Summary  Keys set:     0 Keys skipped: 4 Keys failed:  0 Duration:     1s Log file:     /usr/local/bin/logs/inject_config_2026-09-02_15-28-22.log Config injection complete"
+}
+ok: [devops2] => {
+    "msg": "Processed configuration file: app:setting PASS: 'app_setting.json' contains valid JSON Skipped existing: app:setting Processed configuration file: feature:flags PASS: 'feature_flags.json' contains valid JSON Skipped existing: feature:flags Processed configuration file: service:limits PASS: 'service_limits.json' contains valid JSON Skipped existing: service:limits Processed configuration file: ui:settings PASS: 'ui_settings.json' contains valid JSON Skipped existing: ui:settings   Injection Summary  Keys set:     0 Keys skipped: 4 Keys failed:  0 Duration:     2s Log file:     /usr/local/bin/logs/inject_config_2026-09-02_15-28-22.log Config injection complete"
+}
+
+TASK [redis : Fail when injector did not work] *********************************
+skipping: [devops1]
+skipping: [devops2]
+
+PLAY RECAP *********************************************************************
+devops1                    : ok=5    changed=1    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+devops2                    : ok=5    changed=1    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+
+[PASS] Redis inject

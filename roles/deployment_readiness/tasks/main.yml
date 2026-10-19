@@ -1,0 +1,35 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for roles/deployment_readiness
+
+- name: Run the deployment script
+  ansible.builtin.command:
+    cmd: >-
+      {{ role_path }}/files/deployment_readiness.sh
+      {{ deployment_readiness_target_server }}
+      {{ deployment_readiness_ssh_timeout }}
+      {{ deployment_readiness_warning_threshold }}
+      {{ deployment_readiness_critical_threshold }}
+  register: deployment_sh
+  changed_when: false
+  failed_when: false
+  delegate_to: localhost
+  become: false
+
+- name: Print the output
+  ansible.builtin.debug:
+    msg: "{{ deployment_sh.stdout }}"
+
+- name: Print deployment warning
+  ansible.builtin.debug:
+    msg: >-
+      Deployment readiness completed with warnings:
+      {{ deployment_sh.stdout | default('') | trim }}
+  when: deployment_sh.rc == 2
+
+- name: Fail when deployment readiness fails
+  ansible.builtin.fail:
+    msg: >-
+      Deployment readiness failed:
+      {{ deployment_sh.stdout | default('') | trim }}
+  when: deployment_sh.rc == 1

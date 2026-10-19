@@ -1,0 +1,34 @@
+Starting backup of /opt/redis/data...
+Creating backup archive: /tmp/backups/redis-data-2026-09-21_14-38-15.tar.gz
+Starting backup of /opt/redis/data...
+Creating backup archive: /tmp/backups/redis-data-2026-09-21_14-38-15.tar.gz
+[PASS] Backup created
+[PASS] Backup created
+[PASS] Backup archive verified
+[PASS] Backup archive verified
+
+
+========================================
+========================================
+BACKUP SUMMARY
+BACKUP SUMMARY
+========================================
+========================================
+Source:      /opt/redis/data
+Source:      /opt/redis/data
+Backup:      /tmp/backups/redis-data-2026-09-21_14-38-15.tar.gz
+Backup:      /tmp/backups/redis-data-2026-09-21_14-38-15.tar.gz
+Size:        4.0K
+Size:        4.0K
+Bytes:       890
+Bytes:       890
+Duration:    0s
+Duration:    0s
+Status:      PASSED
+Status:      PASSED
+Log file:    /home/ghost/devops-lab-logs/backup_redis_2026-09-21_14-38-15.log
+Log file:    /home/ghost/devops-lab-logs/backup_redis_2026-09-21_14-38-15.log
+========================================
+========================================
+BACKUP_FILE=/tmp/backups/redis-data-2026-09-21_14-38-15.tar.gz
+BACKUP_FILE=/tmp/backups/redis-data-2026-09-21_14-38-15.tar.gz

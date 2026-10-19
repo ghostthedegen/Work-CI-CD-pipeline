@@ -1,0 +1,36 @@
+---
+- name: Copy service recovery
+  ansible.builtin.copy:
+    src: "{{ service_recovery_script_src }}"
+    dest: "{{ service_recovery_script_dest }}"
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Run service recovery
+  ansible.builtin.command:
+    cmd: >-
+      {{ service_recovery_script_dest }}
+      {{ service_recovery_service }}
+      {{ service_recovery_log_file }}
+  register: service
+  failed_when: false
+  changed_when: "'[RECOVERED]' in service.stdout"
+
+- name: Print service recovery output
+  ansible.builtin.debug:
+    msg: "{{ service.stdout }}"
+
+- name: Fail when service recovery fails
+  ansible.builtin.fail:
+    msg: >-
+      Service recovery was attempted but failed:
+      {{ service.stdout | default('') | trim }}
+  when: service.rc == 1
+
+- name: Fail when service recovery cannot run
+  ansible.builtin.fail:
+    msg: >-
+      Service recovery script could not run:
+      {{ service.stdout | default('') | trim }}
+  when: service.rc == 2

@@ -1,0 +1,8 @@
+---
+config_drift_service: ""
+config_drift_expected_image: ""
+config_drift_expected_port: ""
+config_drift_data_directory: ""
+
+config_drift_script_src: "config_drift.sh"
+config_drift_script_dest: "/usr/local/bin/config_drift.sh"

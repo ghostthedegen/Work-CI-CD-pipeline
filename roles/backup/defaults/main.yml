@@ -1,0 +1,9 @@
+---
+backup_service: ""
+backup_script_src: "backup.sh"
+backup_script_dest: "/usr/local/bin/backup.sh"
+
+backup_source_dir: "/opt"
+backup_dest_dir: "/home/ghost/backups"
+
+backup_local_dest_dir: "/home/ghost/ansible-devops-lab/backups"

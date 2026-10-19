@@ -1,0 +1,5 @@
+{
+  "api_requests_per_minute": 500,
+  "max_upload_mb": 50,
+  "session_timeout_minutes": 30
+}

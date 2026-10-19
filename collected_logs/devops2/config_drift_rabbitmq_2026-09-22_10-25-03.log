@@ -1,0 +1,28 @@
+[PASS] Docker is running
+[PASS] Supported service: rabbitmq
+[PASS] rabbitmq container exists
+[PASS] rabbitmq container is running
+Expected image: rabbitmq:4-management
+Actual image:   rabbitmq:4-management
+[PASS] Docker image matches expected configuration
+[PASS] Data directory exists
+Expected port: 5672
+Actual port:   5672
+[PASS] Ports match
+Starting RabbitMQ health check
+[HEALTHY] RabbitMQ is healthy
+
+========================================
+CONFIGURATION DRIFT REPORT
+========================================
+Service:          rabbitmq
+Expected image:   rabbitmq:4-management
+Actual image:     rabbitmq:4-management
+Expected port:    5672
+Actual port:      5672
+Data directory:   /opt/rabbitmq/data
+Passed:           11
+Drifted:          0
+Health:           HEALTHY
+Status:           NO DRIFT
+========================================

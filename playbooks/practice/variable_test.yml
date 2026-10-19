@@ -1,0 +1,10 @@
+---
+- name: Variable precedence test
+  hosts: devops_servers
+  gather_facts: false
+
+  tasks:
+    - name: Print test port
+      ansible.builtin.debug:
+        msg: "The test port is {{ test_port }}"
+
