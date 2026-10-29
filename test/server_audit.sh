@@ -287,7 +287,7 @@ echo "Failed: $FAILED"
 echo "Duration: ${TOTAL_DURATION}s"
 echo "================================="
 
-if [[ '$FAILED' -gt 0 ]]; then
+if [[ "$FAILED" -gt 0 ]]; then
     echo "More that one failed"
     exit 1
 fi

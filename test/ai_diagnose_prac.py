@@ -54,7 +54,8 @@ non_privileged_services = []
 
 def get_port_type(port):
    
-    if port > 1024:
+    # Ports below 1024 are privileged (need root to bind)
+    if port < 1024:
         return "Priviliged"
     else:
         return "Non-Priviliged"
@@ -94,7 +95,7 @@ for name in alert:
 services = ["redis", "rabbitmq", "nginx"]
 
 for i in range(len(services)):
-    if service[i] == "rabbitmq":
+    if services[i] == "rabbitmq":
         print(f"Found rabbitmq at index {i}")
     else: 
         print(f"{services[i]} is not rabbitmq")

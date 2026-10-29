@@ -12,14 +12,19 @@ else:
     print("file server does not exist")
 
 try:
-    with open("server.txt", "w") as file:
+    with open(server_file, "r") as file:
         for lines in file:
             clean_line = lines.strip()
-            if clean_line >= critical:
+            if not clean_line:
+                continue
+
+            usage = int(clean_line)
+
+            if usage >= critical:
                 print("CPU usage is high\n")
                 print(f"{clean_line}")
-        
-            elif clean_line >= "warning":
+
+            elif usage >= warning:
                 print("CPU usage is getting higher\n")
                 print(f"{clean_line}")
             else:
