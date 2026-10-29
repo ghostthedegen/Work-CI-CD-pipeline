@@ -179,10 +179,10 @@ SSH_CMD=(
 # ============================================================
 
 if ping -c 2 "$TARGET_SERVER" > /dev/null 2>&1; then
-    echo "[PASS] $TARGET_SERVER responds to ping" | tee -a "$LOG_FILE"
+    echo "[PASS] $TARGET_SERVER responds to ping"
     ((++PASSED))
 else
-    echo "[FAIL] $TARGET_SERVER does not respond to ping" | tee -a "$LOG_FILE"
+    echo "[FAIL] $TARGET_SERVER does not respond to ping"
     ((++FAILED))
 fi
 
@@ -362,6 +362,7 @@ if [[ "$SSH_AVAILABLE" -eq 1 ]]; then
         fi
     else
         echo "[FAIL] unable to retrieve services"
+        ((++FAILED))
     fi
 fi
 
@@ -399,10 +400,12 @@ if ALL_CONTAINER=$(
 
     else 
         echo "[FAIL] Couldn't retrieve the running containers"
+        ((++FAILED))
     fi
 
 else
     echo "[FAIL] Couldn't retrieve any running container"
+    ((++FAILED))
 fi
 
 REQUIRED_CONTAINERS=(

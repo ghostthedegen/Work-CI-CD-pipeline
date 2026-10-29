@@ -18,7 +18,7 @@ else
     exit 1
 fi
 
-if python3 "$SCRIPT_DIR/python/backup_validatir.py"; then
+if python3 "$SCRIPT_DIR/python/backup_validator.py"; then
     echo "[PASS] Backup validation completed"
 else
     echo "[FAIL] Backup validator has failed to start"

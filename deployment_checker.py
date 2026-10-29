@@ -27,7 +27,7 @@ def check_file(filepath):
 
 ansible_file = check_file("ansible.cfg")
 inventory_file = check_file("inventory")
-site = check_file("site.yml")
+site = check_file("playbooks/site.yml")
 
 print(f"ansible.cfg: {ansible_file}")
 print(f"inventory: {inventory_file}")

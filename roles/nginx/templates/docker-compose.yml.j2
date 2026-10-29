@@ -13,4 +13,6 @@ services:
   backend:
     image: nginx:alpine
     container_name: nginx-backend
+    volumes:
+      - "{{ nginx_html_dir }}:/usr/share/nginx/html:ro"
     restart: unless-stopped

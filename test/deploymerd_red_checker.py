@@ -30,12 +30,14 @@ print(f"Ready servers: {len(ready)}")
 print(f"Blocked servers: {len(blocked)}")
 
 
-print("Blocked server list:")        
+print("Ready server list:")
 
 for name in ready:
     print(f"{name}")
 
-for names in blocked:
+print("Blocked server list:")
+
+for name in blocked:
     print(f"{name}")
 
 
@@ -86,7 +88,7 @@ for name, age in backups.items():
         expired_backups.append(name)
 
 
-print(f"Total expired: {len(expired_backup)}")
+print(f"Total expired: {len(expired_backups)}")
 
 for name in expired_backups:
     print(name)

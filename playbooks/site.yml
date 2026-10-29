@@ -75,12 +75,6 @@
           tags:
             - compose
 
-        - name: Run deployment readiness
-          ansible.builtin.import_role:
-            name: deployment_readiness
-          tags:
-            - deployment_readiness
-
         - name: Import health check redis
           ansible.builtin.import_role:
             name: redis
@@ -153,6 +147,14 @@
           tags:
             - fail2ban
 
+        # Runs after every service is installed, since it checks all
+        # containers, fail2ban and the service ports are up
+        - name: Run deployment readiness
+          ansible.builtin.import_role:
+            name: deployment_readiness
+          tags:
+            - deployment_readiness
+
         - name: Health check
           ansible.builtin.import_role:
             name: health_check
@@ -171,7 +173,7 @@
 
         - name: Show deployment failure reason
           ansible.builtin.debug:
-            msg: "Failure reason: {{ ansible_failed_result.msg }}"
+            msg: "Failure reason: {{ ansible_failed_result.msg | default('no message returned') }}"
 
         - name: Roll back Redis and RabbitMQ
           ansible.builtin.include_role:
@@ -181,11 +183,13 @@
             deployment_rollback_backup_file: "{{ rollback_item.backup_file }}"
           loop:
             - service: redis
-              backup_file: "{{ redis_backup_file }}"
+              backup_file: "{{ redis_backup_file | default('') }}"
             - service: rabbitmq
-              backup_file: "{{ rabbitmq_backup_file }}"
+              backup_file: "{{ rabbitmq_backup_file | default('') }}"
           loop_control:
             loop_var: rollback_item
+          # Backups are skipped when running with tags such as --tags compose
+          when: rollback_item.backup_file | length > 0
           tags:
             - rollback
 
@@ -207,10 +211,11 @@
           become: false
           register: run_lab_report
           changed_when: false
+          failed_when: false
 
         - name: Show automated lab report
           ansible.builtin.debug:
-            var: run_lab_report.stderr_lines
+            var: run_lab_report.stdout_lines
           delegate_to: localhost
           run_once: true
 

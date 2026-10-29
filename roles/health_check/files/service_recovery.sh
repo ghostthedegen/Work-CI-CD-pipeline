@@ -82,26 +82,33 @@ case "$SERVICE" in
             exit 2
         fi
 
-        if [[ "$(docker inspect -f '{{.State.Running}}' "$SERVICE" 2>/dev/null || true)" == "true" ]]; then
-            echo "[PASS] $SERVICE container is running"
+        # Container names differ from service names for some services
+        case "$SERVICE" in
+            nginx)       CONTAINER="lab-nginx" ;;
+            uptime_kuma) CONTAINER="uptime-kuma" ;;
+            *)           CONTAINER="$SERVICE" ;;
+        esac
+
+        if [[ "$(docker inspect -f '{{.State.Running}}' "$CONTAINER" 2>/dev/null || true)" == "true" ]]; then
+            echo "[PASS] $CONTAINER container is running"
             ((++PASSED))
 
         else
-            echo "[FAIL] $SERVICE container is not running: restarting"
+            echo "[FAIL] $CONTAINER container is not running: restarting"
 
-            if docker restart "$SERVICE" > /dev/null 2>&1; then
+            if docker restart "$CONTAINER" > /dev/null 2>&1; then
                 echo "$SERVICE restart command completed"
 
-                if [[ "$(docker inspect -f '{{.State.Running}}' "$SERVICE" 2>/dev/null || true)" == "true" ]]; then
-                    echo "[RECOVERED] $SERVICE container is running"
+                if [[ "$(docker inspect -f '{{.State.Running}}' "$CONTAINER" 2>/dev/null || true)" == "true" ]]; then
+                    echo "[RECOVERED] $CONTAINER container is running"
                     ((++RECOVERED))
                 else
-                    echo "[FAIL] $SERVICE container is still not running"
+                    echo "[FAIL] $CONTAINER container is still not running"
                     ((++FAILED))
                 fi
 
             else
-                echo "[FAIL] $SERVICE container failed to restart"
+                echo "[FAIL] $CONTAINER container failed to restart"
                 ((++FAILED))
             fi
         fi

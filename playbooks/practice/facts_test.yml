@@ -49,16 +49,16 @@
 
     - name: Deployment profile
       ansible.builtin.set_fact:
-        Deployment Profile: >-
+        deployment_profile: >-
           {{
-            'production' 
+            'production'
             if ansible_facts['distribution'] == 'Ubuntu'
-            and ansible_facts['memtotal_mb'] == '1600' 
+            and ansible_facts['memtotal_mb'] >= 1600
             else 'development'
           }}
 
     - name: Print the deployment profile
       ansible.builtin.debug:
-        msg: "Deployment Profile: {{ Deployment Profile }}"
+        msg: "Deployment Profile: {{ deployment_profile }}"
 
   

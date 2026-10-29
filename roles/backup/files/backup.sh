@@ -53,21 +53,6 @@ LOG_FILE="$LOG_DIR/backup_${SERVICE_NAME}_${TIMESTAMP}.log"
 
 exec > >(tee -a "$LOG_FILE") 2>&1
 
-# ==========================================
-# Validate source
-# ==========================================
-
-if [[ -z "$SRC_DIR" ]]; then
-    echo "ERROR: Source directory has not been defined"
-    echo "Usage: ./backup.sh /path/to/source [backup_destination]"
-    exit 1
-fi
-
-if [[ ! -d "$SRC_DIR" ]]; then
-    echo "ERROR: Source directory does not exist: $SRC_DIR"
-    exit 1
-fi
-
 
 # ==========================================
 # Check dependencies
@@ -90,8 +75,6 @@ for dependency in "${DEPENDENCIES[@]}"; do
         exit 1
     fi
 done
-
-exec > >(tee -a "$LOG_FILE") 2>&1
 
 
 # ==========================================

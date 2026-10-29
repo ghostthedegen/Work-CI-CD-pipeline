@@ -14,7 +14,10 @@ try:
     with open("services.txt", "r") as file:
         for line in file:
             clean_line = line.strip()
-            parts = clean_line.split(",")
+            if not clean_line:
+                continue
+            # services.txt is space separated: "<service> <status>"
+            parts = clean_line.split()
             service = parts[0]
             status = parts[1]
             services[service] = status

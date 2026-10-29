@@ -5,7 +5,7 @@ set -euo pipefail
 declare -A RECOVERY_ATTEMPTED=()
 if [[ -n "${RECOVERY_ATTEMPTED[redis_restart]:-}" ]]; then
     echo "Redis recovery already attempted"
-    return 0
+    exit 0
 fi
 
 read -r -p "Run Redis recovery? [y/N]: " confirm

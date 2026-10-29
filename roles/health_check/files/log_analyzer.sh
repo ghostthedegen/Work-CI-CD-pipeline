@@ -469,7 +469,8 @@ diagnose_problem() {
             echo "User approved recovery"
             RECOVERY_ATTEMPTED[image_drift_scan]=1
 
-            COMPOSE_FILE="/home/ghost/ansible-devops-lab/roles/compose_stack/files/docker-compose.yml"
+            # Deployed by the compose_stack role on the managed host
+            COMPOSE_FILE="/opt/compose_stack/docker-compose.yml"
 
             CONTAINERS=(
                 redis
