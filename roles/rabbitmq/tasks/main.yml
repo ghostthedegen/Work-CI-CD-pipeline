@@ -4,7 +4,7 @@
   when: "'rabbitmq' in (docker_services | default([]))"
   block:
 
-  - name: Install and run docker 
+  - name: Validate Docker prerequisites
     ansible.builtin.import_tasks: prerequisites.yml
     tags:
       - rabbitmq_prerequisites
@@ -12,13 +12,14 @@
       - rabbitmq_health
       - force_rabbitmq_install
 
-  - name: Install redis
+  - name: Install RabbitMQ
     ansible.builtin.import_tasks: service.yml
     tags:
       - force_rabbitmq_install
       - rabbitmq_service
+      - rabbitmq_install
 
-  - name: Redis health Check
+  - name: RabbitMQ health check
     ansible.builtin.import_tasks: health.yml
     tags:
       - force_rabbitmq_install

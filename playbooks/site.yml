@@ -75,12 +75,6 @@
           tags:
             - compose
 
-        - name: Run deployment readiness
-          ansible.builtin.import_role:
-            name: deployment_readiness
-          tags:
-            - deployment_readiness
-
         - name: Import health check redis
           ansible.builtin.import_role:
             name: redis
@@ -152,6 +146,14 @@
             name: fail2ban
           tags:
             - fail2ban
+
+        # Runs after every service is installed, since it checks all
+        # containers, fail2ban and the service ports are up
+        - name: Run deployment readiness
+          ansible.builtin.import_role:
+            name: deployment_readiness
+          tags:
+            - deployment_readiness
 
         - name: Health check
           ansible.builtin.import_role:

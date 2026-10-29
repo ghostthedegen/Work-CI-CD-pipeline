@@ -34,7 +34,7 @@ if [[ ! "$MIN_MEMORY_MB" =~ ^[0-9]+$ ]]; then
 fi
 
 echo "==========================="
-echo "Start Time: "$START_TIMESTAMP""
+echo "Start Time: "$TIMESTAMP""
 echo "==========================="
 
 
