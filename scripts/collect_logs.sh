@@ -11,6 +11,8 @@ SERVERS=(
 
 DEST_DIR="${1:-/home/ghost/ansible-devops-lab/collected_logs}"
 
+mkdir -p "$DEST_DIR"
+
 echo "Checking for logs older than $RETENTION_DAYS days..."
 
 find "$DEST_DIR" \

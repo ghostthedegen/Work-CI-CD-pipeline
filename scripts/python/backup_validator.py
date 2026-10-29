@@ -18,7 +18,7 @@ for server in servers:
         backup_files = list(directory.glob("*.tar.gz"))
         
         if not backup_files:
-            print("[FAIL] No files found")
+            print(f"[FAIL] No backup files found in {directory}")
             failed_checks += 1
             continue
 

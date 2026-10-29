@@ -31,7 +31,7 @@
     msg: "Backup failed"
   when: backup_result.rc != 0
 
-- name: Store Redis backup file path
+- name: Store backup file path
   ansible.builtin.set_fact:
     "{{ backup_service }}_backup_file": >-
       {{
